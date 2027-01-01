@@ -8,6 +8,7 @@ on:
       - 'src/logic.ts'
       - 'src/futoshikiGenerator.ts'
       - 'scripts/generate-full-catalogue.ts'
+      - '.github/workflows/generate-puzzles.yml'
 permissions:
   contents: write
 concurrency:
