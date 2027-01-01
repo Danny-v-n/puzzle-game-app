@@ -38,47 +38,50 @@ export function isSolved(p:Puzzle,values:number[]):boolean{
 export function countSolutions(p:Puzzle,limit=2):number{
  if(p.givens.length!==81||limit<1)return 0;
  const values=[...p.givens],rowMask=Array(9).fill(0),colMask=Array(9).fill(0),boxMask=Array(9).fill(0);
- const cageOf=Array(81).fill(-1),cageSum=p.cages.map(c=>c.sum),cageUsed=p.cages.map(()=>0),cageRemaining=p.cages.map(c=>c.cells.length),cageCurrent=p.cages.map(()=>0);
+ const cageOf=Array(81).fill(-1),cageUsed=p.cages.map(()=>0),cageRemaining=p.cages.map(c=>c.cells.length);
  const fullMask=(1<<9)-1;
- for(let ci=0;ci<p.cages.length;ci++)for(const cell of p.cages[ci].cells){if(cell<0||cell>=81||cageOf[cell]!==-1)return 0;cageOf[cell]=ci;}
+ const pop=(mask:number):number=>{let n=0;while(mask){mask&=mask-1;n++;}return n;};
+ const cageOptions=p.cages.map(cage=>{
+  const options:number[]=[];
+  for(let mask=1;mask<=fullMask;mask++){
+   if(pop(mask)!==cage.cells.length)continue;
+   let sum=0;for(let d=1;d<=9;d++)if(mask&(1<<(d-1)))sum+=d;
+   if(sum===cage.sum)options.push(mask);
+  }
+  return options;
+ });
+ for(let ci=0;ci<p.cages.length;ci++){
+  if(!cageOptions[ci].length)return 0;
+  for(const cell of p.cages[ci].cells){if(cell<0||cell>=81||cageOf[cell]!==-1)return 0;cageOf[cell]=ci;}
+ }
  for(let i=0;i<81;i++){
   const value=values[i];if(!value)continue;if(!Number.isInteger(value)||value<1||value>9)return 0;
   const bit=1<<(value-1),row=Math.floor(i/9),col=i%9,box=Math.floor(row/3)*3+Math.floor(col/3),ci=cageOf[i];
   if((rowMask[row]|colMask[col]|boxMask[box])&bit)return 0;
   rowMask[row]|=bit;colMask[col]|=bit;boxMask[box]|=bit;
-  if(ci>=0){if(cageUsed[ci]&bit)return 0;cageUsed[ci]|=bit;cageCurrent[ci]+=value;cageRemaining[ci]--;}
+  if(ci>=0){if(cageUsed[ci]&bit)return 0;cageUsed[ci]|=bit;cageRemaining[ci]--;}
  }
- const cageFeasible=(ci:number,added:number,bit:number):boolean=>{
-  const remaining=cageRemaining[ci]-1,sum=cageCurrent[ci]+added,target=cageSum[ci];
-  if(sum>target||(cageUsed[ci]&bit))return false;if(remaining===0)return sum===target;
-  if(cageUsed[ci]&bit)return false;
-  const used=cageUsed[ci]|bit;let min=0,max=0,need=remaining,available=0;
-  for(let d=1;d<=9;d++)if(!(used&(1<<(d-1)))){available++;if(need>0){min+=d;need--;}}
-  if(available<remaining)return false;
-  need=remaining;for(let d=9;d>=1&&need>0;d--)if(!(used&(1<<(d-1)))){max+=d;need--;}
-  return sum+min<=target&&sum+max>=target;
+ const cageFeasible=(ci:number,bit:number):boolean=>{
+  const used=cageUsed[ci]|bit;
+  return cageOptions[ci].some(mask=>(mask&used)===used&&pop(mask&~used)===cageRemaining[ci]-1);
  };
  for(let ci=0;ci<p.cages.length;ci++){
-  const remaining=cageRemaining[ci];if(remaining===0){if(cageCurrent[ci]!==cageSum[ci])return 0;continue;}
-  let min=0,max=0,need=remaining,available=0;
-  for(let d=1;d<=9;d++)if(!(cageUsed[ci]&(1<<(d-1)))){available++;if(need>0){min+=d;need--;}}
-  if(available<remaining)return 0;need=remaining;
-  for(let d=9;d>=1&&need>0;d--)if(!(cageUsed[ci]&(1<<(d-1)))){max+=d;need--;}
-  if(cageCurrent[ci]+min>cageSum[ci]||cageCurrent[ci]+max<cageSum[ci])return 0;
+  if(cageRemaining[ci]<0)return 0;
+  if(!cageOptions[ci].some(mask=>(mask&cageUsed[ci])===cageUsed[ci]&&pop(mask&~cageUsed[ci])===cageRemaining[ci]))return 0;
  }
  let count=0;
  const search=():void=>{
   if(count>=limit)return;
   let best=-1,bestMask=0,bestCount=10;
   for(let i=0;i<81;i++)if(values[i]===0){
-   const row=Math.floor(i/9),col=i%9,box=Math.floor(row/3)*3+Math.floor(col/3);
-   let candidates=fullMask&~(rowMask[row]|colMask[col]|boxMask[box]),ci=cageOf[i],allowed=0;
+   const row=Math.floor(i/9),col=i%9,box=Math.floor(row/3)*3+Math.floor(col/3),ci=cageOf[i];
+   let candidates=fullMask&~(rowMask[row]|colMask[col]|boxMask[box]),allowed=0;
    while(candidates){
-    const bit=candidates&-candidates,value=32-Math.clz32(bit);
-    if(ci<0||cageFeasible(ci,value,bit))allowed|=bit;
-    candidates^=bit;
+    const bit=candidates&-candidates;candidates^=bit;
+    if(ci<0||cageFeasible(ci,bit))allowed|=bit;
    }
-   const size=popcount(allowed);if(!size)return;if(size<bestCount){best=i;bestMask=allowed;bestCount=size;if(size===1)break;}
+   const size=pop(allowed);if(!size)return;
+   if(size<bestCount){best=i;bestMask=allowed;bestCount=size;if(size===1)break;}
   }
   if(best<0){count++;return;}
   const row=Math.floor(best/9),col=best%9,box=Math.floor(row/3)*3+Math.floor(col/3),ci=cageOf[best];
@@ -86,9 +89,9 @@ export function countSolutions(p:Puzzle,limit=2):number{
   while(candidates&&count<limit){
    const bit=candidates&-candidates,value=32-Math.clz32(bit);candidates^=bit;
    values[best]=value;rowMask[row]|=bit;colMask[col]|=bit;boxMask[box]|=bit;
-   if(ci>=0){cageUsed[ci]|=bit;cageCurrent[ci]+=value;cageRemaining[ci]--;}
+   if(ci>=0){cageUsed[ci]|=bit;cageRemaining[ci]--;}
    search();
-   if(ci>=0){cageUsed[ci]^=bit;cageCurrent[ci]-=value;cageRemaining[ci]++;}
+   if(ci>=0){cageUsed[ci]^=bit;cageRemaining[ci]++;}
    rowMask[row]^=bit;colMask[col]^=bit;boxMask[box]^=bit;values[best]=0;
   }
  };
