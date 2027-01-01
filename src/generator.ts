@@ -15,7 +15,7 @@ export type DifficultyAnalysis={difficulty:Difficulty;score:number;clueCount:num
 
 type DifficultyPreset={minClues:number;maxClues:number;minCageSize:number;maxCageSize:number};
 export const DIFFICULTY_PRESETS:Record<Difficulty,DifficultyPreset>={
- Beginner:{minClues:42,maxClues:48,minCageSize:2,maxCageSize:2},
+ Beginner:{minClues:42,maxClues:48,minCageSize:2,maxCageSize:3},
  Easy:{minClues:36,maxClues:41,minCageSize:2,maxCageSize:3},
  Medium:{minClues:31,maxClues:35,minCageSize:2,maxCageSize:4},
  Hard:{minClues:27,maxClues:30,minCageSize:2,maxCageSize:5},
