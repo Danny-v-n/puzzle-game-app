@@ -97,7 +97,6 @@ export function countSolutions(p:Puzzle,limit=2):number{
  };
  search();return count;
 }
-function popcount(value:number):number{let count=0;while(value){value&=value-1;count++;}return count;}
 
 function connected(cells:number[]):boolean{
  if(!cells.length)return false;const allowed=new Set(cells),seen=new Set<number>([cells[0]]),stack=[cells[0]];
