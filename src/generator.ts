@@ -20,7 +20,8 @@ export const DIFFICULTY_PRESETS:Record<Difficulty,Omit<GenerationParameters,'dif
  Hard:{minClues:27,maxClues:30,minCageSize:2,maxCageSize:5},
  Expert:{minClues:23,maxClues:26,minCageSize:2,maxCageSize:6}
 };
-const base=Array.from({length:81},(_,i)=>((Math.floor(i/9)%3)*3+Math.floor(i/27)*3+Math.floor((i%9)/3)+i%3)%9);
+// Standard valid Sudoku pattern: (row * 3 + floor(row / 3) + column) mod 9.
+const base=Array.from({length:81},(_,i)=>((Math.floor(i/9)%3)*3+Math.floor(i/27)+Math.floor((i%9)/3)+i%3)%9);
 function rng(seed:number){let state=seed>>>0;return()=>{state=(state+0x6D2B79F5)|0;let t=state;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
 function shuffled<T>(items:T[],random:()=>number):T[]{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function makeSolution(random:()=>number):number[]{
