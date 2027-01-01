@@ -4,7 +4,7 @@ import {puzzles,classicPuzzles} from './puzzles';
 import './cage.css';
 import {clearSave,loadSave,loadSettings,storeSave,storeSettings} from './storage';
 import {isSolved,isValidEntry} from './logic';
-import type {Difficulty,SaveState,Puzzle} from './types';
+import type {Difficulty,SaveState} from './types';
 const levels:Difficulty[]=['Beginner','Easy','Medium','Hard','Expert'];
 const empty=():SaveState=>({values:Array(81).fill(0),notes:Array.from({length:81},()=>[]),elapsed:0,hints:0,completed:false,startedAt:Date.now()});
 export default function App(){
@@ -12,7 +12,7 @@ export default function App(){
  const [settings,setSettings]=useState({errors:true,hints:true,notes:true,...loadSettings()}),[tick,setTick]=useState(0),[save,setSave]=useState<SaveState|null>(null),[active,setActive]=useState<number|null>(null),[history,setHistory]=useState<number[][]>([]),[confirmReset,setConfirmReset]=useState(false),[noteMode,setNoteMode]=useState(false);
  const all=[...puzzles,...classicPuzzles];const puzzle=all.find(p=>p.id===selected);const isCage=!!puzzle?.cages.length;
  useEffect(()=>{const t=window.setInterval(()=>setTick(x=>x+1),1000);return()=>clearInterval(t)},[]);
- useEffect(()=>{if(puzzle){setSave(loadSave(puzzle.id)||empty());setActive(null);setHistory([])}},[selected]);
+ useEffect(()=>{if(puzzle){const saved=loadSave(puzzle.id);const fresh=empty();const initial=saved?{...saved,values:saved.values.map((v,i)=>v||puzzle.givens[i])}:{...fresh,values:[...puzzle.givens]};setSave(initial);setActive(null);setHistory([])}},[selected]);
  useEffect(()=>{storeSettings(settings)},[settings]);useEffect(()=>{if(puzzle&&save)storeSave(puzzle.id,save)},[puzzle,save]);
  const elapsed=save?save.elapsed+(save.startedAt&&!save.completed?Math.max(0,Math.floor((Date.now()-save.startedAt)/1000)):0):0;
  const progress=useMemo(()=>all.map(p=>({p,done:loadSave(p.id)?.completed??false})),[tick]);
