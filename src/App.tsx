@@ -6,8 +6,7 @@ import {clearSave,loadSave,loadSettings,storeSave,storeSettings} from './storage
 import {isSolved} from './logic';
 import {activitySummary,recordActiveSecond,recordCompletion,setActive as setActiveGame,getActive} from './activity';
 import {FutoshikiGame,WordleGame} from './extraGames';
-import type {Difficulty,SaveState,Puzzle} from './types';
-const levels:Difficulty[]=['Beginner','Easy','Medium','Hard','Expert'];
+import type {SaveState,Puzzle} from './types';
 const puzzleIndices=[0,2,4,6,8];
 function cagePath(p:Puzzle):string{
  const inset=8,clearance=8;
