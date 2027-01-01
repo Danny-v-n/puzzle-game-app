@@ -1,5 +1,7 @@
 import type {Puzzle,PuzzleTag} from './types';
 import {puzzles,classicPuzzles} from './puzzles';
+import {generatePuzzle,type GenerationParameters} from './generator';
+import {countSolutions,validatePuzzle} from './logic';
 
 export type PuzzleRecord=Puzzle&{showInApp:boolean;tags:PuzzleTag[];createdAt?:string};
 const STORAGE_KEY='puzzle-club:puzzle-database:v1';
@@ -25,3 +27,10 @@ export function updatePuzzleVisibility(id:string,showInApp:boolean):PuzzleRecord
 }
 export function getVisiblePuzzles():PuzzleRecord[]{return getPuzzleDatabase().filter(p=>p.showInApp);}
 export function getDefaultPuzzles():PuzzleRecord[]{return getPuzzleDatabase().filter(p=>p.tags.includes('default'));}
+
+export function generateAndStorePuzzle(options:GenerationParameters,showInApp=false):PuzzleRecord{
+ const puzzle=generatePuzzle(options);
+ const errors=validatePuzzle(puzzle);
+ if(errors.length||countSolutions(puzzle,2)!==1)throw new Error('Generated puzzle failed validation: '+(errors.join('; ')||'solution count is not one'));
+ return addPuzzleToDatabase(puzzle,showInApp,['generated']);
+}
