@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: native-mobile-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   android:
@@ -53,7 +53,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
           cache: npm
       - run: npm ci
       - name: Build web assets for Capacitor
