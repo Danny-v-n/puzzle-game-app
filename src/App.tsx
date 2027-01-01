@@ -7,7 +7,7 @@ import {isSolved,isValidEntry} from './logic';
 import type {Difficulty,SaveState,Puzzle} from './types';
 const levels:Difficulty[]=['Beginner','Easy','Medium','Hard','Expert'];
 function cagePath(p:Puzzle):string{
- const inset=7,gap=7;
+ const inset=12,gap=12;
  const horizontal=new Map<number,Array<[number,number]>>();
  const vertical=new Map<number,Array<[number,number]>>();
  const add=(map:Map<number,Array<[number,number]>>,line:number,a:number,b:number)=>{
