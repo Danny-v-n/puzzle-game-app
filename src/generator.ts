@@ -56,6 +56,7 @@ function makeCages(solution:number[],minSize:number,maxSize:number,random:()=>nu
    cells.push(next);remove(next);
   }
   if(cells.length<minSize){
+   if(cells.length!==1)return [];
    const adjacent=cages.find(c=>c.cells.length<maxSize&&c.cells.some(cell=>
     Math.abs(Math.floor(cell/9)-Math.floor(start/9))+Math.abs(cell%9-start%9)===1
    )&&!c.cells.some(cell=>solution[cell]===solution[start]));
