@@ -12,6 +12,17 @@ describe('parameterized puzzle generation',()=>{
   expect(puzzle.tags).toContain('generated');
   expect(puzzle.showInApp).toBe(false);
  });
+ it('generates Killer Sudoku with cages only and cage sizes from 2 through the level cap',()=>{
+  const caps={Beginner:2,Easy:3,Medium:4,Hard:5,Expert:5} as const;
+  for(const difficulty of Object.keys(caps) as (keyof typeof caps)[]){
+   const puzzle=generatePuzzle({difficulty,kind:'killer',seed:12345,maxAttempts:500});
+   expect(puzzle.givens).toEqual(Array(81).fill(0));
+   expect(puzzle.cages.length).toBeGreaterThan(0);
+   expect(puzzle.cages.every(c=>c.cells.length>=2&&c.cells.length<=caps[difficulty])).toBe(true);
+   expect(validatePuzzle(puzzle)).toEqual([]);
+   expect(countSolutions(puzzle,2)).toBe(1);
+  }
+ });
  it('reports measurable puzzle parameters without pretending to have a human-technique rating',()=>{
   const puzzle=generatePuzzle({difficulty:'Beginner',kind:'classic',minClues:45,maxClues:45,seed:12345,maxAttempts:40});
   const analysis=analyzeDifficulty(puzzle);
