@@ -400,3 +400,11 @@ body:not(.professor-theme) .hero-octo img{filter:drop-shadow(0 5px 13px #9b87c55
 .classic-board .sudoku-grid-overlay .grid-bold{stroke:#a995d5;stroke-width:3.1}
 .professor-theme .classic-board .sudoku-grid-overlay .grid-thin{stroke:#c2d3c4}
 .professor-theme .classic-board .sudoku-grid-overlay .grid-bold{stroke:#5e8064;stroke-width:3.1}
+
+
+/* Futoshiki: remove the filled board backing; keep cell states readable. */
+.futo-grid,
+body:not(.professor-theme) .futo-grid,
+.professor-theme .futo-grid{
+  background:transparent!important;
+}
