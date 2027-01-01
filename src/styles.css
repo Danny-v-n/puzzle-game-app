@@ -14,6 +14,8 @@
 .futo-art{font-size:22px;line-height:1.8;font-weight:700;color:#54735e;text-align:center}.wordle-art{display:flex;gap:3px}.wordle-art i{font-style:normal;width:17px;height:20px;display:grid;place-items:center;background:#688c65;color:white;font-size:11px;font-weight:700;border-radius:2px}
 @media(max-width:420px){.extra-shell{padding-left:17px;padding-right:17px}.futo-grid{max-width:100%}.futo-cell{font-size:clamp(10px,3.8vw,20px)}.wordle-keyrow button{height:39px;font-size:11px}}
 
-/* Keep the Futoshiki board comfortably inset on narrow screens. */
-.futo-grid{width:calc(100% - 24px);max-width:420px;margin:12px auto 0}
-@media(max-width:420px){.futo-grid{width:calc(100% - 18px);max-width:390px}}
+
+/* Explicit outer gutter around the Futoshiki playing surface. */
+.futo-board-frame{width:100%;padding:0 22px;margin:12px auto 0}
+.futo-board-frame .futo-grid{width:100%;max-width:390px;margin:0 auto;}
+@media(max-width:420px){.futo-board-frame{padding-left:18px;padding-right:18px}.futo-board-frame .futo-grid{max-width:100%}}
