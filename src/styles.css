@@ -70,3 +70,37 @@ body{background:radial-gradient(ellipse at 50% -10%,#34305d 0%,#17162d 42%,#1010
 @keyframes octo-dance{from{transform:rotate(-12deg) translateY(2px)}to{transform:rotate(12deg) translateY(-7px)}}
 .octo-confetti{position:absolute;right:10px;top:3px;color:#f17bd5;letter-spacing:5px;font-size:17px;opacity:.85}
 @media(max-width:420px){.hero{padding-top:22px}.hero-octo{height:100px}.hero-octo img{height:98px}.octo-celebration{gap:8px;padding:10px}.octo-celebration img{width:78px;height:64px}.octo-celebration strong{font-size:17px}}
+
+/* Compact game-library home screen matching the supplied Puzzle Octo reference. */
+.shell{max-width:620px;min-height:100vh;padding:0 24px 42px;position:relative;overflow:hidden}
+.shell:after{content:"";position:fixed;z-index:-1;left:0;right:0;bottom:0;height:76px;background:linear-gradient(180deg,transparent,#24214c 40%,#34316c);clip-path:polygon(0 42%,5% 42%,5% 58%,13% 58%,13% 38%,25% 38%,25% 52%,34% 52%,34% 70%,43% 70%,43% 48%,54% 48%,54% 65%,67% 65%,67% 48%,75% 48%,75% 30%,86% 30%,86% 52%,94% 52%,94% 65%,100% 65%,100% 100%,0 100%)}
+.shell>.topbar{display:none}
+.home-hero{padding:26px 0 25px;text-align:center}
+.hero-octo{height:142px;margin:0 auto 0}
+.hero-octo img{height:136px;width:200px}
+.hero-spark{font-size:23px}
+.hero-spark.spark-one{right:17%;top:22px;color:#f16bd0}
+.hero-spark.spark-two{left:16%;top:64px;color:#8ab9f3}
+.hero-spark.spark-three{right:31%;top:26px;color:#f16bd0}
+.home-brand-title{font-family:'DM Sans',sans-serif!important;font-size:clamp(38px,9vw,54px)!important;font-weight:900;letter-spacing:-2px!important;line-height:1!important;margin:0!important;color:#f8f6ff}
+.home-brand-title em{font-style:normal;font-family:inherit!important;color:#f16bd0!important}
+.home-game-list{display:grid;gap:13px;margin:18px 0 0}
+.home-game-card{width:100%;height:91px;display:flex;align-items:center;gap:22px;padding:0 25px;border:2px solid #554b82;border-radius:25px;background:linear-gradient(120deg,#211e3d,#1b1933 65%,#211e3d);color:#fff;text-align:left;box-shadow:0 7px 20px #05040e55,inset 0 1px 0 #9c8acb33;transition:transform .12s,border-color .12s}
+.home-game-card:active{transform:scale(.985);border-color:#f16bd0}
+.home-game-card strong{font-size:clamp(17px,4.6vw,24px);font-weight:750;letter-spacing:-.4px;flex:1}
+.home-chevron{color:#c69af4;stroke-width:3}
+.home-game-icon{width:66px;height:62px;flex:0 0 66px;display:flex;align-items:center;justify-content:center;color:#e8e4ff}
+.sudoku-icon{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:58px;height:58px;border:4px solid #f5f2ff;border-radius:4px;overflow:hidden}
+.sudoku-icon i{border-right:3px solid #f5f2ff;border-bottom:3px solid #f5f2ff}
+.sudoku-icon i:nth-child(3n){border-right:0}.sudoku-icon i:nth-child(n+7){border-bottom:0}
+.killer-icon{font-size:69px;font-weight:300;line-height:1;color:#e9e5ff}
+.inequality-icon{font-size:47px;font-weight:500;letter-spacing:1px;color:#c58af0}
+.wordle-icon{width:58px;height:58px;border:4px solid #f4f1ff;border-radius:10px;font-size:34px;font-weight:700}
+@media(max-width:420px){.shell{padding-left:22px;padding-right:22px}.home-hero{padding-top:23px;padding-bottom:24px}.hero-octo{height:130px}.hero-octo img{height:124px}.home-game-card{height:91px;padding:0 19px;gap:18px;border-radius:24px}.home-game-icon{width:61px;flex-basis:61px}.home-game-list{gap:13px}}
+/* Improve Sudoku line hierarchy and cell readability. */
+.board{border:3px solid #d5c9ff;box-shadow:0 0 0 5px #292344,0 12px 30px #07061166}
+.cell{border-right:1px solid #777094;border-bottom:1px solid #777094}
+.cell:nth-child(3n){border-right:3px solid #c5b6f2}
+.cell:nth-child(n+19):nth-child(-n+27),.cell:nth-child(n+46):nth-child(-n+54){border-bottom:3px solid #c5b6f2}
+.cell:nth-child(9n){border-right:0}
+.cell:nth-child(n+73){border-bottom:0}
