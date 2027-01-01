@@ -15,11 +15,11 @@ export type DifficultyAnalysis={difficulty:Difficulty;score:number;clueCount:num
 
 type DifficultyPreset={minClues:number;maxClues:number;minCageSize:number;maxCageSize:number};
 export const DIFFICULTY_PRESETS:Record<Difficulty,DifficultyPreset>={
- Beginner:{minClues:42,maxClues:48,minCageSize:1,maxCageSize:2},
- Easy:{minClues:36,maxClues:41,minCageSize:1,maxCageSize:3},
- Medium:{minClues:31,maxClues:35,minCageSize:1,maxCageSize:4},
+ Beginner:{minClues:42,maxClues:48,minCageSize:2,maxCageSize:2},
+ Easy:{minClues:36,maxClues:41,minCageSize:2,maxCageSize:3},
+ Medium:{minClues:31,maxClues:35,minCageSize:2,maxCageSize:4},
  Hard:{minClues:27,maxClues:30,minCageSize:2,maxCageSize:5},
- Expert:{minClues:23,maxClues:26,minCageSize:2,maxCageSize:6}
+ Expert:{minClues:23,maxClues:26,minCageSize:2,maxCageSize:5}
 };
 // Standard valid Sudoku pattern: (row * 3 + floor(row / 3) + column) mod 9.
 const base=Array.from({length:81},(_,i)=>((Math.floor(i/9)%3)*3+Math.floor(i/27)+(i%9))%9);
@@ -44,6 +44,7 @@ function makeCages(solution:number[],minSize:number,maxSize:number,random:()=>nu
    const next=shuffled([...frontier],random).find(i=>!cells.some(j=>solution[j]===solution[i]));
    if(next===undefined)break;cells.push(next);remaining.delete(next);
   }
+  if(cells.length<minSize)return [];
   cages.push({id:cages.length,cells,sum:cells.reduce((s,i)=>s+solution[i],0)});
  }
  return cages;
@@ -56,19 +57,24 @@ export function analyzeDifficulty(p:Puzzle):DifficultyAnalysis{
 }
 export function generatePuzzle(options:GenerationParameters):Puzzle{
  const preset=DIFFICULTY_PRESETS[options.difficulty],minClues=options.minClues??preset.minClues,maxClues=options.maxClues??preset.maxClues;
- if(minClues<17||maxClues>81||minClues>maxClues)throw new Error('Invalid clue range; use 17–81 clues.');
+ if(options.kind==='classic'&&(minClues<17||maxClues>81||minClues>maxClues))throw new Error('Invalid clue range; use 17–81 clues.');
+ const minCageSize=options.minCageSize??preset.minCageSize,maxCageSize=options.maxCageSize??preset.maxCageSize;
+ if(options.kind==='killer'&&(minCageSize<2||maxCageSize>5||minCageSize>maxCageSize))throw new Error('Killer Sudoku cages must contain between 2 and 5 cells.');
  const random=rng(options.seed??Date.now()),attempts=options.maxAttempts??120;
  for(let attempt=0;attempt<attempts;attempt++){
-  const solution=makeSolution(random),cages=options.kind==='killer'?makeCages(solution,options.minCageSize??preset.minCageSize??1,options.maxCageSize??preset.maxCageSize??4,random):[];
-  const givens=[...solution],indices=shuffled(Array.from({length:81},(_,i)=>i),random);
-  const target=minClues+Math.floor(random()*(maxClues-minClues+1));
-  for(const index of indices){
-   if(givens.filter(Boolean).length<=target)break;
-   const previous=givens[index];givens[index]=0;
-   const candidate:Puzzle={id:'generated-pending',difficulty:options.difficulty,givens,solution,cages};
-   if(countSolutions(candidate,2)!==1)givens[index]=previous;
+  const solution=makeSolution(random),cages=options.kind==='killer'?makeCages(solution,minCageSize,maxCageSize,random):[];
+  if(options.kind==='killer'&&(!cages.length||cages.some(c=>c.cells.length<minCageSize||c.cells.length>maxCageSize)))continue;
+  const givens=options.kind==='killer'?Array(81).fill(0):[...solution];
+  if(options.kind==='classic'){
+   const indices=shuffled(Array.from({length:81},(_,i)=>i),random),target=minClues+Math.floor(random()*(maxClues-minClues+1));
+   for(const index of indices){
+    if(givens.filter(Boolean).length<=target)break;
+    const previous=givens[index];givens[index]=0;
+    const candidate:Puzzle={id:'generated-pending',difficulty:options.difficulty,givens,solution,cages};
+    if(countSolutions(candidate,2)!==1)givens[index]=previous;
+   }
+   if(givens.filter(Boolean).length>maxClues)continue;
   }
-  if(givens.filter(Boolean).length>maxClues)continue;
   const puzzle:Puzzle={id:'generated-pending',difficulty:options.difficulty,givens,solution,cages,showInApp:false,tags:['generated']};
   if(validatePuzzle(puzzle).length===0&&countSolutions(puzzle,2)===1)return puzzle;
  }
