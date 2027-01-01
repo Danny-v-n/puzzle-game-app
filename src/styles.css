@@ -250,3 +250,12 @@ body.professor-theme{background:radial-gradient(ellipse at 50% -10%,#f7fbf7 0%,#
 .professor-theme .hero-octo img{filter:drop-shadow(0 5px 13px #4f8a5c55)}
 .professor-theme .home-game-icon{color:#426d4e}
 .professor-theme .game-art-image{filter:drop-shadow(0 3px 7px #29483322)}
+
+/* Latest usability and contrast refinements */
+.board{background:#fff}
+.som-board{background:#fff}
+.professor-theme .board,.professor-theme .som-board{background:#fff}
+.futo-board-frame{border:0!important;outline:0!important;box-shadow:none!important;padding:0!important;background:transparent!important}
+.futo-grid{border:0!important;outline:0!important;box-shadow:none!important}
+.continue-game{width:100%;min-height:54px;margin:0 0 2px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border:2px solid #8271ae;border-radius:17px;background:#282443;color:#fff;font-weight:700;font-size:16px}
+.professor-theme .continue-game{background:#e5f0e6;border-color:#a9c8ae;color:#315b3b}
