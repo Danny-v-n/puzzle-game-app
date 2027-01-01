@@ -50,7 +50,7 @@ export function countSolutions(p:Puzzle,limit=2):number{
  }
  const cageFeasible=(ci:number,added:number,bit:number):boolean=>{
   const remaining=cageRemaining[ci]-1,sum=cageCurrent[ci]+added,target=cageSum[ci];
-  if(sum>target)return false;if(remaining===0)return sum===target;
+  if(sum>target||(cageUsed[ci]&bit))return false;if(remaining===0)return sum===target;
   const used=cageUsed[ci]|bit;let min=0,max=0,need=remaining,available=0;
   for(let d=1;d<=9;d++)if(!(used&(1<<(d-1)))){available++;if(need>0){min+=d;need--;}}
   if(available<remaining)return false;
