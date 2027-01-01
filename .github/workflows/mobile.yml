@@ -2,7 +2,7 @@ name: Native mobile builds
 
 on:
   push:
-    branches: [mobile-prep]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
