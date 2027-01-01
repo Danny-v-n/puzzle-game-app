@@ -34,20 +34,67 @@ export function isSolved(p:Puzzle,values:number[]):boolean{
  }
  return p.cages.every(c=>new Set(c.cells.map(i=>values[i])).size===c.cells.length&&c.cells.reduce((s,i)=>s+values[i],0)===c.sum);
 }
+// Optimized solver: row/column/box and cage state are maintained incrementally.
 export function countSolutions(p:Puzzle,limit=2):number{
- const values=[...p.givens];let count=0;
+ if(p.givens.length!==81||limit<1)return 0;
+ const values=[...p.givens],rowMask=Array(9).fill(0),colMask=Array(9).fill(0),boxMask=Array(9).fill(0);
+ const cageOf=Array(81).fill(-1),cageSum=p.cages.map(c=>c.sum),cageUsed=p.cages.map(()=>0),cageRemaining=p.cages.map(c=>c.cells.length),cageCurrent=p.cages.map(()=>0);
+ const fullMask=(1<<9)-1;
+ for(let ci=0;ci<p.cages.length;ci++)for(const cell of p.cages[ci].cells){if(cell<0||cell>=81||cageOf[cell]!==-1)return 0;cageOf[cell]=ci;}
+ for(let i=0;i<81;i++){
+  const value=values[i];if(!value)continue;if(!Number.isInteger(value)||value<1||value>9)return 0;
+  const bit=1<<(value-1),row=Math.floor(i/9),col=i%9,box=Math.floor(row/3)*3+Math.floor(col/3),ci=cageOf[i];
+  if((rowMask[row]|colMask[col]|boxMask[box])&bit)return 0;
+  rowMask[row]|=bit;colMask[col]|=bit;boxMask[box]|=bit;
+  if(ci>=0){if(cageUsed[ci]&bit)return 0;cageUsed[ci]|=bit;cageCurrent[ci]+=value;cageRemaining[ci]--;}
+ }
+ const cageFeasible=(ci:number,added:number,bit:number):boolean=>{
+  const remaining=cageRemaining[ci]-1,sum=cageCurrent[ci]+added,target=cageSum[ci];
+  if(sum>target)return false;if(remaining===0)return sum===target;
+  const used=cageUsed[ci]|bit;let min=0,max=0,need=remaining,available=0;
+  for(let d=1;d<=9;d++)if(!(used&(1<<(d-1)))){available++;if(need>0){min+=d;need--;}}
+  if(available<remaining)return false;
+  need=remaining;for(let d=9;d>=1&&need>0;d--)if(!(used&(1<<(d-1)))){max+=d;need--;}
+  return sum+min<=target&&sum+max>=target;
+ };
+ for(let ci=0;ci<p.cages.length;ci++){
+  const remaining=cageRemaining[ci];if(remaining===0){if(cageCurrent[ci]!==cageSum[ci])return 0;continue;}
+  let min=0,max=0,need=remaining,available=0;
+  for(let d=1;d<=9;d++)if(!(cageUsed[ci]&(1<<(d-1)))){available++;if(need>0){min+=d;need--;}}
+  if(available<remaining)return 0;need=remaining;
+  for(let d=9;d>=1&&need>0;d--)if(!(cageUsed[ci]&(1<<(d-1)))){max+=d;need--;}
+  if(cageCurrent[ci]+min>cageSum[ci]||cageCurrent[ci]+max<cageSum[ci])return 0;
+ }
+ let count=0;
  const search=():void=>{
   if(count>=limit)return;
-  let best=-1,bestOpts:number[]|null=null;
+  let best=-1,bestMask=0,bestCount=10;
   for(let i=0;i<81;i++)if(values[i]===0){
-   const opts:number[]=[];for(let n=1;n<=9;n++)if(isValidEntry(p,values,i,n))opts.push(n);
-   if(!opts.length)return;if(bestOpts===null||opts.length<bestOpts.length){best=i;bestOpts=opts;if(opts.length===1)break;}
+   const row=Math.floor(i/9),col=i%9,box=Math.floor(row/3)*3+Math.floor(col/3);
+   let candidates=fullMask&~(rowMask[row]|colMask[col]|boxMask[box]),ci=cageOf[i],allowed=0;
+   while(candidates){
+    const bit=candidates&-candidates,value=32-Math.clz32(bit);
+    if(ci<0||cageFeasible(ci,value,bit))allowed|=bit;
+    candidates^=bit;
+   }
+   const size=popcount(allowed);if(!size)return;if(size<bestCount){best=i;bestMask=allowed;bestCount=size;if(size===1)break;}
   }
-  if(best===-1){if(isSolved(p,values))count++;return;}
-  for(const n of bestOpts!){values[best]=n;search();values[best]=0;if(count>=limit)return;}
+  if(best<0){count++;return;}
+  const row=Math.floor(best/9),col=best%9,box=Math.floor(row/3)*3+Math.floor(col/3),ci=cageOf[best];
+  let candidates=bestMask;
+  while(candidates&&count<limit){
+   const bit=candidates&-candidates,value=32-Math.clz32(bit);candidates^=bit;
+   values[best]=value;rowMask[row]|=bit;colMask[col]|=bit;boxMask[box]|=bit;
+   if(ci>=0){cageUsed[ci]|=bit;cageCurrent[ci]+=value;cageRemaining[ci]--;}
+   search();
+   if(ci>=0){cageUsed[ci]^=bit;cageCurrent[ci]-=value;cageRemaining[ci]++;}
+   rowMask[row]^=bit;colMask[col]^=bit;boxMask[box]^=bit;values[best]=0;
+  }
  };
  search();return count;
 }
+function popcount(value:number):number{let count=0;while(value){value&=value-1;count++;}return count;}
+
 function connected(cells:number[]):boolean{
  if(!cells.length)return false;const allowed=new Set(cells),seen=new Set<number>([cells[0]]),stack=[cells[0]];
  while(stack.length){const i=stack.pop()!,r=Math.floor(i/9),c=i%9;for(const j of [r?i-9:-1,r<8?i+9:-1,c?i-1:-1,c<8?i+1:-1])if(j>=0&&allowed.has(j)&&!seen.has(j)){seen.add(j);stack.push(j);}}
