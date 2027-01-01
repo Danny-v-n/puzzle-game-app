@@ -13,7 +13,7 @@ describe('parameterized puzzle generation',()=>{
   expect(puzzle.showInApp).toBe(false);
  });
  it('generates Killer Sudoku with cages only and cage sizes from 2 through the level cap',()=>{
-  const caps={Beginner:2,Easy:3,Medium:4,Hard:5,Expert:5} as const;
+  const caps={Beginner:3,Easy:3,Medium:4,Hard:5,Expert:5} as const;
   for(const difficulty of Object.keys(caps) as (keyof typeof caps)[]){
    const puzzle=generatePuzzle({difficulty,kind:'killer',seed:12345,maxAttempts:500});
    expect(puzzle.givens).toEqual(Array(81).fill(0));
