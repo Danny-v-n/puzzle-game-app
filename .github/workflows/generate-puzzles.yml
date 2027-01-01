@@ -25,7 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
+          cache: npm
+      - run: npm ci
       - name: Generate 10 puzzles for each Sudoku and Futoshiki game
         run: npx --yes tsx scripts/generate-full-catalogue.ts
       - name: Run tests and production build
