@@ -7,7 +7,7 @@ import {isSolved,isValidEntry} from './logic';
 import type {Difficulty,SaveState,Puzzle} from './types';
 const levels:Difficulty[]=['Beginner','Easy','Medium','Hard','Expert'];
 function cagePath(p:Puzzle):string{
- const inset=7;
+ const inset=7,gap=7;
  const horizontal=new Map<number,Array<[number,number]>>();
  const vertical=new Map<number,Array<[number,number]>>();
  const add=(map:Map<number,Array<[number,number]>>,line:number,a:number,b:number)=>{
@@ -26,9 +26,18 @@ function cagePath(p:Puzzle):string{
  const merge=(map:Map<number,Array<[number,number]>>,horizontalLine:boolean)=>{
   const result:string[]=[];
   for(const [line,items] of map){
-   items.sort((a,b)=>a[0]-b[0]);let [lo,hi]=items[0];
-   for(const [a,b] of items.slice(1)){if(a<=hi+0.1)hi=Math.max(hi,b);else{result.push(horizontalLine?`M ${lo},${line} L ${hi},${line}`:`M ${line},${lo} L ${line},${hi}`);lo=a;hi=b;}}
-   result.push(horizontalLine?`M ${lo},${line} L ${hi},${line}`:`M ${line},${lo} L ${line},${hi}`);
+   items.sort((a,b)=>a[0]-b[0]);let [lo,hi]=items[0];const ranges:Array<[number,number]>=[];
+   for(const [a,b] of items.slice(1)){if(a<=hi+0.1)hi=Math.max(hi,b);else{ranges.push([lo,hi]);lo=a;hi=b;}}
+   ranges.push([lo,hi]);
+   for(const [from,to] of ranges){
+    const cuts=[from,...[300,600].filter(v=>v>from&&v<to),to];
+    for(let i=0;i<cuts.length-1;i++){
+     let a=cuts[i],b=cuts[i+1];
+     if(i>0)a+=gap;if(i<cuts.length-2)b-=gap;
+     if(i===0&&a===0)a+=gap;if(i===cuts.length-2&&b===900)b-=gap;
+     if(b>a)result.push(horizontalLine?`M ${a},${line} L ${b},${line}`:`M ${line},${a} L ${line},${b}`);
+    }
+   }
   }
   return result;
  };
