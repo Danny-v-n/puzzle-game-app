@@ -1,0 +1,67 @@
+name: Generate puzzle catalogue
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: Puzzle type
+        required: true
+        type: choice
+        options: [classic, killer]
+        default: killer
+      difficulty:
+        description: Difficulty
+        required: true
+        type: choice
+        options: [Beginner, Easy, Medium, Hard, Expert]
+        default: Medium
+      count:
+        description: Number of puzzles to generate (1–25)
+        required: true
+        default: "1"
+        type: string
+      show_in_app:
+        description: Show generated puzzles in the app immediately
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: write
+concurrency:
+  group: puzzle-catalogue-generation
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Generate and validate puzzles
+        env:
+          PUZZLE_KIND: ${{ inputs.kind }}
+          PUZZLE_DIFFICULTY: ${{ inputs.difficulty }}
+          PUZZLE_COUNT: ${{ inputs.count }}
+          SHOW_IN_APP: ${{ inputs.show_in_app }}
+        run: npx --yes tsx scripts/generate-puzzles.ts
+      - name: Run tests and production build
+        run: |
+          npm test
+          npm run build
+      - name: Commit generated catalogue
+        run: |
+          if git diff --quiet -- src/generatedPuzzles.ts; then
+            echo "No catalogue changes were produced."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/generatedPuzzles.ts
+          git commit -m "Add generated ${{ inputs.kind }} ${{ inputs.difficulty }} puzzles"
+          git push origin HEAD:main
