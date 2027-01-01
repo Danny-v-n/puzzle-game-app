@@ -1,7 +1,7 @@
 import {useEffect,useMemo,useState} from 'react';
 import {ArrowLeft,RotateCcw} from 'lucide-react';
 
-const mascot=window.location.pathname.includes('/professor')?'/puzzle-game-app/professor.svg':'/puzzle-game-app/octo.svg';
+const mascot=window.location.pathname.includes('/professor')?'/puzzle-game-app/professor-approved.webp':'/puzzle-game-app/octo-approved.webp';
 type Size=5|8;
 type Inequality={a:number;b:number;sign:'<'|'>'};
 function makeFutoshiki(size:Size){

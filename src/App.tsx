@@ -46,7 +46,7 @@ function cagePath(p:Puzzle):string{
 const empty=():SaveState=>({values:Array(81).fill(0),notes:Array.from({length:81},()=>[]),elapsed:0,hints:0,completed:false,startedAt:null});
 export default function App(){
  const professorTheme=window.location.pathname.includes('/professor');
- const mascot=professorTheme?'/puzzle-game-app/professor.svg':'/puzzle-game-app/octo.svg';
+ const mascot=professorTheme?'/puzzle-game-app/professor-approved.webp':'/puzzle-game-app/octo-approved.webp';
  const gameArtBase='/puzzle-game-app/';
  useEffect(()=>{document.body.classList.toggle('professor-theme',professorTheme);return()=>document.body.classList.remove('professor-theme')},[professorTheme]);
  const [selected,setSelected]=useState<string|null>(null),[mode,setMode]=useState<'som'|'classic'>('som'),[settingsOpen,setSettingsOpen]=useState(false);
