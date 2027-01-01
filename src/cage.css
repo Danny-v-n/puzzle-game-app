@@ -1,6 +1,5 @@
 /* Killer Sudoku cage borders are drawn as continuous SVG paths, not cell fragments. */
 .som-board{position:relative}
-.som-board .cell.cage-top,.som-board .cell.cage-bottom,.som-board .cell.cage-left,.som-board .cell.cage-right{border-color:transparent!important}
 .som-board .cage-overlay{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible;pointer-events:none}
 .som-board .cage-overlay path{fill:none;stroke:#008fc9;stroke-width:3.2;stroke-dasharray:13 9;stroke-linecap:butt;stroke-linejoin:miter;vector-effect:non-scaling-stroke}
 .som-board .cell.cage-start{padding-top:8px}
