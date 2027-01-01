@@ -33,26 +33,37 @@ function makeSolution(random:()=>number):number[]{
  return rows.flatMap(r=>cols.map(c=>digits[base[r*9+c]]));
 }
 function makeCages(solution:number[],minSize:number,maxSize:number,random:()=>number):Cage[]{
- const remaining=new Set(Array.from({length:81},(_,i)=>i)),cages:Cage[]=[];
- while(remaining.size){
-  const start=shuffled([...remaining],random)[0],cells=[start];remaining.delete(start);
+ const remaining:number[]=Array.from({length:81},(_,i)=>i),position=Int16Array.from({length:81},(_,i)=>i),cages:Cage[]=[];
+ const remove=(cell:number)=>{
+  const at=position[cell];if(at<0)return;
+  const last=remaining.pop()!;if(at<remaining.length){remaining[at]=last;position[last]=at;}position[cell]=-1;
+ };
+ while(remaining.length){
+  const start=remaining[Math.floor(random()*remaining.length)],cells=[start];remove(start);
   const target=minSize+Math.floor(random()*(maxSize-minSize+1));
   while(cells.length<target){
-   const frontier=new Set<number>();
-   for(const i of cells){const r=Math.floor(i/9),c=i%9;for(const j of [r?i-9:-1,r<8?i+9:-1,c?i-1:-1,c<8?i+1:-1])if(j>=0&&remaining.has(j))frontier.add(j);}
-   if(!frontier.size)break;
-   const next=shuffled([...frontier],random).find(i=>!cells.some(j=>solution[j]===solution[i]));
-   if(next===undefined)break;cells.push(next);remaining.delete(next);
+   const frontier:number[]=[],seen=new Set<number>();
+   for(const cell of cells){
+    const row=Math.floor(cell/9),col=cell%9;
+    for(const next of [row?cell-9:-1,row<8?cell+9:-1,col?cell-1:-1,col<8?cell+1:-1]){
+     if(next>=0&&position[next]>=0&&!seen.has(next)&&!cells.some(existing=>solution[existing]===solution[next])){
+      seen.add(next);frontier.push(next);
+     }
+    }
+   }
+   if(!frontier.length)break;
+   const next=frontier[Math.floor(random()*frontier.length)];
+   cells.push(next);remove(next);
   }
   if(cells.length<minSize){
-   // Avoid stranded one-cell cages: merge the final cell into an adjacent cage
-   // when the cage stays within the configured maximum and keeps unique digits.
-   const adjacent=cages.find(c=>c.cells.length<maxSize&&c.cells.some(i=>Math.abs(Math.floor(i/9)-Math.floor(start/9))+Math.abs(i%9-start%9)===1)&&!c.cells.some(i=>solution[i]===solution[start]));
+   const adjacent=cages.find(c=>c.cells.length<maxSize&&c.cells.some(cell=>
+    Math.abs(Math.floor(cell/9)-Math.floor(start/9))+Math.abs(cell%9-start%9)===1
+   )&&!c.cells.some(cell=>solution[cell]===solution[start]));
    if(!adjacent)return [];
    adjacent.cells.push(start);adjacent.sum+=solution[start];
    continue;
   }
-  cages.push({id:cages.length,cells,sum:cells.reduce((s,i)=>s+solution[i],0)});
+  cages.push({id:cages.length,cells,sum:cells.reduce((sum,cell)=>sum+solution[cell],0)});
  }
  return cages;
 }
@@ -74,13 +85,14 @@ export function generatePuzzle(options:GenerationParameters):Puzzle{
   const givens=options.kind==='killer'?Array(81).fill(0):[...solution];
   if(options.kind==='classic'){
    const indices=shuffled(Array.from({length:81},(_,i)=>i),random),target=minClues+Math.floor(random()*(maxClues-minClues+1));
+   let clueCount=81;
    for(const index of indices){
-    if(givens.filter(Boolean).length<=target)break;
+    if(clueCount<=target)break;
     const previous=givens[index];givens[index]=0;
     const candidate:Puzzle={id:'generated-pending',difficulty:options.difficulty,givens,solution,cages};
-    if(countSolutions(candidate,2)!==1)givens[index]=previous;
+    if(countSolutions(candidate,2)!==1)givens[index]=previous;else clueCount--;
    }
-   if(givens.filter(Boolean).length>maxClues)continue;
+   if(clueCount>maxClues)continue;
   }
   const puzzle:Puzzle={id:'generated-pending',difficulty:options.difficulty,givens,solution,cages,showInApp:false,tags:['generated']};
   if(validatePuzzle(puzzle).length===0&&countSolutions(puzzle,2)===1)return puzzle;
