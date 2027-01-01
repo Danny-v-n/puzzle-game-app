@@ -153,3 +153,12 @@ body.professor-theme{background:radial-gradient(ellipse at 50% -10%,#f7f2ff 0%,#
 .professor-theme .octo-celebration strong{color:#70549e}
 .professor-theme .octo-celebration span{color:#39304d}
 .professor-theme .octo-celebration small{color:#7b6d8d}
+
+/* Actual pixel mascot and dedicated illustrated game thumbnails. */
+.brand-mascot{width:48px;height:46px;object-fit:contain;image-rendering:pixelated}
+.hero-octo img{width:218px;height:155px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 5px 13px #a77af8aa)}
+.home-game-icon{width:66px;height:66px;flex-basis:66px}
+.game-art-image{width:64px;height:64px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 7px #08061155)}
+.octo-celebration img{width:94px;height:76px;object-fit:contain;image-rendering:pixelated}
+.professor-theme .game-art-image{filter:drop-shadow(0 3px 7px #29483322)}
+.professor-theme .hero-octo img{filter:drop-shadow(0 5px 13px #6c967055)}
