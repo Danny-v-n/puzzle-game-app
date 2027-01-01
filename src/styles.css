@@ -104,3 +104,52 @@ body{background:radial-gradient(ellipse at 50% -10%,#34305d 0%,#17162d 42%,#1010
 .cell:nth-child(n+19):nth-child(-n+27),.cell:nth-child(n+46):nth-child(-n+54){border-bottom:3px solid #c5b6f2}
 .cell:nth-child(9n){border-right:0}
 .cell:nth-child(n+73){border-bottom:0}
+
+/* Professor edition: same game engine and layout, separate light visual identity. */
+body.professor-theme{background:radial-gradient(ellipse at 50% -10%,#f7f2ff 0%,#f4f6fb 55%,#e9edf6 100%);color:#24233b}
+.professor-theme .shell,.professor-theme .play-shell,.professor-theme .extra-shell{color:#24233b}
+.professor-theme .home-brand-title{color:#25243d}
+.professor-theme .home-brand-title em{color:#6e55a6!important}
+.professor-theme .home-game-card{background:linear-gradient(120deg,#fff,#f3effb 65%,#eee9f8);border-color:#cfc4e7;color:#29243f;box-shadow:0 7px 20px #493b6818,inset 0 1px 0 #fff}
+.professor-theme .home-chevron{color:#8066b6}
+.professor-theme .home-game-icon{color:#604b8c}
+.professor-theme .sudoku-icon{border-color:#5f4b89}
+.professor-theme .sudoku-icon i{border-color:#5f4b89}
+.professor-theme .killer-icon{color:#6c58a0}
+.professor-theme .inequality-icon{color:#6d55a0}
+.professor-theme .wordle-icon{border-color:#5f4b89}
+.professor-theme .shell:after{background:linear-gradient(180deg,transparent,#d8d1ec 40%,#c2b5df)}
+.professor-theme .hero-spark{color:#8e70bf}
+.professor-theme .topbar{border-color:#ded8eb}
+.professor-theme .brand,.professor-theme .brand.compact,.professor-theme .play-heading h1,.professor-theme .extra-heading h1{color:#29243f}
+.professor-theme .eyebrow{color:#84749f}
+.professor-theme .icon-btn{background:#eee9f7;border-color:#d6cde7;color:#554575}
+.professor-theme .back-btn{color:#594a77}
+.professor-theme .timer,.professor-theme .futo-timer{color:#70599e}
+.professor-theme .board{background:#fff;border-color:#473b60;box-shadow:0 0 0 5px #e4dff0,0 12px 30px #4c3a6618}
+.professor-theme .cell{background:#fff;color:#2d2941;border-color:#c7bfd5}
+.professor-theme .cell:nth-child(3n),.professor-theme .cell:nth-child(n+19):nth-child(-n+27),.professor-theme .cell:nth-child(n+46):nth-child(-n+54){border-color:#65577e}
+.professor-theme .cell.given{color:#6e4b9d}
+.professor-theme .cell.related{background:#f1edf8}
+.professor-theme .cell.active{background:#e5dcf4!important;box-shadow:inset 0 0 0 2px #8566b5}
+.professor-theme .cell.same{background:#eae3f5}
+.professor-theme .number-pad button,.professor-theme .futo-pad button{background:#fff;border-color:#d8d0e5;color:#5a477f}
+.professor-theme .tools button,.professor-theme .cage-caption,.professor-theme .play-foot{color:#80758f}
+.professor-theme .modal{background:#fff;color:#2c2740;border-color:#d9d0e7}
+.professor-theme .modal-level{color:#302842;border-color:#e7e1ef}
+.professor-theme .secondary{background:#f7f4fb;color:#51436f;border-color:#d9d0e7}
+.professor-theme .primary{background:#6f58a0;border-color:#6f58a0;color:#fff}
+.professor-theme .futo-grid{background:#fff;border-color:#54466e;box-shadow:0 0 0 4px #e6e0ef}
+.professor-theme .futo-cell{background:#fff;border-color:#c8bfd6;color:#302842}
+.professor-theme .futo-cell.given{background:#f1edf7;color:#654b91}
+.professor-theme .futo-cell.active{background:#e5dcf4;box-shadow:inset 0 0 0 2px #8566b5}
+.professor-theme .futo-sign{color:#7b5ca8}
+.professor-theme .wordle-tile{background:#fff;border-color:#d5cddd;color:#302842}
+.professor-theme .wordle-tile.correct,.professor-theme .wordle-keyrow button.correct{background:#638c72;border-color:#638c72}
+.professor-theme .wordle-tile.present,.professor-theme .wordle-keyrow button.present{background:#c59a4c;border-color:#c59a4c}
+.professor-theme .wordle-tile.absent,.professor-theme .wordle-keyrow button.absent{background:#91899b;border-color:#91899b}
+.professor-theme .wordle-keyrow button{background:#e5e0eb;color:#322b43}
+.professor-theme .octo-celebration{background:linear-gradient(110deg,#f1eafa,#e8e2f5 60%,#f4eaf5);border-color:#cfc1e4}
+.professor-theme .octo-celebration strong{color:#70549e}
+.professor-theme .octo-celebration span{color:#39304d}
+.professor-theme .octo-celebration small{color:#7b6d8d}
