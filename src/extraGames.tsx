@@ -2,6 +2,7 @@ import {useEffect,useMemo,useState} from 'react';
 import {ArrowLeft,RotateCcw} from 'lucide-react';
 import {recordActiveSecond,recordCompletion} from './activity';
 import {WORD_DICTIONARY,pickRandomWord} from './wordDictionary';
+import {generatedFutoshiki} from './generatedFutoshiki';
 
 const mascot=window.location.pathname.includes('/professor')?'/puzzle-game-app/professor-approved.webp':'/puzzle-game-app/octo-approved.webp';
 type Size=5|8;
@@ -21,7 +22,7 @@ function makeFutoshiki(size:Size){
 }
 export function FutoshikiGame({size,onBack,onNewPuzzle}:{size:Size;onBack:()=>void;onNewPuzzle:()=>void}){
  const savedFuto=(()=>{try{return JSON.parse(localStorage.getItem('puzzle-octo:futoshiki-'+size)||'null')}catch{return null}})();const [values,setValues]=useState<number[]>(savedFuto?.values||[]),[active,setActive]=useState<number|null>(null),[startedAt,setStartedAt]=useState<number|null>(savedFuto?.startedAt??null),[finishedAt,setFinishedAt]=useState<number|null>(savedFuto?.finishedAt??null),[tick,setTick]=useState(0);
- const puzzle=useMemo(()=>makeFutoshiki(size),[size]);
+ const puzzle=useMemo(()=>{const pool=generatedFutoshiki.filter(p=>p.size===size&&p.showInApp);if(!pool.length)return makeFutoshiki(size);const selected=pool[Math.floor(Math.random()*pool.length)];return{solution:selected.solution,inequalities:selected.inequalities,givens:selected.givens};},[size]);
  void tick;
  const board=values.length===size*size?values:puzzle.givens;
  useEffect(()=>{localStorage.setItem('puzzle-octo:futoshiki-'+size,JSON.stringify({values,startedAt,finishedAt}))},[values,startedAt,finishedAt,size]);useEffect(()=>{const t=window.setInterval(()=>setTick(x=>x+1),1000);return()=>window.clearInterval(t)},[]);
