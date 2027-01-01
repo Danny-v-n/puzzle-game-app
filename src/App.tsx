@@ -60,7 +60,7 @@ export default function App(){
  useEffect(()=>{storeSettings(settings)},[settings]);useEffect(()=>{if(puzzle&&save)storeSave(puzzle.id,save)},[puzzle,save]);
  const elapsed=save?save.elapsed+(save.startedAt&&!save.completed?Math.max(0,Math.floor((Date.now()-save.startedAt)/1000)):0):0;
  function category(id:string){return id.startsWith('futoshiki')?'futoshiki':id==='wordle'?'word-puzzle':'sudoku'}
- function choose(id:string,restart=false){if(restart)clearSave(id);setActive(category(id),id);setSelected(id);setPendingGame(null);setSettingsOpen(false)}
+ function choose(id:string,restart=false){if(restart){if(id.startsWith('futoshiki-'))localStorage.removeItem('puzzle-octo:futoshiki-'+id.slice(-1));else if(id==='wordle')localStorage.removeItem('puzzle-octo:word-puzzle');else clearSave(id)}setActive(category(id),id);setSelected(id);setPendingGame(null);setSettingsOpen(false)}
  function hasExisting(id:string){if(id.startsWith('futoshiki'))return !!localStorage.getItem('puzzle-octo:futoshiki-'+id.slice(-1));if(id==='wordle')return !!localStorage.getItem('puzzle-octo:word-puzzle');return !!loadSave(id)}
  function gameLabel(id:string){if(id==='wordle')return 'Word Puzzle';if(id.startsWith('futoshiki-'))return 'Futoshiki '+id.slice(-1)+'×'+id.slice(-1);const p=all.find(x=>x.id===id);return p?(p.cages.length?'Killer Sudoku':'Classic Sudoku'):'Sudoku'}
  const summary=activitySummary();
