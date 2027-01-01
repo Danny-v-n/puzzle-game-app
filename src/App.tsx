@@ -23,6 +23,7 @@ function cagePath(p:Puzzle):string{
    if(col===0||!cells.has(i-1))add(vertical,x+inset,y,y+100);
   }
  }
+ const hLines=[...horizontal.keys()],vLines=[...vertical.keys()];
  const merge=(map:Map<number,Array<[number,number]>>,horizontalLine:boolean)=>{
   const result:string[]=[];
   for(const [line,items] of map){
@@ -30,13 +31,13 @@ function cagePath(p:Puzzle):string{
    for(const [a,b] of items.slice(1)){if(a<=hi+0.1)hi=Math.max(hi,b);else{ranges.push([lo,hi]);lo=a;hi=b;}}
    ranges.push([lo,hi]);
    for(const [from,to] of ranges){
-    const cuts=[from,...[300,600].filter(v=>v>from&&v<to),to];
+    const crossings=(horizontalLine?vLines:hLines).filter(v=>v>from&&v<to);
+    const cuts=[from,...crossings,to];let segments:Array<[number,number]>=[];
     for(let i=0;i<cuts.length-1;i++){
-     let a=cuts[i],b=cuts[i+1];
-     if(i>0)a+=gap;if(i<cuts.length-2)b-=gap;
-     if(i===0&&a===0)a+=gap;if(i===cuts.length-2&&b===900)b-=gap;
-     if(b>a)result.push(horizontalLine?`M ${a},${line} L ${b},${line}`:`M ${line},${a} L ${line},${b}`);
+     const a=cuts[i]+(i===0?0:gap),b=cuts[i+1]-(i===cuts.length-2?0:gap);
+     if(b>a)segments.push([a,b]);
     }
+    for(const [a,b] of segments)result.push(horizontalLine?`M ${a},${line} L ${b},${line}`:`M ${line},${a} L ${line},${b}`);
    }
   }
   return result;
