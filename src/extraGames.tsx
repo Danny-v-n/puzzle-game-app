@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState} from 'react';
-import {ArrowLeft,RotateCcw} from 'lucide-react';
+import {ArrowLeft,ChevronRight,RotateCcw} from 'lucide-react';
 import {recordActiveSecond,recordCompletion} from './activity';
 import {WORD_DICTIONARY,pickRandomWord} from './wordDictionary';
 import {generatedFutoshiki} from './generatedFutoshiki';
