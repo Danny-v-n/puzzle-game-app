@@ -1,4 +1,4 @@
-import {useMemo,useState} from 'react';
+import {useEffect,useMemo,useState} from 'react';
 import {ArrowLeft,RotateCcw} from 'lucide-react';
 
 type Size=5|8;
@@ -19,6 +19,7 @@ function makeFutoshiki(size:Size){
 export function FutoshikiGame({size,errorsEnabled,onToggleErrors,onBack}:{size:Size;errorsEnabled:boolean;onToggleErrors:()=>void;onBack:()=>void}){
  const [values,setValues]=useState<number[]>([]),[active,setActive]=useState<number|null>(null),[startedAt,setStartedAt]=useState<number|null>(null),[finishedAt,setFinishedAt]=useState<number|null>(null),[tick,setTick]=useState(0),[settingsOpen,setSettingsOpen]=useState(false);
  const puzzle=useMemo(()=>makeFutoshiki(size),[size]);
+ void tick;
  const board=values.length===size*size?values:puzzle.givens;
  useEffect(()=>{const t=window.setInterval(()=>setTick(x=>x+1),1000);return()=>window.clearInterval(t)},[]);
  const invalid=useMemo(()=>{
