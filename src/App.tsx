@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useState} from 'react';
+import {useEffect,useState} from 'react';
 import {ArrowLeft,Check,ChevronRight,Lightbulb,RotateCcw,Settings,Undo2,Grid3X3,LockKeyhole} from 'lucide-react';
 import {puzzles,classicPuzzles} from './puzzles';
 import './cage.css';
@@ -52,7 +52,6 @@ export default function App(){
  useEffect(()=>{if(puzzle){const saved=loadSave(puzzle.id);const fresh=empty();const initial=saved?{...saved,values:saved.values.map((v,i)=>v||puzzle.givens[i])}:{...fresh,values:[...puzzle.givens]};setSave(initial);setActive(null);setHistory([])}},[selected]);
  useEffect(()=>{storeSettings(settings)},[settings]);useEffect(()=>{if(puzzle&&save)storeSave(puzzle.id,save)},[puzzle,save]);
  const elapsed=save?save.elapsed+(save.startedAt&&!save.completed?Math.max(0,Math.floor((Date.now()-save.startedAt)/1000)):0):0;
- const progress=useMemo(()=>all.map(p=>({p,done:loadSave(p.id)?.completed??false})),[tick]);
  function choose(id:string){setSelected(id);setSettingsOpen(false)}
  function put(n:number){if(!puzzle||!save||active===null||puzzle.givens[active]||save.completed)return;setHistory(h=>[...h,save.values]);if(noteMode&&settings.notes){const ns=save.notes.map(a=>[...a]);ns[active]=ns[active].includes(n)?ns[active].filter(x=>x!==n):[...ns[active],n];setSave({...save,notes:ns});return;}const values=[...save.values];values[active]=n;const completed=isSolved(puzzle,values);setSave({...save,values,completed,elapsed:completed?elapsed:save.elapsed,startedAt:completed?null:(save.startedAt??Date.now())});}
  function hint(){if(!puzzle||!save||save.completed)return;const candidates=save.values.map((v,i)=>v===0&&!puzzle.givens[i]?i:-1).filter(i=>i>=0);if(!candidates.length)return;const i=candidates[Math.floor(Math.random()*candidates.length)];setHistory(h=>[...h,save.values]);const values=[...save.values];values[i]=puzzle.solution[i];const completed=isSolved(puzzle,values);setSave({...save,values,hints:save.hints+1,completed,elapsed:completed?elapsed:save.elapsed,startedAt:completed?null:(save.startedAt??Date.now())});setActive(i)}
