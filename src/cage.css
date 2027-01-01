@@ -1,0 +1,2 @@
+/* SomSudoku cage boundary styling. Cell-level cage classes are applied by the board renderer. */
+.cell.cage-top{border-top:1.5px dashed #7c9883}.cell.cage-left{border-left:1.5px dashed #7c9883}.cage-sum{position:absolute;top:2px;left:3px;font-size:8px;line-height:1;color:#849b8a;font-weight:700}
