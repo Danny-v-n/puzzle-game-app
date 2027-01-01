@@ -2,7 +2,7 @@
 .som-board{position:relative}
 .som-board>.cell{border:0!important}
 .som-board .som-grid-overlay,
-.som-board .cage-overlay{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);pointer-events:none;overflow:hidden}
+.som-board .cage-overlay{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);pointer-events:none;overflow:hidden}
 .som-board .som-grid-overlay{z-index:2}
 .som-board .som-grid-overlay .grid-thin{fill:none;stroke:#c9c1d8;stroke-width:1.15;vector-effect:non-scaling-stroke}
 .som-board .som-grid-overlay .grid-bold{fill:none;stroke:#817594;stroke-width:3.1;vector-effect:non-scaling-stroke}
