@@ -24,12 +24,14 @@ export function FutoshikiGame({size,errorsEnabled,onToggleErrors,onBack}:{size:S
  useEffect(()=>{const t=window.setInterval(()=>setTick(x=>x+1),1000);return()=>window.clearInterval(t)},[]);
  const invalid=useMemo(()=>{
   const bad=new Set<number>();
-  for(let r=0;r<size;r++)for(let c=0;c<size;c++){const i=r*size+c,v=board[i];if(!v)continue;
-   for(let x=0;x<size;x++){const j=r*size+x;if(j!==i&&board[j]===v){bad.add(i);bad.add(j);}const k=x*size+c;if(k!==i&&board[k]===v){bad.add(i);bad.add(k);}}
+  // The generated puzzle has a known solution. Compare each editable entry
+  // with that solution so valid entries are never marked red because a
+  // neighbouring, incorrect entry breaks a row or inequality.
+  for(let i=0;i<board.length;i++){
+   if(!puzzle.givens[i]&&board[i]!==0&&board[i]!==puzzle.solution[i])bad.add(i);
   }
-  for(const x of puzzle.inequalities){if(board[x.a]&&board[x.b]){const ok=x.sign==='<'?board[x.a]<board[x.b]:board[x.a]>board[x.b];if(!ok){bad.add(x.a);bad.add(x.b);}}}
   return bad;
- },[board,puzzle,size]);
+ },[board,puzzle]);
  const complete=board.every(Boolean)&&invalid.size===0;
  const elapsed=finishedAt!==null&&startedAt!==null?Math.floor((finishedAt-startedAt)/1000):startedAt!==null?Math.floor((Date.now()-startedAt)/1000):0;
  const put=(n:number)=>{if(active===null||puzzle.givens[active]||complete)return;const next=[...board];next[active]=n;setValues(next);if(startedAt===null)setStartedAt(Date.now());if(next.every(Boolean)){const bad=new Set<number>();for(let r=0;r<size;r++)for(let col=0;col<size;col++){const i=r*size+col,v=next[i];for(let x=0;x<size;x++){const j=r*size+x,k=x*size+col;if(j!==i&&next[j]===v)bad.add(i);if(k!==i&&next[k]===v)bad.add(i);}}for(const x of puzzle.inequalities)if(x.sign==='<'?next[x.a]>=next[x.b]:next[x.a]<=next[x.b]){bad.add(x.a);bad.add(x.b);}if(!bad.size)setFinishedAt(Date.now());}};
@@ -43,6 +45,7 @@ export function WordleGame({onBack}:{onBack:()=>void}){
  const done=rows.includes(answer)||rows.length>=6;
  const submit=(guess=current)=>{if(guess.length!==5||done)return;if(!WORDS.includes(guess)){setMessage('Word not in the word list.');setCurrent(guess);return;}const next=[...rows,guess];setRows(next);setCurrent('');setMessage(guess===answer?'Solved!':next.length===6?'The word was '+answer+'.':'');};
  const key=(k:string)=>{if(done)return;setMessage('');if(k==='⌫'){setCurrent(x=>x.slice(0,-1));return;}if(current.length<5){const next=current+k;if(next.length===5)submit(next);else setCurrent(next);}};
+ useEffect(()=>{const onKeyDown=(event:KeyboardEvent)=>{if(event.key==='Backspace'){event.preventDefault();key('⌫');}else if(/^[a-zA-Z]$/.test(event.key)){key(event.key.toUpperCase());}};window.addEventListener('keydown',onKeyDown);return()=>window.removeEventListener('keydown',onKeyDown);},[current,done,rows,answer]);
  const status=(word:string)=>{
   const result=Array(5).fill('absent') as string[];const remaining:Record<string,number>={};
   for(let i=0;i<5;i++){if(word[i]===answer[i])result[i]='correct';else remaining[answer[i]]=(remaining[answer[i]]||0)+1;}
