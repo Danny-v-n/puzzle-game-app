@@ -1,2 +1,23 @@
-import {describe,it,expect} from 'vitest';import {countSolutions,isSolved,isValidEntry,validatePuzzle} from '../src/logic';import {puzzles} from '../src/puzzles';
-describe('SomSudoku puzzle pack',()=>{it('contains two puzzles per difficulty',()=>{expect(puzzles).toHaveLength(10);for(const d of ['Beginner','Easy','Medium','Hard','Expert'])expect(puzzles.filter(p=>p.difficulty===d)).toHaveLength(2);});it('validates every puzzle and its unique solution',()=>{for(const p of puzzles){expect(validatePuzzle(p)).toEqual([]);expect(countSolutions(p,2)).toBe(1);expect(isSolved(p,p.solution)).toBe(true);}});it('rejects repeated digits in rows and cages',()=>{const p=puzzles[0],values=[...p.solution];values[1]=values[0];expect(isValidEntry(p,values,1,values[1])).toBe(false);const empty=Array(81).fill(0);const cage=p.cages[0];empty[cage.cells[0]]=p.solution[cage.cells[0]];expect(isValidEntry(p,empty,cage.cells[1],empty[cage.cells[0]])).toBe(false);});});
+import {describe,it,expect} from 'vitest';
+import {countSolutions,isSolved,isValidEntry,validatePuzzle} from '../src/logic';
+import {puzzles,classicPuzzles} from '../src/puzzles';
+describe('Killer Sudoku puzzle pack',()=>{
+ it('contains ten puzzles with two per difficulty and no starting digits',()=>{
+  expect(puzzles).toHaveLength(10);
+  for(const d of ['Beginner','Easy','Medium','Hard','Expert'])expect(puzzles.filter(p=>p.difficulty===d)).toHaveLength(2);
+  for(const p of puzzles)expect(p.givens).toEqual(Array(81).fill(0));
+ });
+ it('has connected cages and exactly one valid solution for every Killer Sudoku',()=>{
+  for(const p of puzzles){expect(validatePuzzle(p)).toEqual([]);expect(countSolutions(p,2)).toBe(1);expect(isSolved(p,p.solution)).toBe(true);}
+ });
+ it('keeps classic Sudoku as a separate prefilled mode',()=>{
+  expect(classicPuzzles).toHaveLength(10);expect(classicPuzzles.every(p=>p.cages.length===0)).toBe(true);
+  expect(classicPuzzles.every(p=>p.givens.some(v=>v>0))).toBe(true);
+ });
+ it('rejects duplicate digits in rows and cages',()=>{
+  const p=puzzles[0],values=Array(81).fill(0);const cage=p.cages[0];
+  values[cage.cells[0]]=p.solution[cage.cells[0]];
+  expect(isValidEntry(p,values,cage.cells[1],values[cage.cells[0]])).toBe(false);
+  const duplicate=[...p.solution];duplicate[1]=duplicate[0];expect(isSolved(p,duplicate)).toBe(false);
+ });
+});
