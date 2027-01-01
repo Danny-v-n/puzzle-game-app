@@ -387,9 +387,6 @@ body:not(.professor-theme) .hero-octo img{filter:drop-shadow(0 5px 13px #9b87c55
 .professor-theme .board .cell.related:not(.active){background:#edf4ee;box-shadow:inset 0 0 0 1px #d0e0d2}
 .professor-theme .board .cell.same:not(.active){background:#e5efe6;box-shadow:inset 0 0 0 1px #bdd4c1}
 
-/* Keep Killer Sudoku cage dashes visually separate from bold 3x3 boundaries. */
-.som-board .cage-overlay path{stroke:#9b88c9;stroke-width:1.15;stroke-dasharray:2.8 3.2;stroke-linecap:round;opacity:.92}
-.professor-theme .som-board .cage-overlay path{stroke:#679773}
 
 /* Classic Sudoku: draw grid boundaries once in SVG instead of relying on
    fractional CSS cell borders, which can rasterize inconsistently on mobile. */
