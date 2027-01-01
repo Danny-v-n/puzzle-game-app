@@ -44,7 +44,14 @@ function makeCages(solution:number[],minSize:number,maxSize:number,random:()=>nu
    const next=shuffled([...frontier],random).find(i=>!cells.some(j=>solution[j]===solution[i]));
    if(next===undefined)break;cells.push(next);remaining.delete(next);
   }
-  if(cells.length<minSize)return [];
+  if(cells.length<minSize){
+   // Avoid stranded one-cell cages: merge the final cell into an adjacent cage
+   // when the cage stays within the configured maximum and keeps unique digits.
+   const adjacent=cages.find(c=>c.cells.length<maxSize&&c.cells.some(i=>Math.abs(Math.floor(i/9)-Math.floor(start/9))+Math.abs(i%9-start%9)===1)&&!c.cells.some(i=>solution[i]===solution[start]));
+   if(!adjacent)return [];
+   adjacent.cells.push(start);adjacent.sum+=solution[start];
+   continue;
+  }
   cages.push({id:cages.length,cells,sum:cells.reduce((s,i)=>s+solution[i],0)});
  }
  return cages;
