@@ -410,3 +410,6 @@ body:not(.professor-theme) .futo-grid,
 .professor-theme .som-board .som-grid-overlay .grid-thin{stroke:#c2d3c4}
 .professor-theme .som-board .som-grid-overlay .grid-bold{stroke:#5e8064}
 .professor-theme .som-board .cage-overlay path{stroke:#679773}
+
+/* Killer Sudoku: suppress residual native cell edges; the SVG owns the full grid. */
+.som-board>.cell{border:0!important;outline:0!important;box-shadow:none}
