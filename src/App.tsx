@@ -21,28 +21,24 @@ function cagePath(p:Puzzle):string{
   }
  });
  const merged:Edge[]=[];
- for(const horizontal of [true,false]){
-  for(const owner of p.cages.map((_,i)=>i)){
-   const groups=new Map<number,Edge[]>();
-   for(const e of edges)if(e.horizontal===horizontal&&e.owner===owner){const a=groups.get(e.line)||[];a.push(e);groups.set(e.line,a);}
-   for(const [line,items] of groups){
-    items.sort((a,b)=>a.from-b.from);let from=items[0].from,to=items[0].to;
-    for(const e of items.slice(1)){if(e.from<=to+0.01)to=Math.max(to,e.to);else{merged.push({line,from,to,owner,horizontal});from=e.from;to=e.to;}}
-    merged.push({line,from,to,owner,horizontal});
-   }
+ for(const horizontal of [true,false])for(let owner=0;owner<p.cages.length;owner++){
+  const groups=new Map<number,Edge[]>();
+  for(const e of edges)if(e.horizontal===horizontal&&e.owner===owner){const a=groups.get(e.line)||[];a.push(e);groups.set(e.line,a);}
+  for(const [line,items] of groups){
+   items.sort((a,b)=>a.from-b.from);let from=items[0].from,to=items[0].to;
+   for(const e of items.slice(1)){if(e.from<=to+0.01)to=Math.max(to,e.to);else{merged.push({line,from,to,owner,horizontal});from=e.from;to=e.to;}}
+   merged.push({line,from,to,owner,horizontal});
   }
  }
  const result:string[]=[];
  for(const e of merged){
-  const crossings=merged.filter(other=>other.owner!==e.owner&&other.horizontal!==e.horizontal&&other.line>=e.from-0.01&&other.line<=e.to+0.01&&e.line>=other.from-0.01&&e.line<=other.to+0.01).map(other=>other.line);
-  if(e.horizontal){crossings.push(...[300,600].filter(x=>x>e.from&&x<e.to));}
-  else{crossings.push(...[300,600].filter(y=>y>e.from&&y<e.to));}
-  const cuts=[e.from,...[...new Set(crossings)].filter(v=>v>e.from+0.01&&v<e.to-0.01).sort((a,b)=>a-b),e.to];
-  for(let i=0;i<cuts.length-1;i++){
-   const from=cuts[i]+(i===0?0:clearance),to=cuts[i+1]-(i===cuts.length-2?0:clearance);
-   if(to<=from)continue;
-   result.push(e.horizontal?`M ${from},${e.line} L ${to},${e.line}`:`M ${e.line},${from} L ${e.line},${to}`);
-  }
+  const crossings=merged.filter(o=>o.owner!==e.owner&&o.horizontal!==e.horizontal&&o.line>=e.from-0.01&&o.line<=e.to+0.01&&e.line>=o.from-0.01&&e.line<=o.to+0.01).map(o=>o.line);
+  crossings.push(...(e.horizontal?[300,600]:[300,600]).filter(v=>v>e.from&&v<e.to));
+  const points=[...new Set(crossings)].sort((a,b)=>a-b);
+  let cursor=e.from+(points.some(v=>Math.abs(v-e.from)<0.01)?clearance:0);
+  for(const point of points){const stop=point-clearance;if(stop>cursor)result.push(e.horizontal?`M ${cursor},${e.line} L ${stop},${e.line}`:`M ${e.line},${cursor} L ${e.line},${stop}`);cursor=point+clearance;}
+  const finish=e.to-(points.some(v=>Math.abs(v-e.to)<0.01)?clearance:0);
+  if(finish>cursor)result.push(e.horizontal?`M ${cursor},${e.line} L ${finish},${e.line}`:`M ${e.line},${cursor} L ${e.line},${finish}`);
  }
  return result.join(' ');
 }
