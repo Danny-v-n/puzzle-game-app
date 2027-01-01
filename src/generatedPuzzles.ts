@@ -1,4 +1,4 @@
-import type {PuzzleRecord} from './puzzleDatabase';
+import type {Puzzle} from './types';
 
 // Generated puzzles are committed here by the manual GitHub Actions workflow.
-export const generatedPuzzles: PuzzleRecord[] = [];
+export const generatedPuzzles: (Puzzle & {showInApp:boolean;tags:('default'|'generated'|'archived')[];createdAt?:string})[] = [];
