@@ -63,7 +63,7 @@ export function validatePuzzle(p:Puzzle):string[]{
   if(cage.cells.reduce((s,i)=>s+p.solution[i],0)!==cage.sum)errors.push('Cage sum does not match solution.');
   if(new Set(cage.cells.map(i=>p.solution[i])).size!==cage.cells.length)errors.push('Repeated solution digit inside a cage.');
  }
- if(seen.size!==81)errors.push('Cages must cover all 81 cells.');
+ if(p.cages.length>0&&seen.size!==81)errors.push('Cages must cover all 81 cells.');
  for(let i=0;i<81;i++)if(p.givens[i]&&p.givens[i]!==p.solution[i])errors.push('A given conflicts with the reference solution.');
  return errors;
 }
