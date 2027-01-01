@@ -7,7 +7,7 @@ import {isSolved,isValidEntry} from './logic';
 import type {Difficulty,SaveState,Puzzle} from './types';
 const levels:Difficulty[]=['Beginner','Easy','Medium','Hard','Expert'];
 function cagePath(p:Puzzle):string{
- const inset=8,clearance=7;
+ const inset=8,clearance=8;
  type Edge={line:number;from:number;to:number;owner:number;horizontal:boolean};
  const edges:Edge[]=[];
  p.cages.forEach((cage,owner)=>{
