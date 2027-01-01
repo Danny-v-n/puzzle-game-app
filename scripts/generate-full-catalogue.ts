@@ -20,7 +20,7 @@ const futos=[];
 for(const size of [5,8] as const)for(const difficulty of levels)for(let n=0;n<2;n++){
  const seed=Date.now()+futos.length*104729+size*31;
  const p=generateFutoshiki(size,difficulty,seed);
- futos.push({...p,id='futoshiki-'+size+'-'+difficulty.toLowerCase()+'-'+(n+1)});
+ futos.push({...p,id:'futoshiki-'+size+'-'+difficulty.toLowerCase()+'-'+(n+1)});
 }
 await writeFile(new URL('../src/generatedFutoshiki.ts',import.meta.url),'import type {FutoPuzzle} from \'./futoshikiGenerator\';\n\n// Generated and uniqueness-checked in GitHub Actions.\nexport const generatedFutoshiki: FutoPuzzle[] = '+JSON.stringify(futos,null,2)+';\n');
 console.log(JSON.stringify({sudoku:generated.length,futoshiki:futos.length,wordDictionary:'repository list; random selection per new game'}));
