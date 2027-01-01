@@ -26,15 +26,15 @@ export function FutoshikiGame({size,onBack,onNewPuzzle}:{size:Size;onBack:()=>vo
  const [values,setValues]=useState<number[]>([]);
  const [active,setActive]=useState<number|null>(null);
  const [startedAt,setStartedAt]=useState<number|null>(null);
- const [finishedAt,setFinishedAt]=useState<number|null>(null);
+ const [finishedAt,setFinishedAt]=useState<number|null>(null);\n const [loadedPuzzleId,setLoadedPuzzleId]=useState<string|null>(null);
  const [tick,setTick]=useState(0);
  const puzzle=pool.find(p=>p.id===selectedId)||null;
  const fallback=useMemo(()=>makeFutoshiki(size),[size]);
  const current=puzzle||fallback;
  const storageKey=selectedId?'puzzle-octo:futoshiki-'+size+'-'+selectedId:'';
  useEffect(()=>{const t=window.setInterval(()=>setTick(x=>x+1),1000);return()=>window.clearInterval(t)},[]);
- useEffect(()=>{if(!selectedId)return;let saved:any=null;try{saved=JSON.parse(localStorage.getItem(storageKey)||'null')}catch{}setValues(saved?.values||[...current.givens]);setStartedAt(saved?.startedAt??null);setFinishedAt(saved?.finishedAt??null);setActive(null)},[selectedId]);
- useEffect(()=>{if(selectedId)localStorage.setItem(storageKey,JSON.stringify({values,startedAt,finishedAt}))},[values,startedAt,finishedAt,selectedId,storageKey]);
+ useEffect(()=>{setLoadedPuzzleId(null);if(!selectedId)return;let saved:any=null;try{saved=JSON.parse(localStorage.getItem(storageKey)||'null')}catch{}setValues(saved?.values||[...current.givens]);setStartedAt(saved?.startedAt??null);setFinishedAt(saved?.finishedAt??null);setActive(null);setLoadedPuzzleId(selectedId)},[selectedId]);
+ useEffect(()=>{if(selectedId&&loadedPuzzleId===selectedId)localStorage.setItem(storageKey,JSON.stringify({values,startedAt,finishedAt}))},[values,startedAt,finishedAt,selectedId,storageKey,loadedPuzzleId]);
  void tick;
  const board=values.length===size*size?values:current.givens;
  const invalid=useMemo(()=>{const bad=new Set<number>();for(let i=0;i<board.length;i++)if(!current.givens[i]&&board[i]!==0&&board[i]!==current.solution[i])bad.add(i);return bad;},[board,current]);
