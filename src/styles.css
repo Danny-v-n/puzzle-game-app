@@ -259,3 +259,12 @@ body.professor-theme{background:radial-gradient(ellipse at 50% -10%,#f7fbf7 0%,#
 .futo-grid{border:0!important;outline:0!important;box-shadow:none!important}
 .continue-game{width:100%;min-height:54px;margin:0 0 2px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border:2px solid #8271ae;border-radius:17px;background:#282443;color:#fff;font-weight:700;font-size:16px}
 .professor-theme .continue-game{background:#e5f0e6;border-color:#a9c8ae;color:#315b3b}
+
+/* Leaderboard-ready activity and theme-correct Professor artwork */
+.daily-streak{display:flex;align-items:center;gap:12px;padding:13px 17px;margin:2px 0 4px;border:1px solid #554b82;border-radius:16px;background:#211e3d;color:#fff}
+.daily-streak .streak-icon{font-size:26px;color:#f16bd0}
+.daily-streak strong,.daily-streak small{display:block}.daily-streak small{font-size:11px;color:#c6bddf;margin-top:3px}
+.professor-theme .daily-streak{background:#e5f0e6;border-color:#a9c8ae;color:#315b3b}
+.professor-theme .daily-streak .streak-icon{color:#4f8a5c}
+.professor-theme .daily-streak small{color:#66836c}
+.professor-theme .game-art-image{filter:grayscale(1) sepia(.35) saturate(1.7) hue-rotate(72deg) brightness(.83) contrast(1.12)}
