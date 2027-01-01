@@ -405,3 +405,8 @@ body:not(.professor-theme) .futo-grid,
 .professor-theme .futo-grid{
   background:transparent!important;
 }
+
+/* Professor Killer Sudoku keeps the same aligned grid geometry in green. */
+.professor-theme .som-board .som-grid-overlay .grid-thin{stroke:#c2d3c4}
+.professor-theme .som-board .som-grid-overlay .grid-bold{stroke:#5e8064}
+.professor-theme .som-board .cage-overlay path{stroke:#679773}
