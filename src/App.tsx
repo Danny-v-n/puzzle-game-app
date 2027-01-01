@@ -7,7 +7,7 @@ import {isSolved,isValidEntry} from './logic';
 import type {Difficulty,SaveState,Puzzle} from './types';
 const levels:Difficulty[]=['Beginner','Easy','Medium','Hard','Expert'];
 function cagePath(p:Puzzle):string{
- const inset=9,clearance=9;
+ const inset=8,clearance=7;
  type Edge={line:number;from:number;to:number;owner:number;horizontal:boolean};
  const edges:Edge[]=[];
  p.cages.forEach((cage,owner)=>{
@@ -34,10 +34,10 @@ function cagePath(p:Puzzle):string{
  }
  const result:string[]=[];
  for(const e of merged){
-  const crossings=merged.filter(other=>other.owner!==e.owner&&other.horizontal!==e.horizontal&&other.line>e.from&&other.line<e.to&&e.line>other.from&&e.line<other.to).map(other=>other.line);
+  const crossings=merged.filter(other=>other.owner!==e.owner&&other.horizontal!==e.horizontal&&other.line>=e.from-0.01&&other.line<=e.to+0.01&&e.line>=other.from-0.01&&e.line<=other.to+0.01).map(other=>other.line);
   if(e.horizontal){crossings.push(...[300,600].filter(x=>x>e.from&&x<e.to));}
   else{crossings.push(...[300,600].filter(y=>y>e.from&&y<e.to));}
-  const cuts=[e.from,...[...new Set(crossings)].sort((a,b)=>a-b),e.to];
+  const cuts=[e.from,...[...new Set(crossings)].filter(v=>v>e.from+0.01&&v<e.to-0.01).sort((a,b)=>a-b),e.to];
   for(let i=0;i<cuts.length-1;i++){
    const from=cuts[i]+(i===0?0:clearance),to=cuts[i+1]-(i===cuts.length-2?0:clearance);
    if(to<=from)continue;
