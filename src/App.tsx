@@ -36,7 +36,6 @@ function cagePath(p:Puzzle):string{
  const dash=3.2,dashGap=3.8,period=dash+dashGap;
  for(const e of merged){
   const crossings=merged.filter(o=>o.owner!==e.owner&&o.horizontal!==e.horizontal&&o.line>=e.from-0.01&&o.line<=e.to+0.01&&e.line>=o.from-0.01&&e.line<=o.to+0.01).map(o=>o.line);
-  crossings.push(...Array.from({length:8},(_,i)=>(i+1)*100).filter(v=>v>e.from&&v<e.to));
   const points=[...new Set(crossings)].sort((a,b)=>a-b);
   const intervals:{start:number;end:number}[]=[];
   let cursor=e.from+clearance;
