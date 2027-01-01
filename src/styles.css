@@ -390,3 +390,13 @@ body:not(.professor-theme) .hero-octo img{filter:drop-shadow(0 5px 13px #9b87c55
 /* Keep Killer Sudoku cage dashes visually separate from bold 3x3 boundaries. */
 .som-board .cage-overlay path{stroke:#9b88c9;stroke-width:1.15;stroke-dasharray:2.8 3.2;stroke-linecap:round;opacity:.92}
 .professor-theme .som-board .cage-overlay path{stroke:#679773}
+
+/* Classic Sudoku: draw grid boundaries once in SVG instead of relying on
+   fractional CSS cell borders, which can rasterize inconsistently on mobile. */
+.classic-board{position:relative}
+.classic-board>.cell{border:0!important}
+.classic-board .sudoku-grid-overlay{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);z-index:2;pointer-events:none;overflow:visible}
+.classic-board .sudoku-grid-overlay path{fill:none;stroke:#c9c1d8;stroke-width:1.15;vector-effect:non-scaling-stroke;stroke-linecap:butt}
+.classic-board .sudoku-grid-overlay .grid-bold{stroke:#a995d5;stroke-width:3.1}
+.professor-theme .classic-board .sudoku-grid-overlay .grid-thin{stroke:#c2d3c4}
+.professor-theme .classic-board .sudoku-grid-overlay .grid-bold{stroke:#5e8064;stroke-width:3.1}
