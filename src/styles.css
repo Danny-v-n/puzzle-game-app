@@ -277,3 +277,116 @@ body.professor-theme{background:radial-gradient(ellipse at 50% -10%,#f7fbf7 0%,#
 .board .cell.same:not(.active){background:transparent;box-shadow:none}
 .professor-theme .board .cell.related:not(.active),
 .professor-theme .board .cell.same:not(.active){background:transparent;box-shadow:none}
+
+
+/* Refined Octo palette: calm navy surfaces with lavender as the primary accent. */
+body:not(.professor-theme){background:radial-gradient(ellipse at 50% -12%,#302b49 0%,#1b1b2b 48%,#12131f 100%);color:#f2effa}
+body:not(.professor-theme) .shell,
+body:not(.professor-theme) .play-shell,
+body:not(.professor-theme) .extra-shell{color:#f2effa}
+body:not(.professor-theme) .topbar{border-color:#39364d}
+body:not(.professor-theme) .brand,
+body:not(.professor-theme) .brand.compact,
+body:not(.professor-theme) .play-heading h1,
+body:not(.professor-theme) .extra-heading h1,
+body:not(.professor-theme) .section-head h2{color:#f4f0fb}
+body:not(.professor-theme) .brandmark{background:#39324f;color:#eee8ff}
+body:not(.professor-theme) .eyebrow,
+body:not(.professor-theme) .muted,
+body:not(.professor-theme) .hero p,
+body:not(.professor-theme) .game-info p,
+body:not(.professor-theme) .modal p{color:#aaa7bd}
+body:not(.professor-theme) .hero h1 em,
+body:not(.professor-theme) .hero-spark,
+body:not(.professor-theme) .home-chevron,
+body:not(.professor-theme) .play-link,
+body:not(.professor-theme) .game-message{color:#b9a8e8}
+body:not(.professor-theme) .home-game-card,
+body:not(.professor-theme) .game-card{background:linear-gradient(145deg,#25243a,#1e1e30);border-color:#45415c;color:#f4f0fb;box-shadow:0 8px 24px #08081245}
+body:not(.professor-theme) .home-game-card:active,
+body:not(.professor-theme) .game-card:active{border-color:#a998d4}
+body:not(.professor-theme) .game-art{background:linear-gradient(145deg,#302c48,#242238);border-color:#4b4567}
+body:not(.professor-theme) .home-game-icon,
+body:not(.professor-theme) .killer-icon,
+body:not(.professor-theme) .inequality-icon{color:#c0b2eb}
+body:not(.professor-theme) .mini-grid{border-color:#a99acb}
+body:not(.professor-theme) .mini-grid span{border-color:#655d7d;color:#e8e1fb}
+body:not(.professor-theme) .game-kicker{color:#aaa0c8}
+body:not(.professor-theme) .game-info h3{color:#f4f0fb}
+body:not(.professor-theme) .icon-btn{background:#29263d;border-color:#49435f;color:#e6def7}
+body:not(.professor-theme) .back-btn{color:#c9c1dc}
+body:not(.professor-theme) .secondary,
+body:not(.professor-theme) .number-pad button,
+body:not(.professor-theme) .futo-pad button,
+body:not(.professor-theme) .extra-actions button{background:#28263d;border-color:#4b4563;color:#e9e3f7}
+body:not(.professor-theme) .primary{background:#8170aa;border-color:#8170aa;color:#fff}
+body:not(.professor-theme) .settings h1,
+body:not(.professor-theme) .settings .setting-row,
+body:not(.professor-theme) .setting-row{color:#eeeaf6}
+body:not(.professor-theme) .setting-row{border-color:#3e3a52}
+body:not(.professor-theme) .setting-row input{accent-color:#a997d3}
+body:not(.professor-theme) .setting-row select{background:#29263e;border-color:#5a5273;color:#f0ebfb}
+body:not(.professor-theme) .modal{background:#242238;border-color:#4c4564;color:#f3effa}
+body:not(.professor-theme) .modal-level{color:#eeeaf6;border-color:#403b55}
+body:not(.professor-theme) .settings-pop{background:#242238;border-color:#4c4564}
+body:not(.professor-theme) .success{background:#283b39;color:#bce5d2}
+body:not(.professor-theme) .board{background:#eee9f8;border-color:#82779e;box-shadow:0 0 0 5px #29263d,0 12px 30px #08081266}
+body:not(.professor-theme) .board .cell{background:#eee9f8;color:#342f43;border-color:#c9c1d8}
+body:not(.professor-theme) .board .cell:nth-child(3n),
+body:not(.professor-theme) .board .cell:nth-child(n+19):nth-child(-n+27),
+body:not(.professor-theme) .board .cell:nth-child(n+46):nth-child(-n+54){border-color:#817594}
+body:not(.professor-theme) .board .cell.given{color:#51416f}
+body:not(.professor-theme) .board .cell.related:not(.active){background:#e5def2;box-shadow:inset 0 0 0 1px #c3b6dc}
+body:not(.professor-theme) .board .cell.same:not(.active){background:#ddd4ed;box-shadow:inset 0 0 0 1px #b5a5d2}
+body:not(.professor-theme) .board .cell.active{background:#d0c3e9!important;box-shadow:inset 0 0 0 2px #79679e}
+body:not(.professor-theme) .board .cell.wrong{background:#f4dedd;color:#873f4a}
+body:not(.professor-theme) .board .notes{color:#76678e}
+body:not(.professor-theme) .number-pad button:active{background:#3a3350}
+body:not(.professor-theme) .tools button{color:#bdb5d0}
+body:not(.professor-theme) .tools .tool-active{color:#c6b5ef}
+body:not(.professor-theme) .timer,
+body:not(.professor-theme) .futo-timer{color:#c4b5e8}
+body:not(.professor-theme) .cage-caption,
+body:not(.professor-theme) .play-foot{color:#a7a1b7}
+body:not(.professor-theme) .futo-grid{background:#eee9f8;border-color:#817594;box-shadow:0 0 0 4px #29263d}
+body:not(.professor-theme) .futo-cell{background:#eee9f8;border-color:#c9c1d8;color:#342f43}
+body:not(.professor-theme) .futo-cell.given{background:#e4dcef;color:#51416f}
+body:not(.professor-theme) .futo-cell.active{background:#d0c3e9;box-shadow:inset 0 0 0 2px #79679e}
+body:not(.professor-theme) .futo-sign{color:#79679e}
+body:not(.professor-theme) .wordle-tile{background:#29263d;border-color:#514a68;color:#f4f0fb}
+body:not(.professor-theme) .wordle-tile.correct,
+body:not(.professor-theme) .wordle-keyrow button.correct{background:#648a78;border-color:#648a78;color:#fff}
+body:not(.professor-theme) .wordle-tile.present,
+body:not(.professor-theme) .wordle-keyrow button.present{background:#ad8d55;border-color:#ad8d55;color:#fff}
+body:not(.professor-theme) .wordle-tile.absent,
+body:not(.professor-theme) .wordle-keyrow button.absent{background:#625d70;border-color:#625d70;color:#fff}
+body:not(.professor-theme) .wordle-keyrow button{background:#39354c;color:#f4f0fb}
+body:not(.professor-theme) .daily-streak{background:#26233c;border-color:#49415f;color:#f2effa}
+body:not(.professor-theme) .daily-streak .streak-icon{color:#b9a8e8}
+body:not(.professor-theme) .daily-streak small{color:#b8b0c9}
+body:not(.professor-theme) .active-puzzle{background:#29243f;border-color:#8170aa;color:#f3effa}
+body:not(.professor-theme) .active-puzzle small,
+body:not(.professor-theme) .active-puzzle span{color:#c9bde5}
+body:not(.professor-theme) .puzzle-option{background:#25233a;border-color:#51476b;color:#f4f0fb}
+body:not(.professor-theme) .puzzle-option small{color:#bcb3d0}
+body:not(.professor-theme) .puzzle-status strong{color:#f4f0fb}
+body:not(.professor-theme) .progress-track{background:#454057}
+body:not(.professor-theme) .progress-track span{background:#a997d3}
+body:not(.professor-theme) .continue-game{background:#28243d;border-color:#8270aa;color:#f3effa}
+body:not(.professor-theme) .octo-celebration{background:linear-gradient(110deg,#302a47,#242238 65%,#30263e);border-color:#625477}
+body:not(.professor-theme) .octo-celebration strong{color:#c8b7ef}
+body:not(.professor-theme) .octo-celebration span{color:#f1edf8}
+body:not(.professor-theme) .octo-celebration small{color:#bdb3d0}
+body:not(.professor-theme) .shell:after{background:linear-gradient(180deg,transparent,#24213b 40%,#34304e)}
+body:not(.professor-theme) .brand-mascot,
+body:not(.professor-theme) .hero-octo img{filter:drop-shadow(0 5px 13px #9b87c555)}
+
+/* Minimal peer highlight: only the selected row and column, never the 3x3 box. */
+.board .cell.related:not(.active){transition:background-color .12s ease,box-shadow .12s ease}
+.board .cell.same:not(.active){transition:background-color .12s ease,box-shadow .12s ease}
+.professor-theme .board .cell.related:not(.active){background:#edf4ee;box-shadow:inset 0 0 0 1px #d0e0d2}
+.professor-theme .board .cell.same:not(.active){background:#e5efe6;box-shadow:inset 0 0 0 1px #bdd4c1}
+
+/* Keep Killer Sudoku cage dashes visually separate from bold 3x3 boundaries. */
+.som-board .cage-overlay path{stroke:#9b88c9;stroke-width:1.15;stroke-dasharray:2.8 3.2;stroke-linecap:round;opacity:.92}
+.professor-theme .som-board .cage-overlay path{stroke:#679773}
