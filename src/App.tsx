@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import {ArrowLeft,Check,ChevronRight,Lightbulb,RotateCcw,Settings,Undo2,Grid3X3,LockKeyhole} from 'lucide-react';
+import {ArrowLeft,ChevronRight,Lightbulb,RotateCcw,Settings,Undo2,LockKeyhole} from 'lucide-react';
 import {puzzles,classicPuzzles} from './puzzles';
 import './cage.css';
 import {clearSave,loadSave,loadSettings,storeSave,storeSettings} from './storage';
