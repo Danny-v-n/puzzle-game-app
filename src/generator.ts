@@ -13,7 +13,8 @@ export type GenerationParameters={
 };
 export type DifficultyAnalysis={difficulty:Difficulty;score:number;clueCount:number;cageCount:number;averageCageSize:number;basis:'configured-generation-parameters'};
 
-export const DIFFICULTY_PRESETS:Record<Difficulty,Omit<GenerationParameters,'difficulty'|'kind'|'seed'|'maxAttempts'>>={
+type DifficultyPreset={minClues:number;maxClues:number;minCageSize:number;maxCageSize:number};
+export const DIFFICULTY_PRESETS:Record<Difficulty,DifficultyPreset>={
  Beginner:{minClues:42,maxClues:48,minCageSize:1,maxCageSize:2},
  Easy:{minClues:36,maxClues:41,minCageSize:1,maxCageSize:3},
  Medium:{minClues:31,maxClues:35,minCageSize:1,maxCageSize:4},
