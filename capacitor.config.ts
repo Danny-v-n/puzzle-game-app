@@ -4,7 +4,6 @@ const config: CapacitorConfig = {
   appId: 'com.puzzleclub.app',
   appName: 'Puzzle Club',
   webDir: 'dist',
-  bundledWebRuntime: false,
   ios: {
     contentInset: 'automatic'
   },
