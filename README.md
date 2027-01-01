@@ -50,3 +50,12 @@ After the platform folders have been generated, use `npm run mobile:sync` after 
 ### Store release requirements
 
 The CI artifacts are for testing, not store submission. Google Play needs a signed Android App Bundle and a protected upload key. App Store distribution needs an Apple Developer account, signing certificates, provisioning profiles and App Store Connect configuration. Those credentials must be stored as GitHub Actions secrets; never commit them to the repository.
+
+
+## Puzzle generation and database
+
+Sudoku puzzles are stored in the local puzzle database module at `src/puzzleDatabase.ts`. Each record has a stable `id`, a `difficulty`, a `showInApp` boolean and lifecycle `tags`. Shipped puzzles are tagged `default`; generated puzzles are tagged `generated`. Generated records are stored in localStorage on the current device and are not shown in the library unless `showInApp` is set to `true`.
+
+The parameterized generator is in `src/generator.ts`. Call `generateAndStorePuzzle({ difficulty: 'Medium', kind: 'classic' })` to generate, validate and save a puzzle. The generator supports `classic` and `killer`, optional clue ranges, cage-size ranges, deterministic seeds and attempt limits. Difficulty presets define the clue and cage-size targets.
+
+Every generated puzzle is checked for a valid reference solution, valid cage structure and exactly one solution before it is stored. The current difficulty analysis reports a parameter-based estimate (clue density and, for Killer Sudoku, average cage size); it is not yet a full human-solving-technique rating. The analysis explicitly exposes this basis so the estimate is not mistaken for a proven logical difficulty.
