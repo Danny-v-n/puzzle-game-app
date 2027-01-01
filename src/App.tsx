@@ -46,7 +46,7 @@ function cagePath(p:Puzzle):string{
 const empty=():SaveState=>({values:Array(81).fill(0),notes:Array.from({length:81},()=>[]),elapsed:0,hints:0,completed:false,startedAt:null});
 export default function App(){
  const [selected,setSelected]=useState<string|null>(null),[mode,setMode]=useState<'som'|'classic'>('som'),[settingsOpen,setSettingsOpen]=useState(false);
- const [settings,setSettings]=useState({errors:true,hints:true,notes:true,...loadSettings()}),[tick,setTick]=useState(0),[save,setSave]=useState<SaveState|null>(null),[active,setActive]=useState<number|null>(null),[history,setHistory]=useState<number[][]>([]),[confirmReset,setConfirmReset]=useState(false),[noteMode,setNoteMode]=useState(false);
+ const [settings,setSettings]=useState({errors:true,hints:true,notes:true,...loadSettings()}),[,setTick]=useState(0),[save,setSave]=useState<SaveState|null>(null),[active,setActive]=useState<number|null>(null),[history,setHistory]=useState<number[][]>([]),[confirmReset,setConfirmReset]=useState(false),[noteMode,setNoteMode]=useState(false);
  const all=[...puzzles,...classicPuzzles];const puzzle=all.find(p=>p.id===selected);const isCage=!!puzzle?.cages.length;
  useEffect(()=>{const t=window.setInterval(()=>setTick(x=>x+1),1000);return()=>clearInterval(t)},[]);
  useEffect(()=>{if(puzzle){const saved=loadSave(puzzle.id);const fresh=empty();const initial=saved?{...saved,values:saved.values.map((v,i)=>v||puzzle.givens[i])}:{...fresh,values:[...puzzle.givens]};setSave(initial);setActive(null);setHistory([])}},[selected]);
