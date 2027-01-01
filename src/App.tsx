@@ -7,42 +7,44 @@ import {isSolved,isValidEntry} from './logic';
 import type {Difficulty,SaveState,Puzzle} from './types';
 const levels:Difficulty[]=['Beginner','Easy','Medium','Hard','Expert'];
 function cagePath(p:Puzzle):string{
- const inset=12,gap=12;
- const horizontal=new Map<number,Array<[number,number]>>();
- const vertical=new Map<number,Array<[number,number]>>();
- const add=(map:Map<number,Array<[number,number]>>,line:number,a:number,b:number)=>{
-  const items=map.get(line)||[];items.push([Math.min(a,b),Math.max(a,b)]);map.set(line,items);
- };
- for(const cage of p.cages){
+ const inset=9,clearance=9;
+ type Edge={line:number;from:number;to:number;owner:number;horizontal:boolean};
+ const edges:Edge[]=[];
+ p.cages.forEach((cage,owner)=>{
   const cells=new Set(cage.cells);
   for(const i of cage.cells){
    const r=Math.floor(i/9),col=i%9,x=col*100,y=r*100;
-   if(!cells.has(i-9))add(horizontal,y+inset,x,x+100);
-   if(col===8||!cells.has(i+1))add(vertical,x+100-inset,y,y+100);
-   if(r===8||!cells.has(i+9))add(horizontal,y+100-inset,x,x+100);
-   if(col===0||!cells.has(i-1))add(vertical,x+inset,y,y+100);
+   if(!cells.has(i-9))edges.push({line:y+inset,from:x,to:x+100,owner,horizontal:true});
+   if(col===8||!cells.has(i+1))edges.push({line:x+100-inset,from:y,to:y+100,owner,horizontal:false});
+   if(r===8||!cells.has(i+9))edges.push({line:y+100-inset,from:x,to:x+100,owner,horizontal:true});
+   if(col===0||!cells.has(i-1))edges.push({line:x+inset,from:y,to:y+100,owner,horizontal:false});
   }
- }
- const hLines=[...horizontal.keys()],vLines=[...vertical.keys()];
- const merge=(map:Map<number,Array<[number,number]>>,horizontalLine:boolean)=>{
-  const result:string[]=[];
-  for(const [line,items] of map){
-   items.sort((a,b)=>a[0]-b[0]);let [lo,hi]=items[0];const ranges:Array<[number,number]>=[];
-   for(const [a,b] of items.slice(1)){if(a<=hi+0.1)hi=Math.max(hi,b);else{ranges.push([lo,hi]);lo=a;hi=b;}}
-   ranges.push([lo,hi]);
-   for(const [from,to] of ranges){
-    const crossings=(horizontalLine?vLines:hLines).filter(v=>v>from&&v<to);
-    const cuts=[from,...crossings,to];let segments:Array<[number,number]>=[];
-    for(let i=0;i<cuts.length-1;i++){
-     const a=cuts[i]+(i===0?0:gap),b=cuts[i+1]-(i===cuts.length-2?0:gap);
-     if(b>a)segments.push([a,b]);
-    }
-    for(const [a,b] of segments)result.push(horizontalLine?`M ${a},${line} L ${b},${line}`:`M ${line},${a} L ${line},${b}`);
+ });
+ const merged:Edge[]=[];
+ for(const horizontal of [true,false]){
+  for(const owner of p.cages.map((_,i)=>i)){
+   const groups=new Map<number,Edge[]>();
+   for(const e of edges)if(e.horizontal===horizontal&&e.owner===owner){const a=groups.get(e.line)||[];a.push(e);groups.set(e.line,a);}
+   for(const [line,items] of groups){
+    items.sort((a,b)=>a.from-b.from);let from=items[0].from,to=items[0].to;
+    for(const e of items.slice(1)){if(e.from<=to+0.01)to=Math.max(to,e.to);else{merged.push({line,from,to,owner,horizontal});from=e.from;to=e.to;}}
+    merged.push({line,from,to,owner,horizontal});
    }
   }
-  return result;
- };
- return [...merge(horizontal,true),...merge(vertical,false)].join(' ');
+ }
+ const result:string[]=[];
+ for(const e of merged){
+  const crossings=merged.filter(other=>other.owner!==e.owner&&other.horizontal!==e.horizontal&&other.line>e.from&&other.line<e.to&&e.line>other.from&&e.line<other.to).map(other=>other.line);
+  if(e.horizontal){crossings.push(...[300,600].filter(x=>x>e.from&&x<e.to));}
+  else{crossings.push(...[300,600].filter(y=>y>e.from&&y<e.to));}
+  const cuts=[e.from,...[...new Set(crossings)].sort((a,b)=>a-b),e.to];
+  for(let i=0;i<cuts.length-1;i++){
+   const from=cuts[i]+(i===0?0:clearance),to=cuts[i+1]-(i===cuts.length-2?0:clearance);
+   if(to<=from)continue;
+   result.push(e.horizontal?`M ${from},${e.line} L ${to},${e.line}`:`M ${e.line},${from} L ${e.line},${to}`);
+  }
+ }
+ return result.join(' ');
 }
 const empty=():SaveState=>({values:Array(81).fill(0),notes:Array.from({length:81},()=>[]),elapsed:0,hints:0,completed:false,startedAt:Date.now()});
 export default function App(){
