@@ -6,10 +6,43 @@ function shuffled<T>(a:T[],r:()=>number):T[]{const b=[...a];for(let i=b.length-1
 function rng(seed:number){let x=seed>>>0;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
 function solution(size:FutoSize,r:()=>number):number[]{const rows=shuffled(Array.from({length:size},(_,i)=>i),r),cols=shuffled(Array.from({length:size},(_,i)=>i),r),symbols=shuffled(Array.from({length:size},(_,i)=>i+1),r);return rows.flatMap(row=>cols.map(col=>symbols[(row+col)%size]));}
 function unique(p:FutoPuzzle,limit=2):number{
- const n=p.size,v=[...p.givens];let count=0;
- const valid=(i:number,x:number)=>{const row=Math.floor(i/n),col=i%n;for(let k=0;k<n;k++)if((k!==col&&v[row*n+k]===x)||(k!==row&&v[k*n+col]===x))return false;for(const e of p.inequalities){if(e.a===i&&v[e.b]&&(e.sign==='<'?x>=v[e.b]:x<=v[e.b]))return false;if(e.b===i&&v[e.a]&&(e.sign==='<'?v[e.a]>=x:v[e.a]<=x))return false;}return true;};
- const dfs=()=>{if(count>=limit)return;let best=-1,opts:number[]=[];for(let i=0;i<v.length;i++)if(!v[i]){const candidates=Array.from({length:n},(_,k)=>k+1).filter(x=>valid(i,x));if(!candidates.length)return;if(best<0||candidates.length<opts.length){best=i;opts=candidates;}}if(best<0){count++;return;}for(const x of opts){v[best]=x;dfs();v[best]=0;if(count>=limit)return;}};
- dfs();return count;
+ const n=p.size,v=[...p.givens],rowMask=Array(n).fill(0),colMask=Array(n).fill(0),fullMask=(1<<n)-1;
+ const neighbours=Array.from({length:n*n},()=>[] as {cell:number;lessThan:boolean}[]);
+ for(const edge of p.inequalities){
+  neighbours[edge.a].push({cell:edge.b,lessThan:edge.sign==='<'});
+  neighbours[edge.b].push({cell:edge.a,lessThan:edge.sign==='>'});
+ }
+ for(let i=0;i<v.length;i++)if(v[i]){
+  const value=v[i],bit=1<<(value-1),row=Math.floor(i/n),col=i%n;
+  if(value<1||value>n||(rowMask[row]&bit)||(colMask[col]&bit))return 0;
+  rowMask[row]|=bit;colMask[col]|=bit;
+ }
+ const candidatesFor=(i:number):number=>{
+  const row=Math.floor(i/n),col=i%n;let mask=fullMask&~(rowMask[row]|colMask[col]);
+  for(const edge of neighbours[i])if(v[edge.cell]){
+   const other=v[edge.cell];
+   for(let value=1;value<=n;value++)if(edge.lessThan?value>=other:value<=other)mask&=~(1<<(value-1));
+  }
+  return mask;
+ };
+ let count=0;
+ const search=():void=>{
+  if(count>=limit)return;
+  let best=-1,bestMask=0,bestCount=n+1;
+  for(let i=0;i<v.length;i++)if(!v[i]){
+   const mask=candidatesFor(i);let size=0;for(let bits=mask;bits;bits&=bits-1)size++;
+   if(!size)return;if(size<bestCount){best=i;bestMask=mask;bestCount=size;if(size===1)break;}
+  }
+  if(best<0){count++;return;}
+  const row=Math.floor(best/n),col=best%n;let mask=bestMask;
+  while(mask&&count<limit){
+   const bit=mask&-mask,value=32-Math.clz32(bit);mask^=bit;
+   v[best]=value;rowMask[row]|=bit;colMask[col]|=bit;
+   search();
+   rowMask[row]^=bit;colMask[col]^=bit;v[best]=0;
+  }
+ };
+ search();return count;
 }
 export function generateFutoshiki(size:FutoSize,difficulty:FutoPuzzle['difficulty'],seed:number):FutoPuzzle{
  const r=rng(seed),target=FUTO_CLUES[size][difficulty];
