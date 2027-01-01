@@ -1,7 +1,7 @@
 import {useEffect,useMemo,useState} from 'react';
 import {ArrowLeft,ChevronRight,RotateCcw} from 'lucide-react';
 import {recordActiveSecond,recordCompletion} from './activity';
-import {WORD_DICTIONARY,pickRandomWord} from './wordDictionary';
+import {WORD_DICTIONARY,VALID_WORDS,pickRandomWord} from './wordDictionary';
 import {generatedFutoshiki} from './generatedFutoshiki';
 
 const mascot=window.location.pathname.includes('/professor')?'/puzzle-game-app/professor-approved.webp':'/puzzle-game-app/octo-approved.webp';
@@ -51,7 +51,7 @@ export function WordleGame({onBack}:{onBack:()=>void}){
  const savedWord=(()=>{try{return JSON.parse(localStorage.getItem('puzzle-octo:word-puzzle')||'null')}catch{return null}})();const [answer,setAnswer]=useState<string>(()=>savedWord?.answer||pickRandomWord()),[rows,setRows]=useState<string[]>(()=>savedWord?.rows||[]),[current,setCurrent]=useState<string>(()=>savedWord?.current||''),[message,setMessage]=useState<string>(()=>savedWord?.message||''),[startedAt,setStartedAt]=useState<number|null>(()=>savedWord?.startedAt||null),[seconds,setSeconds]=useState(0);
  useEffect(()=>{localStorage.setItem('puzzle-octo:word-puzzle',JSON.stringify({answer,rows,current,message,startedAt}))},[answer,rows,current,message,startedAt]);useEffect(()=>{const t=window.setInterval(()=>setSeconds(x=>x+1),1000);return()=>clearInterval(t)},[]);useEffect(()=>{if(startedAt!==null&&!done)recordActiveSecond()},[seconds]);
  const done=rows.includes(answer)||rows.length>=6;
- const submit=(guess=current)=>{if(guess.length!==5||done)return;if(startedAt===null)setStartedAt(Date.now());if(!WORD_DICTIONARY.includes(guess)){setMessage('Word not in the word list.');setCurrent(guess);return;}const next=[...rows,guess];setRows(next);setCurrent('');setMessage(guess===answer?'Solved!':next.length===6?'The word was '+answer+'.':'');};
+ const submit=(guess=current)=>{if(guess.length!==5||done)return;if(startedAt===null)setStartedAt(Date.now());if(!VALID_WORDS.has(guess)){setMessage('Word not in the word list.');setCurrent(guess);return;}const next=[...rows,guess];setRows(next);setCurrent('');setMessage(guess===answer?'Solved!':next.length===6?'The word was '+answer+'.':'');};
  const key=(k:string)=>{if(done)return;if(startedAt===null)setStartedAt(Date.now());setMessage('');if(k==='⌫'){setCurrent(x=>x.slice(0,-1));return;}if(current.length<5){const next=current+k;if(next.length===5)submit(next);else setCurrent(next);}};
  useEffect(()=>{const onKeyDown=(event:KeyboardEvent)=>{if(event.key==='Backspace'){event.preventDefault();key('⌫');}else if(/^[a-zA-Z]$/.test(event.key)){key(event.key.toUpperCase());}};window.addEventListener('keydown',onKeyDown);return()=>window.removeEventListener('keydown',onKeyDown);},[current,done,rows,answer]);
  const status=(word:string)=>{
