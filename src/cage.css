@@ -1,2 +1,11 @@
-/* SomSudoku cage boundary styling. Cell-level cage classes are applied by the board renderer. */
-.cell.cage-top{border-top:1.5px dashed #7c9883}.cell.cage-left{border-left:1.5px dashed #7c9883}.cage-sum{position:absolute;top:2px;left:3px;font-size:8px;line-height:1;color:#849b8a;font-weight:700}
+/* Dashed, closed cage outlines used only by SomSudoku. */
+.som-board .cell{overflow:visible}
+.som-board .cell.cage-top{border-top:1.6px dashed #648c73!important}
+.som-board .cell.cage-bottom{border-bottom:1.6px dashed #648c73!important}
+.som-board .cell.cage-left{border-left:1.6px dashed #648c73!important}
+.som-board .cell.cage-right{border-right:1.6px dashed #648c73!important}
+.som-board .cell.cage-start{padding-top:7px}
+.som-board .cage-sum{position:absolute;z-index:2;top:2px;left:3px;font-size:clamp(7px,1.8vw,9px);line-height:1;color:#4f795c;font-weight:700;pointer-events:none}
+.som-board .cell.cage-start.given{padding-top:7px}
+.classic-board .cell{border-color:#dce3dc}
+.game-list{display:grid;gap:12px}
