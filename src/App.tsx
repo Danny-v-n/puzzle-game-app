@@ -7,18 +7,17 @@ import {isSolved,isValidEntry} from './logic';
 import type {Difficulty,SaveState,Puzzle} from './types';
 const levels:Difficulty[]=['Beginner','Easy','Medium','Hard','Expert'];
 function cagePath(p:Puzzle):string{
- const paths:string[]=[];
+ const paths:string[]=[];const inset=7;
  for(const cage of p.cages){
-  const cells=new Set(cage.cells),edges:Array<{a:string;b:string;ax:number;ay:number;bx:number;by:number}>=[];
-  for(const i of cage.cells){const r=Math.floor(i/9),col=i%9,x=col*100,y=r*100;
-   if(!cells.has(i-9))edges.push({a:`${x},${y}`,b:`${x+100},${y}`,ax:x,ay:y,bx:x+100,by:y});
-   if(col===8||!cells.has(i+1))edges.push({a:`${x+100},${y}`,b:`${x+100},${y+100}`,ax:x+100,ay:y,bx:x+100,by:y+100});
-   if(r===8||!cells.has(i+9))edges.push({a:`${x+100},${y+100}`,b:`${x},${y+100}`,ax:x+100,ay:y+100,bx:x,by:y+100});
-   if(col===0||!cells.has(i-1))edges.push({a:`${x},${y+100}`,b:`${x},${y}`,ax:x,ay:y+100,bx:x,by:y});
-  }
-  while(edges.length){const first=edges.shift()!;let end=first.b,part=`M ${first.a} L ${first.b}`;let guard=0;
-   while(end!==first.a&&guard++<400){const next=edges.findIndex(e=>e.a===end);if(next<0)break;const edge=edges.splice(next,1)[0];part+=` L ${edge.b}`;end=edge.b;}
-   paths.push(part);
+  const cells=new Set(cage.cells);
+  for(const i of cage.cells){
+   const r=Math.floor(i/9),col=i%9,x=col*100,y=r*100;
+   // Cage borders sit just inside their cells. The standard Sudoku grid
+   // remains visible and is never replaced by a dashed cage edge.
+   if(!cells.has(i-9))paths.push(`M ${x},${y+inset} L ${x+100},${y+inset}`);
+   if(col===8||!cells.has(i+1))paths.push(`M ${x+100-inset},${y} L ${x+100-inset},${y+100}`);
+   if(r===8||!cells.has(i+9))paths.push(`M ${x+100},${y+100-inset} L ${x},${y+100-inset}`);
+   if(col===0||!cells.has(i-1))paths.push(`M ${x+inset},${y+100} L ${x+inset},${y}`);
   }
  }
  return paths.join(' ');
