@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" shape-rendering="crispEdges">
+<g stroke="#211b35" stroke-width="5" stroke-linejoin="round">
+<path fill="#aaa6b5" d="M56 72H36V62H20V74H9V91H24V101H44V94H58V105H77V113H91V101H106V92H122V101H143V91H153V75H139V63H124V72H108V52H102V35H91V22H76V17H60V23H47V35H41V52H47V65H56Z"/>
+<path fill="#8f8b9b" d="M20 78H35V91H23V86H15V80H20ZM124 78H140V88H148V80H139V70H128Z"/>
+<path fill="#c7c3d0" d="M52 34H62V26H82V31H96V43H102V60H96V73H83V80H61V73H49V59H45V46H52Z"/>
+<path fill="#171522" d="M52 49H60V45H69V50H72V65H66V70H56V65H51V56H52ZM91 49H100V55H104V65H99V70H91V66H87V55H91Z"/>
+<path fill="#fff" stroke="none" d="M56 50H61V55H56ZM94 51H99V56H94Z"/>
+<path fill="none" stroke="#211b35" stroke-width="4" d="M73 76Q81 85 91 76"/>
+</g><g fill="#c9c5d1"><rect x="34" y="86" width="10" height="6"/><rect x="113" y="86" width="10" height="6"/><rect x="64" y="94" width="10" height="6"/><rect x="91" y="94" width="10" height="6"/></g></svg>

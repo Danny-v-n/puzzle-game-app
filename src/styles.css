@@ -19,3 +19,54 @@
 .futo-board-frame{width:100%;padding:0 22px;margin:12px auto 0}
 .futo-board-frame .futo-grid{width:100%;max-width:390px;margin:0 auto;}
 @media(max-width:420px){.futo-board-frame{padding-left:18px;padding-right:18px}.futo-board-frame .futo-grid{max-width:100%}}
+
+/* Puzzle Octo theme */
+:root{font-family:'DM Sans',sans-serif;color:#f5f2ff;background:#111020}
+body{background:radial-gradient(ellipse at 50% -10%,#34305d 0%,#17162d 42%,#10101e 100%);color:#f5f2ff}
+.shell,.play-shell,.extra-shell{color:#f5f2ff}
+.topbar{border-color:#393454}.brand,.brand.compact{color:#f8f5ff}
+.brandmark{background:#292444;color:#f6eaff}
+.brand-mascot{width:42px;height:36px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 8px #f05bc866)}
+.brand-mascot.small{width:29px;height:26px}
+.icon-btn,.back-btn{color:#e5dafa}.icon-btn{background:#282442;border:1px solid #49416d}
+.hero{padding-top:30px}.hero-octo{height:115px;position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.hero-octo img{height:112px;width:160px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 8px 20px #ec54c966);animation:octo-float 3s ease-in-out infinite}
+.hero-spark{position:absolute;right:24%;top:10px;color:#ff72d1;font-size:25px}
+@keyframes octo-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+.eyebrow{color:#b2a5d6}.hero h1 em{color:#f36bd0}.hero p,.game-info p,.modal p{color:#b5afca}
+.section-head h2{color:#f7f3ff}.muted{color:#aaa2c3}
+.game-list{gap:13px}.game-card{background:linear-gradient(145deg,#211e3b,#19172e);border:1px solid #4a416d;border-radius:17px;color:#f7f3ff;box-shadow:0 10px 28px #05040e55}
+.game-card:active{border-color:#f36bd0;transform:translateY(1px)}
+.game-art{background:linear-gradient(145deg,#302b54,#211e3b);border:1px solid #49416c}
+.mini-grid{border-color:#aa91df}.mini-grid span{border-color:#71649b;color:#f1dfff}
+.game-kicker{color:#b8a6df}.game-info h3{color:#fff}.play-link{color:#f17bd5}
+.futo-art{color:#b9a2ff}.wordle-art i{background:#a44caa;color:white}
+.settings h1,.settings .setting-row,.setting-row{color:#f7f3ff}.setting-row{border-color:#393454}.setting-row input{accent-color:#ed69ce}
+.secondary{background:#26223f;border-color:#51476f;color:#f5f1ff}.primary{background:#ec67cb;border-color:#ec67cb;color:#211126}
+.play-heading h1,.extra-heading h1{color:#fff}.timer,.futo-timer{color:#d38be8}
+.board{border-color:#b9a8ed;background:#17152b;box-shadow:0 0 0 5px #292344,0 12px 30px #07061166}
+.cell{background:#1b1930;border-color:#4b4568;color:#f4efff}.cell:nth-child(3n){border-color:#a998db}
+.cell.given{color:#ff9ee0}.cell.related{background:#30294d}.cell.active{background:#4b3560!important;box-shadow:inset 0 0 0 2px #f071d0}
+.cell.same{background:#423052}.cell.wrong{color:#ff9b9b;background:#522a45}.notes{color:#c6a9dc}
+.cage-caption{color:#b5aecb}.number-pad button{background:#26223f;border-color:#51476f;color:#f5dcff}.number-pad button:active{background:#48305b}
+.tools button{color:#c6bddf}.tools .tool-active{color:#ff8ada}.play-foot{color:#a59dbd}
+.modal-backdrop{background:#090814dc}.modal{background:#201d38;border:1px solid #514774;color:#f7f3ff}
+.modal-level{color:#f7f3ff;border-color:#40395e}.modal-level:active{color:#ff8ada}.settings-pop{background:#201d38;border-color:#514774}
+.success{background:#282d4b;color:#b8f1dc}
+.futo-grid{background:#17152b;border-color:#b9a8ed;box-shadow:0 0 0 4px #292344}
+.futo-cell{background:#1b1930;border-color:#51486e;color:#f5f1ff}.futo-cell.given{background:#302641;color:#ff9bdf}
+.futo-cell.active{background:#4b3560;box-shadow:inset 0 0 0 2px #f071d0}.futo-cell.wrong{background:#522a45;color:#ff9b9b}
+.futo-sign{color:#f37bd3}.futo-pad button{background:#26223f;border-color:#51476f;color:#f5dcff}
+.extra-actions button{background:#26223f;border-color:#51476f;color:#f5f1ff}
+.wordle-tile{background:#1b1930;border-color:#51486e;color:#fff}
+.wordle-tile.correct,.wordle-keyrow button.correct{background:#438b7b;border-color:#438b7b}
+.wordle-tile.present,.wordle-keyrow button.present{background:#bd8a45;border-color:#bd8a45}
+.wordle-tile.absent,.wordle-keyrow button.absent{background:#554f67;border-color:#554f67}.wordle-keyrow button{background:#37314f;color:#fff}
+.game-message{color:#ff9cde}
+.octo-celebration{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;margin:0 0 17px;padding:13px 17px;border:1px solid #6b4c91;border-radius:15px;background:linear-gradient(110deg,#30224b,#211c3e 60%,#38204a);box-shadow:0 8px 26px #09061266}
+.octo-celebration img{width:94px;height:72px;object-fit:contain;image-rendering:pixelated}
+.octo-celebration strong{display:block;color:#ff8bdc;font-size:19px}.octo-celebration span,.octo-celebration small{display:block;color:#eee8fa;font-size:12px;margin-top:3px}
+.octo-celebration small{color:#bcb0d8}.octo-dance{animation:octo-dance .62s ease-in-out infinite alternate}
+@keyframes octo-dance{from{transform:rotate(-12deg) translateY(2px)}to{transform:rotate(12deg) translateY(-7px)}}
+.octo-confetti{position:absolute;right:10px;top:3px;color:#f17bd5;letter-spacing:5px;font-size:17px;opacity:.85}
+@media(max-width:420px){.hero{padding-top:22px}.hero-octo{height:100px}.hero-octo img{height:98px}.octo-celebration{gap:8px;padding:10px}.octo-celebration img{width:78px;height:64px}.octo-celebration strong{font-size:17px}}
