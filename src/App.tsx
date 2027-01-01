@@ -7,20 +7,32 @@ import {isSolved,isValidEntry} from './logic';
 import type {Difficulty,SaveState,Puzzle} from './types';
 const levels:Difficulty[]=['Beginner','Easy','Medium','Hard','Expert'];
 function cagePath(p:Puzzle):string{
- const paths:string[]=[];const inset=7;
+ const inset=7;
+ const horizontal=new Map<number,Array<[number,number]>>();
+ const vertical=new Map<number,Array<[number,number]>>();
+ const add=(map:Map<number,Array<[number,number]>>,line:number,a:number,b:number)=>{
+  const items=map.get(line)||[];items.push([Math.min(a,b),Math.max(a,b)]);map.set(line,items);
+ };
  for(const cage of p.cages){
   const cells=new Set(cage.cells);
   for(const i of cage.cells){
    const r=Math.floor(i/9),col=i%9,x=col*100,y=r*100;
-   // Cage borders sit just inside their cells. The standard Sudoku grid
-   // remains visible and is never replaced by a dashed cage edge.
-   if(!cells.has(i-9))paths.push(`M ${x},${y+inset} L ${x+100},${y+inset}`);
-   if(col===8||!cells.has(i+1))paths.push(`M ${x+100-inset},${y} L ${x+100-inset},${y+100}`);
-   if(r===8||!cells.has(i+9))paths.push(`M ${x+100},${y+100-inset} L ${x},${y+100-inset}`);
-   if(col===0||!cells.has(i-1))paths.push(`M ${x+inset},${y+100} L ${x+inset},${y}`);
+   if(!cells.has(i-9))add(horizontal,y+inset,x,x+100);
+   if(col===8||!cells.has(i+1))add(vertical,x+100-inset,y,y+100);
+   if(r===8||!cells.has(i+9))add(horizontal,y+100-inset,x,x+100);
+   if(col===0||!cells.has(i-1))add(vertical,x+inset,y,y+100);
   }
  }
- return paths.join(' ');
+ const merge=(map:Map<number,Array<[number,number]>>,horizontalLine:boolean)=>{
+  const result:string[]=[];
+  for(const [line,items] of map){
+   items.sort((a,b)=>a[0]-b[0]);let [lo,hi]=items[0];
+   for(const [a,b] of items.slice(1)){if(a<=hi+0.1)hi=Math.max(hi,b);else{result.push(horizontalLine?`M ${lo},${line} L ${hi},${line}`:`M ${line},${lo} L ${line},${hi}`);lo=a;hi=b;}}
+   result.push(horizontalLine?`M ${lo},${line} L ${hi},${line}`:`M ${line},${lo} L ${line},${hi}`);
+  }
+  return result;
+ };
+ return [...merge(horizontal,true),...merge(vertical,false)].join(' ');
 }
 const empty=():SaveState=>({values:Array(81).fill(0),notes:Array.from({length:81},()=>[]),elapsed:0,hints:0,completed:false,startedAt:Date.now()});
 export default function App(){
