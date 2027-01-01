@@ -1,6 +1,13 @@
 name: Generate full puzzle catalogue
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/generator.ts'
+      - 'src/logic.ts'
+      - 'src/futoshikiGenerator.ts'
+      - 'scripts/generate-full-catalogue.ts'
 permissions:
   contents: write
 concurrency:
