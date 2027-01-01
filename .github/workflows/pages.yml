@@ -18,8 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-      - run: npm ci
+      - run: npm install
       - run: npm run build
       - name: Create separate Professor edition
         run: mkdir -p dist/professor && cp dist/index.html dist/professor/index.html
