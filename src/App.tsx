@@ -33,14 +33,29 @@ function cagePath(p:Puzzle):string{
   }
  }
  const result:string[]=[];
+ const dash=3.2,dashGap=3.8,period=dash+dashGap;
  for(const e of merged){
   const crossings=merged.filter(o=>o.owner!==e.owner&&o.horizontal!==e.horizontal&&o.line>=e.from-0.01&&o.line<=e.to+0.01&&e.line>=o.from-0.01&&e.line<=o.to+0.01).map(o=>o.line);
   crossings.push(...Array.from({length:8},(_,i)=>(i+1)*100).filter(v=>v>e.from&&v<e.to));
   const points=[...new Set(crossings)].sort((a,b)=>a-b);
+  const intervals:{start:number;end:number}[]=[];
   let cursor=e.from+clearance;
-  for(const point of points){const gap=point%300===0?18:clearance;const stop=point-gap;if(stop>cursor)result.push(e.horizontal?`M ${cursor},${e.line} L ${stop},${e.line}`:`M ${e.line},${cursor} L ${e.line},${stop}`);cursor=point+gap;}
+  for(const point of points){
+   const gap=point%300===0?19:clearance;
+   const stop=point-gap;
+   if(stop>cursor)intervals.push({start:cursor,end:stop});
+   cursor=point+gap;
+  }
   const finish=e.to-clearance;
-  if(finish>cursor)result.push(e.horizontal?`M ${cursor},${e.line} L ${finish},${e.line}`:`M ${e.line},${cursor} L ${e.line},${finish}`);
+  if(finish>cursor)intervals.push({start:cursor,end:finish});
+  for(const interval of intervals){
+   let dashStart=Math.floor(interval.start/period)*period;
+   while(dashStart+dash<=interval.start)dashStart+=period;
+   for(let pos=dashStart;pos<interval.end;pos+=period){
+    const from=Math.max(pos,interval.start),to=Math.min(pos+dash,interval.end);
+    if(to-from>0.15)result.push(e.horizontal?`M ${from},${e.line} L ${to},${e.line}`:`M ${e.line},${from} L ${e.line},${to}`);
+   }
+  }
  }
  return result.join(' ');
 }
