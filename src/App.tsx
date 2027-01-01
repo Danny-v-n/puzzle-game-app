@@ -51,7 +51,7 @@ export default function App(){
  const gameArtBase='/puzzle-game-app/';
  useEffect(()=>{document.body.classList.toggle('professor-theme',professorTheme);return()=>document.body.classList.remove('professor-theme')},[professorTheme]);
  const [selected,setSelected]=useState<string|null>(null),[pendingGame,setPendingGame]=useState<string|null>(null),[gameInstance,setGameInstance]=useState(0),[mode,setMode]=useState<'som'|'classic'>('som'),[settingsOpen,setSettingsOpen]=useState(false);
- const [settings,setSettings]=useState(()=>({errors:false,boardColor:'white',...loadSettings()})),[tick,setTick]=useState(0),[save,setSave]=useState<SaveState|null>(null),[active,setActive]=useState<number|null>(null),[history,setHistory]=useState<number[][]>([]),[confirmReset,setConfirmReset]=useState(false),[noteMode,setNoteMode]=useState(false);
+ const [settings,setSettings]=useState(()=>({errors:false,hints:true,notes:true,boardColor:'white',...loadSettings()})),[tick,setTick]=useState(0),[save,setSave]=useState<SaveState|null>(null),[active,setActive]=useState<number|null>(null),[history,setHistory]=useState<number[][]>([]),[confirmReset,setConfirmReset]=useState(false),[noteMode,setNoteMode]=useState(false);
  const all=[...puzzles,...classicPuzzles];const puzzle=all.find(p=>p.id===selected);const isCage=!!puzzle?.cages.length;
  useEffect(()=>{const t=window.setInterval(()=>setTick(x=>x+1),1000);return()=>clearInterval(t)},[]);
  useEffect(()=>{if(puzzle){const saved=loadSave(puzzle.id);const fresh=empty();const initial=saved?{...saved,values:saved.values.map((v,i)=>v||puzzle.givens[i])}:{...fresh,values:[...puzzle.givens]};setSave(initial);setActive(null);setHistory([])}},[selected]);
