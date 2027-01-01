@@ -14,6 +14,12 @@ describe('Killer Sudoku puzzle pack',()=>{
   expect(classicPuzzles).toHaveLength(10);expect(classicPuzzles.every(p=>p.cages.length===0)).toBe(true);
   expect(classicPuzzles.every(p=>p.givens.some(v=>v>0))).toBe(true);
  });
+ it('uses distinct cage layouts rather than repeating beginner puzzles as expert puzzles',()=>{
+  const signatures=puzzles.map(p=>p.cages.map(c=>[...c.cells].sort((a,b)=>a-b).join(',')).sort().join('|'));
+  expect(new Set(signatures).size).toBe(10);
+  expect(puzzles[0].difficulty).toBe('Beginner');
+  expect(puzzles[8].difficulty).toBe('Expert');
+ });
  it('rejects duplicate digits in rows and cages',()=>{
   const p=puzzles[0],values=Array(81).fill(0);const cage=p.cages[0];
   values[cage.cells[0]]=p.solution[cage.cells[0]];
