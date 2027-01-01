@@ -26,7 +26,8 @@ export function FutoshikiGame({size,onBack,onNewPuzzle}:{size:Size;onBack:()=>vo
  const [values,setValues]=useState<number[]>([]);
  const [active,setActive]=useState<number|null>(null);
  const [startedAt,setStartedAt]=useState<number|null>(null);
- const [finishedAt,setFinishedAt]=useState<number|null>(null);\n const [loadedPuzzleId,setLoadedPuzzleId]=useState<string|null>(null);
+ const [finishedAt,setFinishedAt]=useState<number|null>(null);
+ const [loadedPuzzleId,setLoadedPuzzleId]=useState<string|null>(null);
  const [tick,setTick]=useState(0);
  const puzzle=pool.find(p=>p.id===selectedId)||null;
  const fallback=useMemo(()=>makeFutoshiki(size),[size]);
