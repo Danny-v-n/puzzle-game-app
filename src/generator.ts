@@ -4,8 +4,8 @@ import {countSolutions,validatePuzzle} from './logic';
 export type GenerationParameters={
   difficulty:Difficulty;
   kind:'classic'|'killer';
-  minClues:number;
-  maxClues:number;
+  minClues?:number;
+  maxClues?:number;
   minCageSize?:number;
   maxCageSize?:number;
   maxAttempts?:number;
