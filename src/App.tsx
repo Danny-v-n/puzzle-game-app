@@ -33,11 +33,11 @@ function cagePath(p:Puzzle):string{
  const result:string[]=[];
  for(const e of merged){
   const crossings=merged.filter(o=>o.owner!==e.owner&&o.horizontal!==e.horizontal&&o.line>=e.from-0.01&&o.line<=e.to+0.01&&e.line>=o.from-0.01&&e.line<=o.to+0.01).map(o=>o.line);
-  crossings.push(...(e.horizontal?[300,600]:[300,600]).filter(v=>v>e.from&&v<e.to));
+  crossings.push(...Array.from({length:8},(_,i)=>(i+1)*100).filter(v=>v>e.from&&v<e.to));
   const points=[...new Set(crossings)].sort((a,b)=>a-b);
-  let cursor=e.from+(points.some(v=>Math.abs(v-e.from)<0.01)?clearance:0);
+  let cursor=e.from+clearance;
   for(const point of points){const stop=point-clearance;if(stop>cursor)result.push(e.horizontal?`M ${cursor},${e.line} L ${stop},${e.line}`:`M ${e.line},${cursor} L ${e.line},${stop}`);cursor=point+clearance;}
-  const finish=e.to-(points.some(v=>Math.abs(v-e.to)<0.01)?clearance:0);
+  const finish=e.to-clearance;
   if(finish>cursor)result.push(e.horizontal?`M ${cursor},${e.line} L ${finish},${e.line}`:`M ${e.line},${cursor} L ${e.line},${finish}`);
  }
  return result.join(' ');
