@@ -18,10 +18,10 @@ describe('parameterized puzzle generation',()=>{
   expect(analysis.clueCount).toBe(45);
   expect(analysis.basis).toBe('configured-generation-parameters');
  });
- it('marks existing shipped puzzles as visible defaults in the database',()=>{
+ it('uses only generated repository records and does not restore legacy defaults',()=>{
   const records=getPuzzleDatabase();
-  expect(records.length).toBeGreaterThanOrEqual(20);
-  expect(getDefaultPuzzles().length).toBeGreaterThanOrEqual(20);
-  expect(records.every(p=>p.showInApp&&p.tags.includes('default'))).toBe(true);
+  expect(records.length).toBeLessThanOrEqual(20);
+  expect(getDefaultPuzzles()).toEqual([]);
+  expect(records.every(p=>p.showInApp&&p.tags.includes('generated'))).toBe(true);
  });
 });
