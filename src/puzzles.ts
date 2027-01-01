@@ -1,4 +1,5 @@
-import type {Puzzle,Difficulty,Cage} from './types';
+import type {Puzzle,Difficulty} from './types';
+import {killerPuzzles} from './killerPuzzles';
 const solution=[1,2,3,4,5,6,7,8,9,4,5,6,7,8,9,1,2,3,7,8,9,1,2,3,4,5,6,2,3,4,5,6,7,8,9,1,5,6,7,8,9,1,2,3,4,8,9,1,2,3,4,5,6,7,3,4,5,6,7,8,9,1,2,6,7,8,9,1,2,3,4,5,9,1,2,3,4,5,6,7,8];
 const clueRows:number[][]=[
 [0,0,3,4,5,0,7,8,9,4,5,6,7,8,0,1,0,3,7,0,0,0,2,0,4,0,0,0,0,0,0,6,7,0,0,0,5,6,7,0,0,0,0,3,0,8,0,1,2,3,4,0,0,7,0,4,0,6,7,8,9,0,2,6,0,8,0,0,0,0,4,0,0,0,2,0,4,5,6,7,8],
@@ -25,5 +26,5 @@ function buildCages(seed:number):Cage[]{
  }
  return cages;
 }
-export const puzzles:Puzzle[]=clueRows.map((givens,i)=>({id:'som-'+String(i+1).padStart(2,'0'),difficulty:difficulty[i],givens,solution,cages:buildCages(i)}));
-export const classicPuzzles:Puzzle[]=puzzles.map(p=>({...p,id:p.id.replace('som-','classic-'),cages:[]}));
+export const classicPuzzles:Puzzle[]=clueRows.map((givens,i)=>({id:'classic-'+String(i+1).padStart(2,'0'),difficulty:difficulty[i],givens,solution,cages:[]}));
+export const puzzles:Puzzle[]=killerPuzzles;
