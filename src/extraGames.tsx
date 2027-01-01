@@ -1,7 +1,7 @@
 import {useEffect,useMemo,useState} from 'react';
 import {ArrowLeft,ChevronRight,RotateCcw} from 'lucide-react';
 import {recordActiveSecond,recordCompletion} from './activity';
-import {WORD_DICTIONARY,VALID_WORDS,pickRandomWord} from './wordDictionary';
+import {VALID_WORDS,pickRandomWord} from './wordDictionary';
 import {generatedFutoshiki} from './generatedFutoshiki';
 
 const mascot=window.location.pathname.includes('/professor')?'/puzzle-game-app/professor-approved.webp':'/puzzle-game-app/octo-approved.webp';
