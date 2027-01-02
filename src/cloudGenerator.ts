@@ -1,6 +1,6 @@
 export type CloudDifficulty='Beginner'|'Easy'|'Medium'|'Hard'|'Expert';
 export type CloudPuzzle={id:string;name:string;size:number;rows:number[];cols:number[];difficulty:CloudDifficulty;source:'scan'|'generated';solution?:number[]};
-export const CLOUD_DIFFICULTIES:Record<CloudDifficulty,{size:number;clouds:[number,number]}>={
+export const CLOUD_DIFFICULTIES:Record<CloudDifficulty,{size:number;clouds:[number,number];maxRect:number}>={
  Beginner:{size:8,clouds:[2,2],maxRect:3},Easy:{size:8,clouds:[2,3],maxRect:3},Medium:{size:9,clouds:[3,3],maxRect:4},Hard:{size:10,clouds:[3,4],maxRect:4},Expert:{size:10,clouds:[4,4],maxRect:4}
 };
 export const importedCloudPuzzles:CloudPuzzle[]=[
