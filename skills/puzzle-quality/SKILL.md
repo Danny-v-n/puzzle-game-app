@@ -80,7 +80,7 @@ This is a baseline assessment of the existing implementation, not a certificatio
 
 ### Octos / Clouds
 - `src/cloudGenerator.ts` generates rectangle layouts and derives row/column totals. It has a bounded solution counter.
-- **Critical gap:** `countCloudSolutions` currently returns a numeric count even if its node budget is exhausted. A result of 1 can therefore mean “one found so far”, not “exactly one after exhaustive search”. This must be changed to return an explicit incomplete/unknown result on cutoff before using it as a uniqueness proof.
+- **Fixed in this audit:** `countCloudSolutions` now returns `-1` (unknown/incomplete) when its node budget is exhausted before it can prove the requested count. A regression test forces a tiny budget and verifies the fail-closed behavior. This is a numeric sentinel for compatibility; a discriminated result type would be clearer in a future API revision.
 - **Critical gap:** the imported magazine puzzles currently have no stored verified solution in their records, and tests check their dimensions and balanced totals rather than proving their solution counts.
 - **Gap:** the generated difficulty presets vary board size and number/size of rectangles. That does not yet demonstrate that the actual puzzle-solving difficulty increases monotonically. Calibrate with a solver/benchmark set.
 - **Gap:** the UI currently validates the player's selected cells using rectangle and clue rules, which is good; keep that same validator as the single source of truth for completion.
