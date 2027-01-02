@@ -1,6 +1,7 @@
 import {writeFile} from 'node:fs/promises';
 import {performance} from 'node:perf_hooks';
 import {generatePuzzle} from '../src/generator.ts';
+import {generatedPuzzles as existingPuzzles} from '../src/generatedPuzzles.ts';
 import {countSolutions,validatePuzzle,isLogicallySolvable} from '../src/logic.ts';
 import {generateFutoshiki} from '../src/futoshikiGenerator.ts';
 
@@ -11,7 +12,7 @@ const log=(message:string)=>console.log(`[${((performance.now()-started)/1000).t
 
 for(const kind of ['classic','killer'] as const){
  for(const difficulty of levels){
-  const variants=kind==='killer'?['standard','extreme'] as const:['standard'] as const;
+  const variants=['standard'] as const;
   for(const variant of variants){
   for(let n=0;n<2;n++){
    const label=`${kind} ${variant} ${difficulty} #${n+1}`;
@@ -27,6 +28,8 @@ for(const kind of ['classic','killer'] as const){
   }
  }
 }
+const existingExtreme=existingPuzzles.filter(p=>p.cages.length>0).map(p=>({...p,id:p.id.replace(/^killer-/,'killer-extreme-')}));
+generated.push(...existingExtreme);
 await writeFile(new URL('../src/generatedPuzzles.ts',import.meta.url),'import type {Puzzle} from \'./types\';\n\n// Generated and validated in GitHub Actions.\nexport const generatedPuzzles: (Puzzle & {showInApp:boolean;tags:(\'default\'|\'generated\'|\'archived\')[];createdAt?:string})[] = '+JSON.stringify(generated,null,2)+';\n');
 log('Sudoku catalogue written');
 
