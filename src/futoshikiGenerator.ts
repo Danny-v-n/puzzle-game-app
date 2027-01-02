@@ -2,6 +2,17 @@ export type FutoSize=5|8;
 export type FutoInequality={a:number;b:number;sign:'<'|'>'};
 export type FutoPuzzle={id:string;size:FutoSize;difficulty:'Beginner'|'Easy'|'Medium'|'Hard'|'Expert';givens:number[];solution:number[];inequalities:FutoInequality[];showInApp:boolean;tags:('generated'|'default')[]};
 export const FUTO_CLUES={5:{Beginner:20,Easy:18,Medium:16,Hard:14,Expert:12},8:{Beginner:48,Easy:43,Medium:38,Hard:33,Expert:28}} as const;
+export type FutoDifficultyAnalysis={difficulty:FutoPuzzle['difficulty'];score:number;clueCount:number;inequalityCount:number;inequalityCoverage:number;basis:'structural-heuristic'};
+/** Estimates difficulty from starting clues and inequality coverage; this is a transparent heuristic, not a human-solving-technique rating. */
+export function analyzeFutoshikiDifficulty(pick:Pick<FutoPuzzle,'size'|'givens'|'inequalities'>):FutoDifficultyAnalysis{
+ const n=pick.size,total=n*n,maxEdges=2*n*(n-1),clueCount=pick.givens.filter(Boolean).length,inequalityCount=pick.inequalities.length;
+ const inequalityCoverage=maxEdges?inequalityCount/maxEdges:0;
+ const score=Math.round((.75*(total-clueCount)/total+.25*(1-inequalityCoverage))*100);
+ const thresholds=n===5?[25,31,37,43]:[28.7,34.5,40.4,46.2];
+ const levels:FutoPuzzle['difficulty'][]=['Beginner','Easy','Medium','Hard','Expert'];
+ const index=thresholds.findIndex(limit=>score<limit);
+ return{difficulty:levels[index<0?4:index],score,clueCount,inequalityCount,inequalityCoverage:Math.round(inequalityCoverage*100),basis:'structural-heuristic'};
+}
 function shuffled<T>(a:T[],r:()=>number):T[]{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
 function rng(seed:number){let x=seed>>>0;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
 function solution(size:FutoSize,r:()=>number):number[]{const rows=shuffled(Array.from({length:size},(_,i)=>i),r),cols=shuffled(Array.from({length:size},(_,i)=>i),r),symbols=shuffled(Array.from({length:size},(_,i)=>i+1),r);return rows.flatMap(row=>cols.map(col=>symbols[(row+col)%size]));}
