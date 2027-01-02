@@ -13,7 +13,7 @@
     "mobile:add:ios": "cap add ios",
     "mobile:open:android": "cap open android",
     "mobile:open:ios": "cap open ios",
-    "test:quality": "vitest run tests/generator.test.ts tests/futoshiki.test.ts tests/clouds.test.ts"
+    "test:quality": "vitest run tests/generator.test.ts tests/futoshiki.test.ts tests/clouds.test.ts tests/numberGames.test.ts"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",
