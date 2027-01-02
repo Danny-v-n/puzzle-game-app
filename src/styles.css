@@ -629,3 +629,36 @@ body:not(.professor-theme) .futo-grid,
 .professor-theme .number-level-tile.in-progress{background:#e2eee4;border-color:#78a982}
 .professor-theme .number-level-tile.completed{background:#dceee0;border-color:#70a47a}
 @media(max-width:420px){.home-game-icon{width:62px!important;height:62px!important;flex-basis:62px!important}.number-level-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.number-level-tile{min-height:70px}}
+
+
+/* Cijferdarts: interactive, concentric dartboard sectors. */
+.dartboard-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(110px,.65fr);align-items:center;gap:14px;max-width:620px;margin:12px auto}
+.dartboard-visual{display:block;width:100%;max-width:390px;margin:auto;overflow:visible;filter:drop-shadow(0 8px 14px #08061155)}
+.dart-sector{cursor:pointer;outline:none}
+.dart-sector path{stroke:#171522;stroke-width:3;transition:filter .12s,stroke-width .12s}
+.dart-sector:nth-of-type(4n+1) path{fill:#eadfc9}
+.dart-sector:nth-of-type(4n+2) path{fill:#a83d42}
+.dart-sector:nth-of-type(4n+3) path{fill:#252238}
+.dart-sector:nth-of-type(4n) path{fill:#6d8b78}
+.dart-sector text{font-size:17px;font-weight:800;fill:#181522;pointer-events:none}
+.dart-sector:nth-of-type(4n+2) text,.dart-sector:nth-of-type(4n+3) text{fill:#fff}
+.dart-sector.selected path,.dart-sector:focus path{stroke:#f6d66b;stroke-width:6;filter:brightness(1.18)}
+.dartboard-rim{fill:none;stroke:#171522;stroke-width:7;pointer-events:none}
+.dartboard-bull{fill:#b83d43;stroke:#171522;stroke-width:3;pointer-events:none}
+.dartboard-bull-label{fill:#fff;font-size:12px;font-weight:800;pointer-events:none}
+.dartboard-legend{display:grid;gap:9px;color:#eae5f5;font-size:12px}
+.dartboard-legend>strong{font-size:17px}
+.dartboard-legend>span{color:#aaa4be;line-height:1.4}
+.dartboard-legend>div{display:flex;justify-content:space-between;gap:8px;padding:8px;border:1px solid #51476b;border-radius:8px;background:#25233a}
+.dartboard-legend>div span{font-weight:700}
+.interactive-calcudoku{gap:0!important;padding:0!important;border:2px solid #8e7bb3!important;background:#8e7bb3!important}
+.interactive-calcudoku button{border:1px solid #51476b!important;border-radius:0!important}
+.interactive-calcudoku button.cage-top{border-top:3px solid #c8b7ed!important}
+.interactive-calcudoku button.cage-bottom{border-bottom:3px solid #c8b7ed!important}
+.interactive-calcudoku button.cage-left{border-left:3px solid #c8b7ed!important}
+.interactive-calcudoku button.cage-right{border-right:3px solid #c8b7ed!important}
+.professor-theme .dartboard-legend{color:#294531}
+.professor-theme .dartboard-legend>div{background:#edf5ee;border-color:#a9c8ae}
+.professor-theme .dart-sector.selected path,.professor-theme .dart-sector:focus path{stroke:#f0a52e}
+.professor-theme .interactive-calcudoku button.cage-top,.professor-theme .interactive-calcudoku button.cage-bottom,.professor-theme .interactive-calcudoku button.cage-left,.professor-theme .interactive-calcudoku button.cage-right{border-color:#438a53!important}
+@media(max-width:520px){.dartboard-layout{grid-template-columns:minmax(0,1fr);gap:8px}.dartboard-visual{max-width:min(100%,340px)}.dartboard-legend{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.dartboard-legend>strong,.dartboard-legend>span{grid-column:1/-1}.dartboard-legend>div{display:grid;text-align:center;padding:6px 3px}.dartboard-legend>div span{font-size:11px}}
