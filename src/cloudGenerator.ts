@@ -61,7 +61,7 @@ export function isCloudBoardSolved(puzzle:CloudPuzzle,marks:number[]):boolean{
  const solution=marks.map(v=>v===1?1:0);
  return validateCloudSolution(puzzle,solution).length===0;
 }
-/** Count valid rectangle-cloud solutions from row and column totals. Stops after two solutions. */
+/** Count valid rectangle-cloud solutions from row and column totals. Returns -1 when the node budget is exhausted before the search proves 0/1/2 solutions. */
 export function countCloudSolutions(pick:Pick<CloudPuzzle,'size'|'rows'|'cols'>,limit=2,maxNodes=750000):number{
  const n=pick.size,grid=Array(n*n).fill(0) as number[],rowCounts=Array(n).fill(0) as number[],colCounts=Array(n).fill(0) as number[];
  const rectangles:number[][]=[];
@@ -96,5 +96,5 @@ export function countCloudSolutions(pick:Pick<CloudPuzzle,'size'|'rows'|'cols'>,
   }
  };
  visit(0);
- return found;
+ return nodes>maxNodes&&found<limit?-1:found;
 }
