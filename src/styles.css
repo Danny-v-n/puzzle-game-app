@@ -483,3 +483,26 @@ body:not(.professor-theme) .futo-grid,
 /* Keep the Wordle completion message centered over the puzzle, not in page flow. */
 .wordle-completion-overlay{position:fixed;z-index:1000;top:50%;left:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;margin:0;padding:20px;box-shadow:0 18px 70px #0009}
 .wordle-completion-overlay::before{content:"";position:fixed;z-index:-1;inset:-100vh -100vw;background:#080712b8;backdrop-filter:blur(3px)}
+
+
+/* Clouds / Rain Clouds puzzle */
+.clouds-shell{max-width:760px}
+.clouds-rules,.clouds-help{color:var(--muted,#92999a);font-size:13px;line-height:1.55}
+.cloud-level{margin-top:24px}
+.cloud-level h2{font-size:16px;margin:0 0 10px}
+.clouds-board-wrap{width:min(100%,620px);margin:14px auto 0}
+.clouds-col-clues{display:grid;gap:2px;margin:0 0 5px 30px;text-align:center;font-size:clamp(10px,2.7vw,15px);font-weight:700}
+.clouds-main{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px;align-items:stretch}
+.clouds-row-clues{display:grid;grid-template-rows:repeat(10,minmax(0,1fr));align-items:center;text-align:center;font-size:clamp(10px,2.7vw,15px);font-weight:700}
+.clouds-grid{display:grid;gap:2px;aspect-ratio:1;border:2px solid #a68b4c;background:#a68b4c;padding:2px}
+.cloud-cell{min-width:0;min-height:0;aspect-ratio:1;border:0;border-radius:1px;background:#fff9dc;color:#fff;font-size:clamp(9px,2.8vw,19px);font-weight:700;padding:0;display:grid;place-items:center;line-height:1}
+.cloud-cell.cloud-filled{background:#557d72;color:#fff}
+.cloud-cell.cloud-empty{background:#e8e7df;color:#a6aaa2}
+.clouds-col-clues span,.clouds-row-clues span{display:grid;place-items:center;min-width:0}
+.clouds-col-clues .clue-ok,.clouds-row-clues .clue-ok{color:#438a53}
+.clouds-help{text-align:center;margin:14px auto;max-width:540px}
+.clouds-shell .success{justify-content:center}
+.clouds-home-icon{font-size:36px;color:#b9d8e9}
+.professor-theme .clouds-grid{border-color:#5a9a82;background:#5a9a82}
+.professor-theme .cloud-cell.cloud-filled{background:#4b9b70}
+@media(min-width:700px){.clouds-board-wrap{width:min(100%,620px)}}
