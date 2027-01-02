@@ -597,3 +597,35 @@ body:not(.professor-theme) .futo-grid,
 .professor-theme .number-game .interactive-pyramid button,
 .professor-theme .number-game .interactive-calcudoku button{color:#2d4532}
 .professor-theme .number-game .interactive-darts .darts-ring button{color:#2d4532}
+
+
+/* Shared game-icon frame: same 66px footprint, visible outer edge for every game. */
+.home-game-icon{
+  width:66px!important;height:66px!important;flex:0 0 66px!important;
+  border:2px solid currentColor;border-radius:10px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;padding:3px;
+}
+.home-game-icon .game-art-image{width:100%;height:100%;max-width:56px;max-height:56px;object-fit:contain}
+.home-game-icon .sudoku-icon{width:100%;height:100%;max-width:56px;max-height:56px}
+.home-game-icon .killer-icon{font-size:52px}
+.home-game-icon:not(:has(img)):not(:has(.sudoku-icon)){font-size:43px;line-height:1}
+
+/* Number-game catalogue flow, parallel to Killer Sudoku's difficulty and puzzle list. */
+.number-section-title{font-size:17px;margin:22px 0 12px;color:inherit}
+.number-difficulty-list{display:grid;gap:10px}
+.number-difficulty-card{width:100%;display:flex;align-items:center;justify-content:space-between;padding:15px 16px;border:1px solid #51476b;border-radius:13px;background:#25233a;color:#f4f0fb;text-align:left}
+.number-difficulty-card strong,.number-difficulty-card small{display:block}
+.number-difficulty-card strong{font-size:15px}
+.number-difficulty-card small{font-size:11px;color:#bcb3d0;margin-top:3px}
+.number-level-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0 18px}
+.number-level-tile{min-width:0;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #51476b;border-radius:12px;background:#25233a;color:#f4f0fb}
+.number-level-tile strong{font-size:21px}
+.number-level-tile small{font-size:9px;color:#bcb3d0}
+.number-level-tile.in-progress{border-color:#b9a8e8;background:#39304f}
+.number-level-tile.completed{border-color:#6fa889;background:#263d39}
+.number-back-levels{width:100%;padding:12px;border:1px solid #51476b;border-radius:10px;background:transparent;color:inherit}
+.professor-theme .number-difficulty-card,.professor-theme .number-level-tile{background:#edf5ee;border-color:#a9c8ae;color:#294531}
+.professor-theme .number-difficulty-card small,.professor-theme .number-level-tile small{color:#66836c}
+.professor-theme .number-level-tile.in-progress{background:#e2eee4;border-color:#78a982}
+.professor-theme .number-level-tile.completed{background:#dceee0;border-color:#70a47a}
+@media(max-width:420px){.home-game-icon{width:62px!important;height:62px!important;flex-basis:62px!important}.number-level-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.number-level-tile{min-height:70px}}
