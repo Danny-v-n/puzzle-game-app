@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState} from 'react';
-import {ArrowLeft,Lightbulb,RotateCcw} from 'lucide-react';
+import {ArrowLeft,ChevronRight,Lightbulb,RotateCcw} from 'lucide-react';
 import {recordCompletion} from './activity';
 
 export type Level='Beginner'|'Easy'|'Medium'|'Hard'|'Expert';
