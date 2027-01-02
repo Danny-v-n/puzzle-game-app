@@ -662,3 +662,56 @@ body:not(.professor-theme) .futo-grid,
 .professor-theme .dart-sector.selected path,.professor-theme .dart-sector:focus path{stroke:#f0a52e}
 .professor-theme .interactive-calcudoku button.cage-top,.professor-theme .interactive-calcudoku button.cage-bottom,.professor-theme .interactive-calcudoku button.cage-left,.professor-theme .interactive-calcudoku button.cage-right{border-color:#438a53!important}
 @media(max-width:520px){.dartboard-layout{grid-template-columns:minmax(0,1fr);gap:8px}.dartboard-visual{max-width:min(100%,340px)}.dartboard-legend{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.dartboard-legend>strong,.dartboard-legend>span{grid-column:1/-1}.dartboard-legend>div{display:grid;text-align:center;padding:6px 3px}.dartboard-legend>div span{font-size:11px}}
+
+
+/* Shared Sudoku-family controls for all number games */
+.number-game .number-pad{grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;max-width:470px;margin:18px auto 0}
+.number-game .number-pad button{height:48px;border:1px solid #e0e6df;border-radius:10px;background:#fff;color:#46634f;font-size:18px;font-weight:600}
+.number-game .number-pad button:disabled,.number-game-tools button:disabled{opacity:.38;cursor:default}
+.number-game-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-width:470px;margin:18px auto 0}
+.number-game-tools button,.number-next-button{min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 5px;border:1px solid #dfe5df;border-radius:9px;background:#fff;color:#46634f;font-size:11px;font-weight:600}
+.number-next-button{width:min(100%,470px);margin:9px auto 0;background:#29483a;border-color:#29483a;color:#fff;font-size:13px}
+.number-game button:focus-visible,.dart-sector:focus-visible{outline:3px solid #70977c;outline-offset:2px}
+.professor-theme .number-game .number-pad button,.professor-theme .number-game-tools button{border-color:#b9d0bf;color:#315b3b;background:#fff}
+.professor-theme .number-next-button{background:#386b45;color:white}
+.calcudoku-wrap{max-width:560px;margin:18px auto}
+.calcudoku-board-frame{width:100%;padding:5px;border:2px solid #20251f;border-radius:4px;background:#fff;box-shadow:0 2px 8px #00000012}
+.interactive-calcudoku{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;aspect-ratio:1;padding:0;border:0;border-radius:0;background:#fff;overflow:visible}
+.interactive-calcudoku button{position:relative;z-index:0;min-width:0;min-height:0;padding:0;border:0;border-right:1px solid #aeb7ad;border-bottom:1px solid #aeb7ad;border-radius:0;background:#fff;color:#23352e;font-size:clamp(16px,4vw,25px);font-weight:600}
+.interactive-calcudoku button:nth-child(8n){border-right:0}
+.interactive-calcudoku button:nth-child(n+57){border-bottom:0}
+.interactive-calcudoku button small{position:absolute;top:3px;left:4px;font-size:clamp(8px,1.8vw,11px);font-weight:700;color:#66796b;line-height:1}
+.interactive-calcudoku button.selected{z-index:1;background:#dcebe0;box-shadow:inset 0 0 0 2px #70977c}
+.calcudoku-cage-overlay{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.calcudoku-cage-overlay path{fill:none;stroke:#334d3c;stroke-width:3;stroke-dasharray:3 3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.professor-theme .calcudoku-cage-overlay path{stroke:#3d7549}
+.dartboard-shell{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(120px,.7fr);align-items:center;gap:12px;max-width:560px;margin:16px auto}
+.dartboard-visual{display:block;width:100%;max-width:370px;margin:auto;filter:drop-shadow(0 5px 8px #0002)}
+.dartboard-surround{fill:#4a3428;stroke:#211b17;stroke-width:8}
+.dart-sector{cursor:pointer;outline:none}
+.dart-sector path{stroke:#d2c8a9;stroke-width:1.5;transition:filter .12s,stroke-width .12s}
+.dart-sector .dart-outer[data-alternate="true"]{fill:#202522}
+.dart-sector .dart-outer[data-alternate="false"]{fill:#eee6d0}
+.dart-sector .dart-middle[data-alternate="true"]{fill:#b6383d}
+.dart-sector .dart-middle[data-alternate="false"]{fill:#39704a}
+.dart-sector .dart-inner[data-alternate="true"]{fill:#eee6d0}
+.dart-sector .dart-inner[data-alternate="false"]{fill:#202522}
+.dart-sector text{font-size:10px;font-weight:800;fill:#fff;pointer-events:none}
+.dart-sector .dart-outer[data-alternate="false"]~text,.dart-sector .dart-inner[data-alternate="true"]~text{fill:#202522}
+.dart-sector.selected path,.dart-sector:focus path{stroke:#f3cb56;stroke-width:4;filter:brightness(1.2)}
+.dartboard-bull-outer{fill:#39704a;stroke:#d2c8a9;stroke-width:2;pointer-events:none}
+.dartboard-bull{fill:#b6383d;stroke:#d2c8a9;stroke-width:2;pointer-events:none}
+.dartboard-bull-label{fill:#fff;font-size:6px;font-weight:800;pointer-events:none}
+.dartboard-help{display:grid;gap:8px;color:#314638;font-size:12px}
+.dartboard-help>strong{font-size:17px}
+.dartboard-help p{margin:0;color:#77867b;line-height:1.45}
+.dartboard-ring-status{display:flex;justify-content:space-between;padding:8px 9px;border:1px solid #dfe5df;border-radius:8px;background:#fff}
+.darts-targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:560px;margin:12px auto}
+.darts-targets button{display:grid;gap:3px;padding:9px 5px;border:1px solid #dfe5df;border-radius:9px;background:#fff;color:#46634f;text-align:center}
+.darts-targets button.selected{border:2px solid #70977c;background:#eaf2eb}
+.darts-targets button span{font-size:10px;color:#77867b}
+.darts-targets button strong{font-size:17px}
+.darts-targets button small{font-size:10px;color:#77867b}
+.professor-theme .dartboard-help{color:#315b3b}
+.professor-theme .dartboard-ring-status,.professor-theme .darts-targets button{border-color:#b9d0bf}
+@media(max-width:520px){.dartboard-shell{grid-template-columns:minmax(0,1fr);gap:8px}.dartboard-visual{max-width:340px}.dartboard-help{grid-template-columns:repeat(3,minmax(0,1fr))}.dartboard-help>strong,.dartboard-help p{grid-column:1/-1}.dartboard-ring-status{display:grid;text-align:center;gap:3px}.number-game-tools{gap:4px}.number-game-tools button{font-size:10px;padding:8px 2px}.number-game .number-pad button{height:44px}}
