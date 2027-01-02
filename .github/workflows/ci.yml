@@ -12,5 +12,8 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npm test
+      - name: Mandatory full-catalogue quality gate
+        run: npm run test:quality
+      - name: Run complete test suite
+        run: npm test
       - run: npm run build
