@@ -31,6 +31,8 @@ jobs:
         env:
           CAPACITOR_BUILD: 'true'
       - run: npx cap add android
+      - name: Generate Android launcher icons from Octo mascot
+        run: node scripts/generate-android-icons.mjs
       - run: npx cap sync android
       - name: Build debug APK
         run: |
