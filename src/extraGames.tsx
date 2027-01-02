@@ -1,7 +1,7 @@
 import {useEffect,useMemo,useState} from 'react';
 import {ArrowLeft,ChevronRight,RotateCcw,Lightbulb} from 'lucide-react';
 import {recordActiveSecond,recordCompletion} from './activity';
-import {VALID_WORDS,dailyWordForDate,dailyDateKey,dailyWordStorageKey,WORD_ATTEMPTS} from './wordDictionary';
+import {VALID_WORDS,dailyWordForDate,dailyDateKey,dailyWordStorageKey,hasCompletedDailyWord,WORD_ATTEMPTS} from './wordDictionary';
 import {generatedFutoshiki} from './generatedFutoshiki';
 import {analyzeFutoshikiDifficulty} from './futoshikiGenerator';
 
@@ -66,14 +66,14 @@ export function WordleGame({onBack,daily=false}:{onBack:()=>void;daily?:boolean}
  const [current,setCurrent]=useState<string>(()=>savedWord?.current||'');
  const [message,setMessage]=useState<string>(()=>savedWord?.message||'');
  const [startedAt,setStartedAt]=useState<number|null>(()=>savedWord?.startedAt||null);
- const [completedAt,setCompletedAt]=useState<number|null>(()=>savedWord?.completedAt||null);
+ const [completedAt,setCompletedAt]=useState<number|null>(()=>savedWord?.completedAt||(daily&&((savedWord?.rows||[]).includes(dailyWordForDate(today))||(savedWord?.rows||[]).length>=6)?Date.now():null));
  const [difficulty,setDifficulty]=useState<WordDifficulty>(()=>savedWord?.difficulty||'Medium');
  const [hintUsed,setHintUsed]=useState<boolean>(()=>savedWord?.hintUsed||false);
- const [archiveOpen,setArchiveOpen]=useState<boolean>(()=>daily&&!!readSaved(today)?.completedAt);
+ const [archiveOpen,setArchiveOpen]=useState<boolean>(()=>daily&&hasCompletedDailyWord(today));
  const [seconds,setSeconds]=useState(0);
  const maxAttempts=daily?6:attempts[difficulty];
  const done=!!completedAt||rows.includes(answer)||rows.length>=maxAttempts;
- useEffect(()=>{if(!daily)return;const saved=readSaved(selectedDate);setAnswer(dailyWordForDate(selectedDate));setRows(saved?.rows||[]);setCurrent(saved?.current||'');setMessage(saved?.message||'');setStartedAt(saved?.startedAt||null);setCompletedAt(saved?.completedAt||null);setDifficulty(saved?.difficulty||'Medium');setHintUsed(!!saved?.hintUsed);setArchiveOpen(false);},[selectedDate,daily]);
+ useEffect(()=>{if(!daily)return;const saved=readSaved(selectedDate);setAnswer(dailyWordForDate(selectedDate));setRows(saved?.rows||[]);setCurrent(saved?.current||'');setMessage(saved?.message||'');setStartedAt(saved?.startedAt||null);setCompletedAt(saved?.completedAt||(daily&&((saved?.rows||[]).includes(dailyWordForDate(selectedDate))||(saved?.rows||[]).length>=6)?Date.now():null));setDifficulty(saved?.difficulty||'Medium');setHintUsed(!!saved?.hintUsed);setArchiveOpen(false);},[selectedDate,daily]);
  useEffect(()=>{localStorage.setItem(storageKey,JSON.stringify({answer,rows,current,message,startedAt,completedAt,difficulty,hintUsed}))},[answer,rows,current,message,startedAt,completedAt,difficulty,hintUsed,storageKey]);
  useEffect(()=>{const t=window.setInterval(()=>setSeconds(x=>x+1),1000);return()=>clearInterval(t)},[]);
  useEffect(()=>{if(startedAt!==null&&!done)recordActiveSecond()},[seconds,startedAt,done]);
@@ -87,7 +87,7 @@ export function WordleGame({onBack,daily=false}:{onBack:()=>void;daily?:boolean}
  const hint=()=>{if(hintUsed||done||archiveOpen)return;let index=answer.split('').findIndex((letter,i)=>!rows.some(row=>row[i]===letter));if(index<0)index=0;setHintUsed(true);setMessage('Hint: position '+(index+1)+' contains the letter '+answer[index]+'.');if(startedAt===null)setStartedAt(Date.now());};
  const previousDates=Array.from({length:364},(_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i-1);return dailyDateKey(d);}).filter(date=>{const saved=readSaved(date);return !saved?.startedAt&&!saved?.completedAt&&!(saved?.rows?.length);});
  const elapsed=startedAt!==null?(completedAt??Date.now())-startedAt:0;
- const completedToday=!!readSaved(today)?.completedAt;
+ const completedToday=hasCompletedDailyWord(today);
  const openArchive=()=>setArchiveOpen(true);
  const choosePrevious=(date:string)=>{setSelectedDate(date);setArchiveOpen(false);};
  const backToArchive=()=>{setSelectedDate(today);setArchiveOpen(true);};
