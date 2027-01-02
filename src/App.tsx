@@ -46,8 +46,9 @@ function cagePath(p:Puzzle):string{
 const empty=():SaveState=>({values:Array(81).fill(0),notes:Array.from({length:81},()=>[]),elapsed:0,hints:0,completed:false,startedAt:null});
 export default function App(){
  const professorTheme=window.location.pathname.includes('/professor');
- const mascot=professorTheme?'/puzzle-game-app/professor-approved.webp':'/puzzle-game-app/octo-approved.webp';
- const gameArtBase='/puzzle-game-app/';
+ const assetBase=import.meta.env.BASE_URL;
+ const mascot=assetBase+(professorTheme?'professor-approved.webp':'octo-approved.webp');
+ const gameArtBase=assetBase;
  useEffect(()=>{document.body.classList.toggle('professor-theme',professorTheme);return()=>document.body.classList.remove('professor-theme')},[professorTheme]);
  const [selected,setSelected]=useState<string|null>(null),[pendingGame,setPendingGame]=useState<string|null>(null),[gameInstance,setGameInstance]=useState(0),[mode,setMode]=useState<'som'|'classic'>('som'),[settingsOpen,setSettingsOpen]=useState(false);
  const [settings,setSettings]=useState(()=>{const saved=loadSettings();return {errors:false,hints:true,notes:true,relatedHighlights:true,...saved,boardColor:professorTheme?(saved.boardColor||'white'):(saved.boardColor==='white'||!saved.boardColor?'lavender':saved.boardColor)}}),[tick,setTick]=useState(0),[save,setSave]=useState<SaveState|null>(null),[loadedPuzzleId,setLoadedPuzzleId]=useState<string|null>(null),[active,setActive]=useState<number|null>(null),[history,setHistory]=useState<number[][]>([]),[confirmReset,setConfirmReset]=useState(false),[noteMode,setNoteMode]=useState(false);
