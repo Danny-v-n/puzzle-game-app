@@ -17,9 +17,8 @@ describe('puzzle generation and catalogue quality',()=>{
   const solutionKeys=records.map(p=>p.solution.join(''));expect(new Set(solutionKeys).size).toBe(solutionKeys.length);
   expect(records.some(p=>p.cages.length>0)).toBe(true);
   for(const puzzle of records)expect(validatePuzzle(puzzle),puzzle.id).toEqual([]);
-  const representatives=[records.find(p=>p.cages.length===0),records.find(p=>p.cages.length>0)].filter((p):p is NonNullable<typeof p>=>!!p);
-  expect(representatives).toHaveLength(2);
-  for(const puzzle of representatives)expect(countSolutions(puzzle,2),puzzle.id).toBe(1);
+  // Every shipped record must have an exhaustive uniqueness proof, not just representatives.
+  for(const puzzle of records)expect(countSolutions(puzzle,2),puzzle.id).toBe(1);
   const standard=records.filter(p=>p.id.startsWith('killer-')&&!p.id.startsWith('killer-extreme-'));
   const extreme=records.filter(p=>p.id.startsWith('killer-extreme-'));
   if(extreme.length){
