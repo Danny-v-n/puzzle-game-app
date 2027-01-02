@@ -61,3 +61,40 @@ export function isCloudBoardSolved(puzzle:CloudPuzzle,marks:number[]):boolean{
  const solution=marks.map(v=>v===1?1:0);
  return validateCloudSolution(puzzle,solution).length===0;
 }
+/** Count valid rectangle-cloud solutions from row and column totals. Stops after two solutions. */
+export function countCloudSolutions(pick:Pick<CloudPuzzle,'size'|'rows'|'cols'>,limit=2,maxNodes=750000):number{
+ const n=pick.size,grid=Array(n*n).fill(0) as number[],rowCounts=Array(n).fill(0) as number[],colCounts=Array(n).fill(0) as number[];
+ const rectangles:number[][]=[];
+ let found=0,nodes=0;
+ const canStillFit=(next:number)=>{
+  for(let r=0;r<n;r++){let remaining=0;for(let c=0;c<n;c++)if(r*n+c>=next&&!grid[r*n+c])remaining++;if(rowCounts[r]>pick.rows[r]||rowCounts[r]+remaining<pick.rows[r])return false;}
+  for(let c=0;c<n;c++){let remaining=0;for(let r=0;r<n;r++)if(r*n+c>=next&&!grid[r*n+c])remaining++;if(colCounts[c]>pick.cols[c]||colCounts[c]+remaining<pick.cols[c])return false;}
+  return true;
+ };
+ const visit=(index:number)=>{
+  if(found>=limit||++nodes>maxNodes)return;
+  while(index<n*n&&grid[index])index++;
+  if(!canStillFit(index))return;
+  if(index===n*n){if(rowCounts.every((v,i)=>v===pick.rows[i])&&colCounts.every((v,i)=>v===pick.cols[i]))found++;return;}
+  // This cell is water.
+  visit(index+1);
+  if(found>=limit)return;
+  // Or it is the top-left corner of a cloud. Every cloud is placed once,
+  // in top-left order, so this search does not count permutations.
+  const r=Math.floor(index/n),c=index%n;
+  for(let h=2;r+h<=n&&found<limit;h++)for(let w=2;c+w<=n&&found<limit;w++){
+   const cells=Array.from({length:h*w},(_,k)=>(r+Math.floor(k/w))*n+c+k%w);
+   if(cells.some(i=>grid[i])||rectangles.some(rect=>touches(cells,rect,n)))continue;
+   const addRows=Array(n).fill(0) as number[],addCols=Array(n).fill(0) as number[];
+   for(const i of cells){addRows[Math.floor(i/n)]++;addCols[i%n]++;}
+   if(addRows.some((v,i)=>rowCounts[i]+v>pick.rows[i])||addCols.some((v,i)=>colCounts[i]+v>pick.cols[i]))continue;
+   cells.forEach(i=>{grid[i]=1;rowCounts[Math.floor(i/n)]++;colCounts[i%n]++;});
+   rectangles.push(cells);
+   if(canStillFit(index+1))visit(index+1);
+   rectangles.pop();
+   cells.forEach(i=>{grid[i]=0;rowCounts[Math.floor(i/n)]--;colCounts[i%n]--;});
+  }
+ };
+ visit(0);
+ return found;
+}
