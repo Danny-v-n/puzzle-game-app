@@ -508,3 +508,28 @@ body:not(.professor-theme) .futo-grid,
 @media(min-width:700px){.clouds-board-wrap{width:min(100%,620px)}}
 
 .clouds-col-clues-bottom{margin:5px 0 0 30px}
+
+/* Shared full-screen completion dialog for every game. */
+.completion-modal{position:fixed!important;z-index:1200!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;width:min(560px,calc(100vw - 32px))!important;max-height:calc(100dvh - 40px)!important;overflow:auto!important;margin:0!important;padding:24px!important;border:1px solid #6b5b91!important;border-radius:22px!important;background:linear-gradient(145deg,#211e3d,#151426 78%)!important;box-shadow:0 22px 90px #000b!important;gap:18px!important}
+.completion-modal::before{content:"";position:fixed;z-index:-1;inset:-100vh -100vw;background:#080712c9;backdrop-filter:blur(5px)}
+.completion-modal>div:last-child{flex:1;min-width:0}
+.completion-modal strong{color:#d7baff!important;font-size:clamp(19px,5vw,25px)!important}
+.completion-modal span{font-size:15px!important;color:#f5f2ff!important}
+.completion-modal small{font-size:13px!important}
+.completion-modal button{margin-top:12px}
+.clouds-board-wrap{width:100%;max-width:none;margin:18px auto 0}
+.clouds-main{width:100%;grid-template-columns:clamp(24px,5vw,34px) minmax(0,1fr)}
+.clouds-grid{width:100%;box-sizing:border-box;aspect-ratio:1;gap:2px;border:3px solid #7867a9;background:#7867a9;padding:2px;border-radius:5px}
+.cloud-cell{background:#292641;color:#f8f4ff;border:1px solid #554d78;border-radius:2px}
+.cloud-cell.cloud-filled{background:#5b8b79;color:#fff;border-color:#76aa94}
+.cloud-cell.cloud-empty{background:#211f35;color:#a89fc8}
+.octos-cell-mascot{width:76%;height:76%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 1px 3px #090713)}
+.clouds-col-clues{margin-left:clamp(28px,5vw,38px);color:#e5ddfa}
+.clouds-col-clues-bottom{margin-top:7px;margin-bottom:0}
+.clouds-row-clues{color:#e5ddfa}
+.clouds-row-clues .clue-ok,.clouds-col-clues .clue-ok{color:#75c79e}
+.clouds-shell .topbar{height:76px}
+.clouds-shell .play-heading{margin-top:30px}
+.clouds-shell .clouds-help{max-width:none;color:#a9a2c3}
+.clouds-shell .tools button{background:#24213f;border-color:#514873;color:#eee8ff}
+@media(max-width:420px){.completion-modal{padding:18px!important;gap:12px!important}.completion-modal img{width:82px;height:76px}.clouds-board-wrap{width:100%}.clouds-grid{gap:1px}.clouds-row-clues{font-size:clamp(11px,3vw,15px)}}
