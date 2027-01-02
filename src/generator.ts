@@ -47,7 +47,7 @@ function makeCages(solution:number[],minSize:number,maxSize:number,random:()=>nu
    for(const cell of cells){
     const row=Math.floor(cell/9),col=cell%9;
     for(const next of [row?cell-9:-1,row<8?cell+9:-1,col?cell-1:-1,col<8?cell+1:-1]){
-     if(next>=0&&position[next]>=0&&!seen.has(next)&&!cells.some(existing=>solution[existing]===solution[next])){
+     if(next>=0&&position[next]>=0&&!seen.has(next)){
       seen.add(next);frontier.push(next);
      }
     }
@@ -60,7 +60,7 @@ function makeCages(solution:number[],minSize:number,maxSize:number,random:()=>nu
    if(cells.length!==1)return [];
    const adjacent=cages.find(c=>c.cells.length<maxSize&&c.cells.some(cell=>
     Math.abs(Math.floor(cell/9)-Math.floor(start/9))+Math.abs(cell%9-start%9)===1
-   )&&!c.cells.some(cell=>solution[cell]===solution[start]));
+   ));
    if(!adjacent)return [];
    adjacent.cells.push(start);adjacent.sum+=solution[start];
    continue;
