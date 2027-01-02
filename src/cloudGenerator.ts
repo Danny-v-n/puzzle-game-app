@@ -1,7 +1,7 @@
 export type CloudDifficulty='Beginner'|'Easy'|'Medium'|'Hard'|'Expert';
 export type CloudPuzzle={id:string;name:string;size:number;rows:number[];cols:number[];difficulty:CloudDifficulty;source:'scan'|'generated';solution?:number[]};
 export const CLOUD_DIFFICULTIES:Record<CloudDifficulty,{size:number;clouds:[number,number]}>={
- Beginner:{size:8,clouds:[2,3]},Easy:{size:8,clouds:[3,4]},Medium:{size:9,clouds:[3,5]},Hard:{size:10,clouds:[4,6]},Expert:{size:10,clouds:[5,7]}
+ Beginner:{size:8,clouds:[2,2],maxRect:3},Easy:{size:8,clouds:[2,3],maxRect:3},Medium:{size:9,clouds:[3,3],maxRect:4},Hard:{size:10,clouds:[3,4],maxRect:4},Expert:{size:10,clouds:[4,4],maxRect:4}
 };
 export const importedCloudPuzzles:CloudPuzzle[]=[
  {id:'clouds-magazine-07',name:'Wolken 07',size:10,difficulty:'Medium',source:'scan',rows:[5,7,7,2,3,6,6,3,2,2],cols:[3,6,6,3,6,6,3,3,5,2]},
@@ -36,7 +36,7 @@ export function generateCloudPuzzle(difficulty:CloudDifficulty,seed:number):Clou
   const solution=Array(n*n).fill(0) as number[],rectangles:number[][]=[];
   const wanted=preset.clouds[0]+Math.floor(rng()*(preset.clouds[1]-preset.clouds[0]+1));
   for(let tries=0;tries<500&&rectangles.length<wanted;tries++){
-   const h=2+Math.floor(rng()*Math.min(4,n-1)),w=2+Math.floor(rng()*Math.min(4,n-1));
+   const h=2+Math.floor(rng()*Math.min(preset.maxRect-1,n-1)),w=2+Math.floor(rng()*Math.min(preset.maxRect-1,n-1));
    const r=Math.floor(rng()*(n-h+1)),c=Math.floor(rng()*(n-w+1));
    const cells=Array.from({length:h*w},(_,k)=>(r+Math.floor(k/w))*n+c+k%w);
    if(cells.some(i=>solution[i])||rectangles.some(rect=>touches(cells,rect,n)))continue;
