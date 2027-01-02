@@ -10,7 +10,7 @@ export function analyzeFutoshikiDifficulty(pick:Pick<FutoPuzzle,'size'|'givens'|
  const n=pick.size,total=n*n,maxEdges=2*n*(n-1),clueCount=pick.givens.filter(Boolean).length,inequalityCount=pick.inequalities.length;
  const inequalityCoverage=maxEdges?inequalityCount/maxEdges:0;
  const score=Math.round((.75*(total-clueCount)/total+.25*(1-inequalityCoverage))*100);
- const thresholds=n===5?[21.1,28.7,36.25,43.5]:[23.5,28.2,32.5,36.8];
+ const thresholds=n===5?[21.1,28.7,36.25,43.8]:[24.9,32.3,39.3,46.6];
  const levels:FutoPuzzle['difficulty'][]=['Beginner','Easy','Medium','Hard','Expert'];
  const index=thresholds.findIndex(limit=>score<limit);
  return{difficulty:levels[index<0?4:index],score,clueCount,inequalityCount,inequalityCoverage:Math.round(inequalityCoverage*100),basis:'structural-heuristic'};
