@@ -4,7 +4,7 @@ import {generatedFutoshiki} from '../src/generatedFutoshiki';
 
 const levels=['Beginner','Easy','Medium','Hard','Expert'] as const;
 
-describe('Futoshiki difficulty tester',()=>{
+describe('Futoshiki difficulty and quality',()=>{
  it('uses both starting clues and inequality coverage',()=>{
   const givens=Array.from({length:25},(_,i)=>i<20?i%5+1:0);
   const manySigns=analyzeFutoshikiDifficulty({size:5,givens,inequalities:Array.from({length:36},(_,i)=>({a:i,b:i+1,sign:'<' as const}))});
@@ -27,11 +27,13 @@ describe('Futoshiki difficulty tester',()=>{
   }
  });
  it('makes each successive level use fewer visible inequalities',()=>{
-  for(let i=1;i<levels.length;i++){
-   expect(FUTO_INEQUALITY_DENSITY[levels[i]]).toBeLessThan(FUTO_INEQUALITY_DENSITY[levels[i-1]]);
-  }
+  for(let i=1;i<levels.length;i++)expect(FUTO_INEQUALITY_DENSITY[levels[i]]).toBeLessThan(FUTO_INEQUALITY_DENSITY[levels[i-1]]);
  });
- it('validates every shipped puzzle for structure, clue consistency and a unique solution',()=>{\n  expect(generatedFutoshiki.length).toBeGreaterThan(0);\n  for(const puzzle of generatedFutoshiki)expect(validateFutoshikiPuzzle(puzzle),puzzle.id).toEqual([]);\n });\n it('validates every shipped puzzle for structure, clue consistency and a unique solution',()=>{\n  expect(generatedFutoshiki.length).toBeGreaterThan(0);\n  for(const puzzle of generatedFutoshiki)expect(validateFutoshikiPuzzle(puzzle),puzzle.id).toEqual([]);\n });\n it('returns a transparent estimate and the measured inputs',()=>{
+ it('validates every shipped puzzle for structure, clue consistency and a unique solution',()=>{
+  expect(generatedFutoshiki.length).toBeGreaterThan(0);
+  for(const puzzle of generatedFutoshiki)expect(validateFutoshikiPuzzle(puzzle),puzzle.id).toEqual([]);
+ });
+ it('returns a transparent estimate and the measured inputs',()=>{
   const result=analyzeFutoshikiDifficulty({size:8,givens:Array(64).fill(0),inequalities:[]});
   expect(result.difficulty).toBe('Expert');
   expect(result.clueCount).toBe(0);
