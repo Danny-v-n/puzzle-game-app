@@ -77,7 +77,10 @@ This is a baseline assessment of the existing implementation, not a certificatio
 ### Number puzzles (Pyramid, Darts, Calcudoku)
 - `src/numberGames.tsx` provides seeded generators, validators/solvers for the three new puzzle families and five named difficulty presets.
 - `tests/numberGames.test.ts` checks deterministic generation, pyramid arithmetic, darts target totals, Calcudoku cage coverage, and solver-produced valid boards for every difficulty.
-- **Important limitation:** the initial in-app interface is a solver/demo surface, not yet a full cell-entry gameplay implementation. Do not describe these games as complete player experiences until interactive entry, persistence, hints, completion and accessibility tests are added.
+- **Fixed in this implementation:** the three games now have interactive cell/ring input, seeded difficulty selection, timer, local save/resume, restart, hints, undo where supported, solver actions, and validator-based completion for Calcudoku and Darts. Pyramid completion checks every adjacent sum.
+- Darts generation now selects targets with exactly one ring combination, and tests assert the solver returns the generated choices uniquely.
+- Calcudoku solutions are varied deterministically by seed while preserving Latin row/column constraints; cage coverage and solver validity are tested.
+- **Remaining gaps:** Calcudoku's generated clues are not yet exhaustively uniqueness-proved; pyramid generation does not yet prove that its given values yield a unique fill; difficulty presets are structural parameters, not calibrated human difficulty. UI-level save/resume and accessibility behavior still need automated tests.
 
 ### Futoshiki
 - `src/futoshikiGenerator.ts` creates Latin-square solutions, generates adjacent inequalities, removes clues while checking uniqueness, and validates all shipped records.
