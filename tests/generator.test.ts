@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest';
 import {analyzeDifficulty,DIFFICULTY_PRESETS} from '../src/generator';
-import {countSolutions,validatePuzzle,isLogicallySolvable} from '../src/logic';
+import {countSolutions,validatePuzzle,isLogicallySolvable,solveKillerWithTechniques} from '../src/logic';
 import {getDefaultPuzzles,getPuzzleDatabase} from '../src/puzzleDatabase';
 
 describe('puzzle generation and catalogue quality',()=>{
@@ -25,6 +25,13 @@ describe('puzzle generation and catalogue quality',()=>{
    expect(standard.length).toBeGreaterThan(0);expect(extreme.length).toBeGreaterThan(0);
    for(const puzzle of standard){expect(puzzle.givens.some(Boolean),puzzle.id).toBe(true);expect(countSolutions(puzzle,2),puzzle.id).toBe(1);expect(isLogicallySolvable(puzzle),puzzle.id).toBe(true);}
    for(const puzzle of extreme){expect(puzzle.givens.some(Boolean),puzzle.id).toBe(false);expect(countSolutions(puzzle,2),puzzle.id).toBe(1);}
+   const first=extreme.find(p=>p.id==='killer-extreme-beginner-1');
+   expect(first,'The first in-app Killer Sudoku Extreme puzzle must remain in the catalogue').toBeDefined();
+   const human=solveKillerWithTechniques(first!);
+   expect(human.status,first!.id).toBe('solved');
+   expect(human.values,first!.id).toEqual(first!.solution);
+   expect(human.steps.length,first!.id).toBeGreaterThan(0);
+   expect(human.steps.some(s=>s.technique==='forcing-chain'),first!.id).toBe(true);
   }
  });
  it('uses only generated repository records and does not restore legacy defaults',()=>{
