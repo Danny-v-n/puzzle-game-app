@@ -539,3 +539,9 @@ body:not(.professor-theme) .futo-grid,
 /* Octos: use the existing light-lavender palette; cells have only octo or empty states. */
 .clouds-grid .cloud-cell.cloud-filled{background:#c9b9ee!important;border-color:#b8a6e2!important;color:#29213f!important}
 .clouds-grid .cloud-cell:not(.cloud-filled){background:#292641!important;border-color:#554d78!important;color:#a89fc8!important}
+
+/* Shared difficulty-group template used by Sudoku, Killer Sudoku, Futoshiki and Octos. */
+.puzzle-level{margin-top:24px}
+.puzzle-level h2{font-size:16px;font-weight:750;letter-spacing:.01em;margin:0 0 10px;color:var(--text,#f4f0ff)}
+.puzzle-level .puzzle-options{margin:0}
+.puzzle-level+.puzzle-level{padding-top:2px}
