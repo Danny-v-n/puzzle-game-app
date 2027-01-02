@@ -7,3 +7,5 @@ AAHED AALII AAPAS AARGH AARTI ABACA ABACI ABACK ABACS ABAFT ABAHT ABAKA ABAMP AB
 `.trim().split(/\s+/));
 
 export function pickRandomWord(random:()=>number=Math.random):string { return WORD_DICTIONARY[Math.floor(random()*WORD_DICTIONARY.length)]; }
+
+export function dailyWordForDate(date:string):string { const words=[...new Set(WORD_DICTIONARY)];let hash=2166136261;for(const char of date){hash^=char.charCodeAt(0);hash=Math.imul(hash,16777619);}return words[(hash>>>0)%words.length]; }

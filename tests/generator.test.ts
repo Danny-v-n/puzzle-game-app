@@ -29,7 +29,7 @@ describe('parameterized puzzle generation',()=>{
   expect(analysis.clueCount).toBe(45);
   expect(analysis.basis).toBe('configured-generation-parameters');
  });
- it('uses only generated repository records and does not restore legacy defaults',()=>{
+ it('ships only unique valid generated Sudoku puzzles',()=>{\n  for(const puzzle of getPuzzleDatabase()){expect(validatePuzzle(puzzle),puzzle.id).toEqual([]);expect(countSolutions(puzzle,2),puzzle.id).toBe(1);}\n });\n it('uses only generated repository records and does not restore legacy defaults',()=>{
   const records=getPuzzleDatabase();
   expect(records.length).toBeLessThanOrEqual(20);
   expect(getDefaultPuzzles()).toEqual([]);
