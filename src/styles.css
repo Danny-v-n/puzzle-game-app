@@ -506,3 +506,5 @@ body:not(.professor-theme) .futo-grid,
 .professor-theme .clouds-grid{border-color:#5a9a82;background:#5a9a82}
 .professor-theme .cloud-cell.cloud-filled{background:#4b9b70}
 @media(min-width:700px){.clouds-board-wrap{width:min(100%,620px)}}
+
+.clouds-col-clues-bottom{margin:5px 0 0 30px}
