@@ -1,7 +1,7 @@
 import {useEffect,useMemo,useState} from 'react';
 import {ArrowLeft,ChevronRight,RotateCcw,Lightbulb} from 'lucide-react';
 import {recordActiveSecond,recordCompletion} from './activity';
-import {VALID_WORDS,pickRandomWord,dailyWordForDate} from './wordDictionary';
+import {VALID_WORDS,pickRandomWord,dailyWordForDate,WORD_ATTEMPTS} from './wordDictionary';
 import {generatedFutoshiki} from './generatedFutoshiki';
 import {analyzeFutoshikiDifficulty} from './futoshikiGenerator';
 
@@ -57,7 +57,7 @@ export function WordleGame({onBack,daily=false}:{onBack:()=>void;daily?:boolean}
  const storageKey=daily?'puzzle-octo:word-puzzle:daily:'+dateKey:'puzzle-octo:word-puzzle';
  const savedWord=(()=>{try{return JSON.parse(localStorage.getItem(storageKey)||'null')}catch{return null}})();
  type WordDifficulty='Beginner'|'Easy'|'Medium'|'Hard'|'Expert';
- const attempts:Record<WordDifficulty,number>={Beginner:8,Easy:7,Medium:6,Hard:5,Expert:4};
+ const attempts=WORD_ATTEMPTS;
  const [answer,setAnswer]=useState<string>(()=>daily?dailyWordForDate(dateKey):(savedWord?.answer||pickRandomWord()));
  const [rows,setRows]=useState<string[]>(()=>savedWord?.rows||[]);
  const [current,setCurrent]=useState<string>(()=>savedWord?.current||'');
