@@ -136,3 +136,40 @@ export function isLogicallySolvable(p:Puzzle):boolean{
  }
  return isSolved(p,values);
 }
+
+export type KillerSolveStep={technique:'cage-combination'|'naked-single'|'hidden-single'|'forcing-chain';cell:number;digit:number;detail:string};
+export type KillerSolveResult={status:'solved'|'stuck'|'contradiction';values:number[];steps:KillerSolveStep[];maxForcingDepth:number};
+const killerUnits=():number[][]=>{const units:number[][]=[];for(let n=0;n<9;n++){units.push(Array.from({length:9},(_,i)=>n*9+i),Array.from({length:9},(_,i)=>i*9+n));const br=Math.floor(n/3)*3,bc=(n%3)*3;units.push(Array.from({length:9},(_,i)=>(br+Math.floor(i/3))*9+bc+i%3));}return units;};
+/** Candidate-based Killer Sudoku solver. It never reads Puzzle.solution. */
+export function solveKillerWithTechniques(p:Puzzle,maxForcingDepth=81):KillerSolveResult{
+ const units=killerUnits(),peers=Array.from({length:81},(_,cell)=>new Set(units.filter(u=>u.includes(cell)).flat()));
+ const solve=(start:number[],depth:number):KillerSolveResult=>{
+  const values=[...start],steps:KillerSolveStep[]=[];
+  for(let rounds=0;rounds<200;rounds++){
+   const candidates=values.map((v,i)=>v?[v]:[1,2,3,4,5,6,7,8,9].filter(d=>isValidEntry(p,values,i,d)));
+   if(candidates.some((c,i)=>!values[i]&&!c.length))return{status:'contradiction',values,steps,maxForcingDepth:depth};
+   let changed=false;
+   for(const cage of p.cages){
+    const empty=cage.cells.filter(i=>!values[i]);if(!empty.length)continue;
+    const target=cage.sum-cage.cells.reduce((s,i)=>s+(values[i]||0),0),support=empty.map(()=>new Set<number>()),chosen:number[]=[];
+    const visit=(k:number,sum:number):void=>{if(k===empty.length){if(sum===target)for(let j=0;j<chosen.length;j++)support[j].add(chosen[j]);return;}const cell=empty[k];for(const digit of candidates[cell]){if(sum+digit>target)continue;let conflict=false;for(let j=0;j<k;j++)if(chosen[j]===digit&&peers[cell].has(empty[j])){conflict=true;break;}if(!conflict){chosen.push(digit);visit(k+1,sum+digit);chosen.pop();}}};
+    visit(0,0);
+    if(support.some(s=>!s.size))return{status:'contradiction',values,steps,maxForcingDepth:depth};
+    for(let j=0;j<empty.length;j++)if(support[j].size===1){const cell=empty[j],digit=[...support[j]][0];values[cell]=digit;steps.push({technique:'cage-combination',cell,digit,detail:'Cage combinations leave one supported digit.'});changed=true;break;}
+    if(changed)break;
+   }
+   if(changed)continue;
+   for(let i=0;i<81;i++)if(!values[i]&&candidates[i].length===1){values[i]=candidates[i][0];steps.push({technique:'naked-single',cell:i,digit:values[i],detail:'Only one candidate remains.'});changed=true;break;}
+   if(changed)continue;
+   for(const unit of units){for(let d=1;d<=9;d++){const spots=unit.filter(i=>!values[i]&&candidates[i].includes(d));if(spots.length===1){const cell=spots[0];values[cell]=d;steps.push({technique:'hidden-single',cell,digit:d,detail:'Only one cell in its unit can contain this digit.'});changed=true;break;}}if(changed)break;}
+   if(changed)continue;
+   if(isSolved(p,values))return{status:'solved',values,steps,maxForcingDepth:depth};
+   if(depth<maxForcingDepth){let branch=-1,options:number[]=[];for(let i=0;i<81;i++)if(!values[i]&&candidates[i].length>1&&(!options.length||candidates[i].length<options.length)){branch=i;options=candidates[i];}
+    if(branch>=0){for(const digit of options){const assumed=[...values];assumed[branch]=digit;const result=solve(assumed,depth+1);if(result.status==='contradiction'){const remaining=options.filter(x=>x!==digit);if(remaining.length===1){values[branch]=remaining[0];steps.push({technique:'forcing-chain',cell:branch,digit:remaining[0],detail:'An alternative assumption creates a contradiction.'});changed=true;break;}}else if(result.status==='solved'){return{status:'solved',values:result.values,steps:[...steps,{technique:'forcing-chain',cell:branch,digit,detail:'A contradiction-tested assumption led to a complete solution.'},...result.steps],maxForcingDepth:Math.max(depth+1,result.maxForcingDepth)};}}if(changed)continue;}
+   }
+   return{status:'stuck',values,steps,maxForcingDepth:depth};
+  }
+  return{status:isSolved(p,values)?'solved':'stuck',values,steps,maxForcingDepth:depth};
+ };
+ return solve([...p.givens],0);
+}
