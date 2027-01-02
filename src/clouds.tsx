@@ -1,5 +1,5 @@
 import {useMemo,useState} from 'react';
-import {ArrowLeft,ChevronRight,Cloud,RotateCcw} from 'lucide-react';
+import {ArrowLeft,ChevronRight,RotateCcw} from 'lucide-react';
 import {CLOUD_DIFFICULTIES,generateCloudCatalogue,isCloudBoardSolved,validateCloudSolution,type CloudPuzzle,type CloudDifficulty} from './cloudGenerator';
 const key=(id:string)=>'puzzle-octo:clouds:'+id;
 function read(id:string,size:number):number[]{try{const v=JSON.parse(localStorage.getItem(key(id))||'null');if(Array.isArray(v)&&v.length===size*size)return v;}catch{}return Array(size*size).fill(0);}
