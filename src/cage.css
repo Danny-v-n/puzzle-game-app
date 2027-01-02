@@ -8,7 +8,22 @@
 .som-board .som-grid-overlay .grid-bold{fill:none;stroke:#817594;stroke-width:3.1;vector-effect:non-scaling-stroke}
 .som-board .cage-overlay{z-index:3}
 .som-board .cage-overlay path{fill:none;stroke:#9b88c9;stroke-width:1.1;stroke-dasharray:3 3;stroke-linecap:butt;stroke-linejoin:miter;vector-effect:non-scaling-stroke}
-.som-board .cell.cage-start{padding-top:8px}
+.som-board .cell.cage-start{padding:0!important;display:grid;place-items:center}
 .som-board .cage-sum{position:absolute;z-index:4;top:8%;left:8%;font-size:clamp(8px,2vw,10px);line-height:1;color:#263238;font-weight:600;pointer-events:none;text-shadow:0 0 2px #fff,0 0 2px #fff}
-.som-board .cell.cage-start.given{padding-top:8px}
+.som-board .cell.cage-start.given{padding:0!important;display:grid;place-items:center}
 .classic-board .cell{border-color:#dce3dc}
+
+
+/* Keep every Sudoku digit geometrically centered; cage totals sit independently in the corner. */
+.som-board>.cell{display:grid;place-items:center;padding:0!important;line-height:1}
+.som-board .cage-sum{z-index:4}
+
+/* Make completed puzzles immediately distinguishable in the puzzle picker. */
+.puzzle-option-completed{border-color:#65a875!important;box-shadow:inset 4px 0 0 #65a875}
+.puzzle-option-completed .puzzle-status strong{color:#8ed49a!important}
+.puzzle-option-completed .puzzle-status strong::before{content:'✓ ';font-weight:800}
+.puzzle-option-completed .progress-track span{background:#65a875!important}
+.professor-theme .puzzle-option-completed{background:#e5f3e7!important;border-color:#65a875!important}
+.professor-theme .puzzle-option-completed .puzzle-status strong{color:#347346!important}
+.puzzle-option-started{border-left:4px solid #a997d3}
+.professor-theme .puzzle-option-started{border-left-color:#438a53}
