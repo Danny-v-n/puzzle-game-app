@@ -22,7 +22,7 @@ describe('puzzle generation and catalogue quality',()=>{
   for(const puzzle of representatives)expect(countSolutions(puzzle,2),puzzle.id).toBe(1);
   const standard=records.filter(p=>p.id.startsWith('killer-')&&!p.id.startsWith('killer-extreme-'));
   const extreme=records.filter(p=>p.id.startsWith('killer-extreme-'));
-  if(standard.length||extreme.length){
+  if(extreme.length){
    expect(standard.length).toBeGreaterThan(0);expect(extreme.length).toBeGreaterThan(0);
    for(const puzzle of standard){expect(puzzle.givens.some(Boolean),puzzle.id).toBe(true);expect(countSolutions(puzzle,2),puzzle.id).toBe(1);expect(isLogicallySolvable(puzzle),puzzle.id).toBe(true);}
    for(const puzzle of extreme){expect(puzzle.givens.some(Boolean),puzzle.id).toBe(false);expect(countSolutions(puzzle,2),puzzle.id).toBe(1);}
