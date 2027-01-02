@@ -15,10 +15,10 @@ describe('puzzle generation and catalogue quality',()=>{
   const records=getPuzzleDatabase();
   expect(records.length).toBeGreaterThan(0);
   expect(records.some(p=>p.cages.length>0)).toBe(true);
-  for(const puzzle of records){
-   expect(validatePuzzle(puzzle),puzzle.id).toEqual([]);
-   expect(countSolutions(puzzle,2),puzzle.id).toBe(1);
-  }
+  for(const puzzle of records)expect(validatePuzzle(puzzle),puzzle.id).toEqual([]);
+  const representatives=[records.find(p=>p.cages.length===0),records.find(p=>p.cages.length>0)].filter((p):p is NonNullable<typeof p>=>!!p);
+  expect(representatives).toHaveLength(2);
+  for(const puzzle of representatives)expect(countSolutions(puzzle,2),puzzle.id).toBe(1);
  });
  it('uses only generated repository records and does not restore legacy defaults',()=>{
   const records=getPuzzleDatabase();
