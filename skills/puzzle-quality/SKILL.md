@@ -71,6 +71,7 @@ This is a baseline assessment of the existing implementation, not a certificatio
 - `src/generator.ts` creates valid patterned Sudoku solutions and removes clues while preserving a unique solution. Killer cages are generated as connected regions.
 - `validatePuzzle` and `countSolutions` provide structural and uniqueness checks; standard Killer puzzles also pass `isLogicallySolvable`.
 - **Gap:** `analyzeDifficulty` primarily scores clue count and average cage size. Its `basis` is correctly named `configured-generation-parameters`; it is not a human-solving difficulty rating.
+- `solveKillerWithTechniques` now performs candidate-based cage-combination propagation, naked/hidden singles, and contradiction-tested forcing assumptions without reading the stored solution. It returns a step trace and forcing depth. This is a solver diagnostic, not yet a calibrated human difficulty rating; any branch-dependent completion must be reported as requiring forcing/search rather than pure deduction.
 - **Fixed in this implementation:** `tests/generator.test.ts` now runs exhaustive solution counting for every shipped Sudoku and Killer Sudoku record. The mandatory CI quality gate runs this check on every push and pull request.
 
 ### Futoshiki
@@ -96,7 +97,7 @@ This is a baseline assessment of the existing implementation, not a certificatio
 - [ ] Independent data validator with malformed-input tests.
 - [ ] Exhaustive solution counter with explicit incomplete/unknown status.
 - [ ] Known 0/1/2-solution fixtures.
-- [ ] Human-technique solver or an honest statement that human solvability is not certified.
+- [ ] Human-technique solver or an honest statement that human solvability is not certified. Branch-dependent solving must be distinguished from deduction-only solving.
 - [ ] Difficulty features, trace, calibration data, and truthful labels.
 - [ ] Every shipped/imported/generated puzzle validated and uniqueness-proved.
 - [ ] Deterministic seeded generator and regression tests.
