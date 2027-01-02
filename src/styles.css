@@ -467,3 +467,19 @@ body:not(.professor-theme) .futo-grid,
 .professor-theme .daily-archive-day{background:#edf5ee;border-color:#b9d0bd;color:#294531}
 .professor-theme .daily-archive-day strong{color:#397347}
 @media (prefers-reduced-motion:reduce){.daily-challenge-card.daily-ready{animation:none}}
+
+
+/* Wordle archive: show the latest seven calendar days, including today. */
+.daily-archive-day{min-height:62px}
+.daily-archive-day>span b,.daily-archive-day>span small{display:block}
+.daily-archive-day>span b{font-size:14px}
+.daily-archive-day>span small{margin-top:3px;font-size:11px;opacity:.72}
+.daily-archive-day.played{opacity:.68;cursor:default}
+.daily-archive-day.played strong{color:#8fbd9a}
+.professor-theme .daily-archive-day.played strong{color:#568260}
+.daily-archive-day.unplayed strong{color:#e8c1f3}
+.professor-theme .daily-archive-day.unplayed strong{color:#397347}
+
+/* Keep the Wordle completion message centered over the puzzle, not in page flow. */
+.wordle-completion-overlay{position:fixed;z-index:1000;top:50%;left:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;margin:0;padding:20px;box-shadow:0 18px 70px #0009}
+.wordle-completion-overlay::before{content:"";position:fixed;z-index:-1;inset:-100vh -100vw;background:#080712b8;backdrop-filter:blur(3px)}
