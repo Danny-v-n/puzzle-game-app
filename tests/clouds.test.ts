@@ -8,7 +8,14 @@ describe('Clouds puzzle generator and imported magazine puzzles',()=>{
  it('generates valid rectangle clouds for every difficulty',()=>{
   for(const d of Object.keys(CLOUD_DIFFICULTIES) as (keyof typeof CLOUD_DIFFICULTIES)[]){const p=generateCloudPuzzle(d,8123+d.length);expect(p.size).toBe(CLOUD_DIFFICULTIES[d].size);expect(validateCloudSolution(p,p.solution||[])).toEqual([]);}
  });
- it('counts valid solutions and rejects non-unique generated puzzles',()=>{ for(const p of generateCloudCatalogue().filter(x=>x.source==='generated')) expect(countCloudSolutions(p,2,750000)).toBe(1); });
+ it('proves exactly one solution for every imported and generated catalogue record',()=>{
+  const catalogue=generateCloudCatalogue();
+  expect(catalogue.length).toBeGreaterThan(0);
+  for(const p of catalogue){
+   const count=countCloudSolutions(p,2,750000);
+   expect(count,`${p.id}: 0=unsatisfiable, 1=unique, 2=multiple, -1=unknown`).toBe(1);
+  }
+ });
  it('reports unknown rather than unique when the search budget is exhausted',()=>{const p=generateCloudPuzzle('Beginner',8123);expect(countCloudSolutions(p,2,1)).toBe(-1);});
  it('generates a deterministic catalogue with every difficulty represented',()=>{
   const a=generateCloudCatalogue(),b=generateCloudCatalogue();
