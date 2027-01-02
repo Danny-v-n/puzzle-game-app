@@ -20,14 +20,23 @@ describe('Killer Sudoku puzzle pack',()=>{
   expect(puzzles[0].difficulty).toBe('Beginner');
   expect(puzzles[8].difficulty).toBe('Expert');
  });
- it('allows repeated digits in one cage when Sudoku peer rules permit them',()=>{
-  const p=puzzles[0],cage=p.cages.find(c=>c.cells.length===2)!;
-  const [a,b]=cage.cells;
-  const ar=Math.floor(a/9),ac=a%9,br=Math.floor(b/9),bc=b%9;
-  expect(ar!==br&&ac!==bc&&Math.floor(ar/3)!==Math.floor(br/3)||false).toBe(false);
-  const custom={...p,cages:p.cages.map(c=>c.id===cage.id?{...c,sum:2}:c)};
-  const values=Array(81).fill(0);values[a]=1;
-  expect(isValidEntry(custom,values,b,1)).toBe(true);
+ it('allows repeated digits in one cage when the cells do not share a Sudoku unit',()=>{
+  const p=puzzles.find(p=>p.cages.some(c=>c.cells.length>=3&&c.cells.some(a=>c.cells.some(b=>{
+   const ar=Math.floor(a/9),ac=a%9,br=Math.floor(b/9),bc=b%9;
+   return a!==b&&ar!==br&&ac!==bc&&Math.floor(ar/3)!==Math.floor(br/3)&&Math.floor(ac/3)!==Math.floor(bc/3);
+  }))));
+  expect(p).toBeDefined();
+  const cage=p!.cages.find(c=>c.cells.length>=3&&c.cells.some(a=>c.cells.some(b=>{
+   const ar=Math.floor(a/9),ac=a%9,br=Math.floor(b/9),bc=b%9;
+   return a!==b&&ar!==br&&ac!==bc&&Math.floor(ar/3)!==Math.floor(br/3)&&Math.floor(ac/3)!==Math.floor(bc/3);
+  })))!;
+  const pair=cage.cells.flatMap(a=>cage.cells.filter(b=>{
+   const ar=Math.floor(a/9),ac=a%9,br=Math.floor(b/9),bc=b%9;
+   return a!==b&&ar!==br&&ac!==bc&&Math.floor(ar/3)!==Math.floor(br/3)&&Math.floor(ac/3)!==Math.floor(bc/3);
+  }).map(b=>[a,b] as const))[0];
+  const custom={...p!,cages:p!.cages.map(c=>c.id===cage.id?{...c,sum:c.cells.length}:c)};
+  const values=Array(81).fill(0);values[pair[0]]=1;
+  expect(isValidEntry(custom,values,pair[1],1)).toBe(true);
  });
  it('still rejects repeated digits in a shared row, column or 3x3 box',()=>{
   const p=puzzles[0],values=Array(81).fill(0);
