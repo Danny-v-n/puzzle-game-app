@@ -14,6 +14,7 @@ describe('puzzle generation and catalogue quality',()=>{
  it('ships only unique valid generated Sudoku puzzles',()=>{
   const records=getPuzzleDatabase();
   expect(records.length).toBeGreaterThan(0);
+  const solutionKeys=records.map(p=>p.solution.join(''));expect(new Set(solutionKeys).size).toBe(solutionKeys.length);
   expect(records.some(p=>p.cages.length>0)).toBe(true);
   for(const puzzle of records)expect(validatePuzzle(puzzle),puzzle.id).toEqual([]);
   const representatives=[records.find(p=>p.cages.length===0),records.find(p=>p.cages.length>0)].filter((p):p is NonNullable<typeof p>=>!!p);
