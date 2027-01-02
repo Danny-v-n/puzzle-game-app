@@ -46,7 +46,7 @@ export function generateCloudPuzzle(difficulty:CloudDifficulty,seed:number):Clou
   const rows=Array.from({length:n},(_,r)=>solution.slice(r*n,(r+1)*n).reduce((a,b)=>a+b,0));
   const cols=Array.from({length:n},(_,c)=>solution.filter((_,i)=>i%n===c).reduce((a,b)=>a+b,0));
   const puzzle:CloudPuzzle={id:'clouds-'+difficulty.toLowerCase()+'-'+seed,name:difficulty+' '+String(seed).padStart(2,'0'),size:n,rows,cols,difficulty,source:'generated',solution};
-  if(validateCloudSolution(puzzle,solution).length===0)return puzzle;
+  if(validateCloudSolution(puzzle,solution).length===0&&countCloudSolutions(puzzle,2,750000)===1)return puzzle;
  }
  throw new Error('Could not generate a valid Clouds puzzle for this seed.');
 }
