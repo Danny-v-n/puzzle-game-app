@@ -1,7 +1,7 @@
 import {writeFile} from 'node:fs/promises';
 import {performance} from 'node:perf_hooks';
 import {generatePuzzle} from '../src/generator.ts';
-import {countSolutions,validatePuzzle} from '../src/logic.ts';
+import {countSolutions,validatePuzzle,isLogicallySolvable} from '../src/logic.ts';
 import {generateFutoshiki} from '../src/futoshikiGenerator.ts';
 
 const levels=['Beginner','Easy','Medium','Hard','Expert'] as const;
@@ -11,16 +11,19 @@ const log=(message:string)=>console.log(`[${((performance.now()-started)/1000).t
 
 for(const kind of ['classic','killer'] as const){
  for(const difficulty of levels){
+  const variants=kind==='killer'?['standard','extreme'] as const:['standard'] as const;
+  for(const variant of variants){
   for(let n=0;n<2;n++){
-   const label=`${kind} ${difficulty} #${n+1}`;
+   const label=`${kind} ${variant} ${difficulty} #${n+1}`;
    const puzzleStarted=performance.now();
    log(`Starting ${label}`);
    const seed=Date.now()+generated.length*7919;
-   const p=generatePuzzle({kind,difficulty,seed,maxAttempts:250});
+   const p=generatePuzzle({kind,difficulty,variant,seed,maxAttempts:250});
    const errors=validatePuzzle(p);
-   if(errors.length||countSolutions(p,2)!==1)throw new Error('Sudoku validation failed '+label+': '+errors.join('; '));
-   generated.push({...p,id:kind+'-'+difficulty.toLowerCase()+'-'+(n+1),showInApp:true,tags:['generated']});
+   if(errors.length||countSolutions(p,2)!==1||(kind==='killer'&&variant==='standard'&&!isLogicallySolvable(p)))throw new Error('Sudoku validation failed '+label+': '+errors.join('; '));
+   generated.push({...p,id:(kind==='killer'&&variant==='extreme'?'killer-extreme':kind)+'-'+difficulty.toLowerCase()+'-'+(n+1),showInApp:true,tags:['generated']});
    log(`Finished ${label} in ${((performance.now()-puzzleStarted)/1000).toFixed(1)}s`);
+  }
   }
  }
 }
