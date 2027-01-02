@@ -23,7 +23,7 @@ describe('Killer Sudoku puzzle pack',()=>{
  it('rejects repeated digits across different 3×3 boxes when cells belong to the same cage',()=>{
   const p=puzzles.find(p=>p.cages.some(c=>c.cells.some(a=>c.cells.some(b=>{
    const ar=Math.floor(a/9),ac=a%9,br=Math.floor(b/9),bc=b%9;
-   return a!==b&&Math.floor(ar/3)!==Math.floor(br/3)&&Math.floor(ac/3)!==Math.floor(bc/3)&&ar!==br&&ac!==bc;
+   return a!==b&&(Math.floor(ar/3)!==Math.floor(br/3)||Math.floor(ac/3)!==Math.floor(bc/3))&&ar!==br&&ac!==bc;
   }))));
   expect(p).toBeDefined();
   const cage=p!.cages.find(c=>c.cells.some(a=>c.cells.some(b=>{
