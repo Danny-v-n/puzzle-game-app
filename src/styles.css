@@ -413,3 +413,32 @@ body:not(.professor-theme) .futo-grid,
 
 /* Killer Sudoku: suppress residual native cell edges; the SVG owns the full grid. */
 .som-board>.cell{border:0!important;outline:0!important;box-shadow:none}
+
+
+/* Tablet and wide-screen layout: use available space without stretching puzzle grids. */
+@media (min-width: 700px) {
+  .shell, .play-shell, .extra-shell { width: min(100% - 48px, 1120px); margin-inline: auto; }
+  .shell > .topbar, .play-shell > .topbar, .extra-shell > .topbar { min-height: 76px; }
+  .home-hero { padding: 34px 24px 24px; }
+  .home-game-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 920px; margin-inline: auto; }
+  .home-game-card, .daily-challenge-card, .continue-game, .daily-streak { min-width: 0; }
+  .daily-streak, .continue-game { grid-column: 1 / -1; }
+  .board-wrap, .futo-board-frame { width: min(100%, 680px); margin-inline: auto; }
+  .board { width: 100%; max-width: 680px; margin-inline: auto; }
+  .play-heading, .extra-heading { width: min(100%, 900px); margin-inline: auto; }
+  .number-pad, .futo-pad, .extra-actions { width: min(100%, 680px); margin-inline: auto; }
+  .puzzle-select { width: min(100%, 900px); margin-inline: auto; }
+  .puzzle-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .puzzle-option { min-width: 0; }
+  .wordle-board, .wordle-keyboard, .word-difficulty { width: min(100%, 520px); margin-inline: auto; }
+}
+@media (min-width: 1100px) {
+  .home-game-list { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1080px; }
+  .daily-streak, .continue-game { grid-column: 1 / -1; }
+  .home-hero { padding-top: 48px; }
+  .board-wrap, .futo-board-frame { width: min(62vh, 680px); }
+}
+@media (max-width: 699px) {
+  .shell, .play-shell, .extra-shell { width: 100%; max-width: 100%; }
+  .board-wrap, .futo-board-frame { width: 100%; max-width: 100%; }
+}
