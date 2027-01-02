@@ -1,0 +1,115 @@
+---
+name: puzzle-quality
+description: Use whenever adding, changing, generating, importing, classifying, or publishing a puzzle, puzzle generator, solver, validator, or puzzle catalogue. Establishes mandatory quality gates for correctness, uniqueness, difficulty, solvability, regression tests, and CI.
+---
+
+# Puzzle quality engineering
+
+## Purpose
+
+Treat every puzzle as production data. A puzzle must not enter a shipped catalogue merely because the generator produced a valid-looking solution. Every game must have explicit rules, an independent validator, a trustworthy solution counter, a calibrated difficulty classifier, and tests that run in CI.
+
+## Mandatory workflow for every new or changed puzzle game
+
+1. **Write down the rules first.**
+   - Define the board, legal states, adjacency/region rules, arithmetic constraints, and completion condition.
+   - Make the rule definition independent of UI copy.
+   - Add positive and negative examples, including boundary cases.
+   - Ensure the UI completion predicate calls the same domain validator used by tests. Never use visual clue completion alone as proof of success.
+
+2. **Validate puzzle data.**
+   - Check dimensions, ranges, integer values, references, duplicate constraints, disconnected/overlapping regions, and consistency of every clue with the reference solution.
+   - Reject malformed input before invoking expensive search.
+   - Validators return explicit errors; they must not silently repair malformed puzzle data.
+
+3. **Prove solution count.**
+   - Count solutions up to two (0 = unsatisfiable, 1 = unique, 2 = multiple).
+   - The search must be exhaustive until either a second solution is found or the search space is completely exhausted.
+   - A timeout/node-budget cutoff is **unknown**, never unique. Represent this separately (for example, a discriminated result with `count` and `complete`) and reject unknown results from production catalogues.
+   - Test known zero-, one-, and multiple-solution fixtures.
+   - For each imported puzzle, store a verified solution and prove uniqueness. Do not infer uniqueness from row/column totals or from the existence of one supplied solution.
+   - For each generated puzzle, prove uniqueness after generation and before publishing.
+
+4. **Check human solvability separately from uniqueness.**
+   - Uniqueness does not mean a human can solve the puzzle without guessing.
+   - Implement a deterministic, documented technique-based solver for the intended audience. Return solved / stuck / contradiction and, ideally, a technique trace.
+   - Define the allowed technique set per difficulty. If the solver gets stuck, do not claim the puzzle is logically solvable.
+   - Keep uniqueness search and human-technique solving as separate checks.
+
+5. **Calibrate difficulty using evidence.**
+   - Do not label a puzzle using only its requested generation preset.
+   - Use measurable features plus a technique-based solve trace: clue count, candidate density, cage/region structure, constraint density, forced-move counts, hardest technique required, and number of logical steps.
+   - Make the classifier deterministic and explainable. Store both requested difficulty and measured difficulty if they differ.
+   - Calibrate thresholds against a reviewed benchmark set per game and board size. Test that levels are ordered and that representative puzzles land in their intended bands.
+   - Do not present a structural heuristic as a verified human difficulty rating; label it clearly as an estimate until calibrated.
+
+6. **Test the full catalogue, not a sample.**
+   - Validate every shipped and imported record.
+   - Prove exact uniqueness for every record; never test only a representative puzzle.
+   - Verify IDs are unique, solution strings are not reused across games when that is a product rule, and every visible record has a supported difficulty.
+   - Verify generator determinism for a fixed seed, output validity, uniqueness, difficulty classification, and bounded failure behavior.
+   - Add regression fixtures for every discovered bug.
+   - Include malformed inputs, edge sizes, sparse/dense clues, and constraints at board boundaries.
+   - Keep expensive property/fuzz tests in a separate CI job if necessary, but retain a fast mandatory quality gate on every pull request.
+
+7. **Generation and publishing must fail closed.**
+   - A failed validator, non-unique puzzle, unknown solution count, unclassified difficulty, or incomplete test run blocks catalogue publication.
+   - Never commit a partial catalogue after a generation/test failure.
+   - Record seed, generator version, rule version, measured difficulty, validation result, and solution-count result with generated artefacts where practical.
+   - Make generation reproducible and reviewable. Do not generate puzzles in the player's browser.
+
+8. **Verify the app experience.**
+   - Test that the UI completion state agrees with the domain validator.
+   - Test that imported and generated puzzles can be started, saved, resumed, reset, and completed.
+   - Check accessibility labels, keyboard/touch input, responsive layout, and progress status.
+
+## Current repository audit (2027-01-02)
+
+This is a baseline assessment of the existing implementation, not a certification that every current puzzle is production-verified.
+
+### Sudoku / Killer Sudoku
+- `src/generator.ts` creates valid patterned Sudoku solutions and removes clues while preserving a unique solution. Killer cages are generated as connected regions.
+- `validatePuzzle` and `countSolutions` provide structural and uniqueness checks; standard Killer puzzles also pass `isLogicallySolvable`.
+- **Gap:** `analyzeDifficulty` primarily scores clue count and average cage size. Its `basis` is correctly named `configured-generation-parameters`; it is not a human-solving difficulty rating.
+- **Gap:** `tests/generator.test.ts` validates every catalogue record but only runs a full solution-count check on representative classic/Killer records, except the standard/extreme Killer subset. Change this to exact uniqueness checks for every record when runtime allows, or use a separately cached proof artefact generated by the same versioned validator.
+
+### Futoshiki
+- `src/futoshikiGenerator.ts` creates Latin-square solutions, generates adjacent inequalities, removes clues while checking uniqueness, and validates all shipped records.
+- `analyzeFutoshikiDifficulty` is explicitly a structural heuristic based on clues and inequality coverage.
+- **Gap:** there is no technique-trace solver, so the five labels are structural estimates, not proven human difficulty tiers. Benchmark the classifier against actual solve traces and player-reviewed examples.
+
+### Octos / Clouds
+- `src/cloudGenerator.ts` generates rectangle layouts and derives row/column totals. It has a bounded solution counter.
+- **Critical gap:** `countCloudSolutions` currently returns a numeric count even if its node budget is exhausted. A result of 1 can therefore mean “one found so far”, not “exactly one after exhaustive search”. This must be changed to return an explicit incomplete/unknown result on cutoff before using it as a uniqueness proof.
+- **Critical gap:** the imported magazine puzzles currently have no stored verified solution in their records, and tests check their dimensions and balanced totals rather than proving their solution counts.
+- **Gap:** the generated difficulty presets vary board size and number/size of rectangles. That does not yet demonstrate that the actual puzzle-solving difficulty increases monotonically. Calibrate with a solver/benchmark set.
+- **Gap:** the UI currently validates the player's selected cells using rectangle and clue rules, which is good; keep that same validator as the single source of truth for completion.
+
+### CI and catalogue workflow
+- `npm test` and `npm run build` already run in `.github/workflows/ci.yml`.
+- The catalogue workflow runs tests and build before committing generated files.
+- **Gap:** add an explicit, mandatory all-catalogue quality suite and make all search-budget exhaustion fail closed. Ensure generation cannot commit after any failed quality check.
+
+## Definition of done for a new puzzle type
+
+- [ ] Rules and completion predicate documented.
+- [ ] Independent data validator with malformed-input tests.
+- [ ] Exhaustive solution counter with explicit incomplete/unknown status.
+- [ ] Known 0/1/2-solution fixtures.
+- [ ] Human-technique solver or an honest statement that human solvability is not certified.
+- [ ] Difficulty features, trace, calibration data, and truthful labels.
+- [ ] Every shipped/imported/generated puzzle validated and uniqueness-proved.
+- [ ] Deterministic seeded generator and regression tests.
+- [ ] CI blocks catalogue publication on any failed or incomplete check.
+- [ ] UI completion, save/resume, and accessibility tests.
+
+## Required reporting language
+
+Use precise terms:
+- “Valid” means the rule validator accepts the puzzle and reference solution.
+- “Unique” means exhaustive search completed and found exactly one solution.
+- “Human-solvable with the supported techniques” means the technique solver completed without guessing.
+- “Difficulty estimate” means a heuristic or uncalibrated classifier.
+- “Unknown” means a search budget/time limit prevented a proof.
+
+Never describe a puzzle set as fully verified if any of these checks are skipped or inconclusive.
