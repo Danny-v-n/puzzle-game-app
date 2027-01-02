@@ -62,7 +62,7 @@ export function NumberLogicGame({kind,onBack}:{kind:'pyramid'|'darts'|'calcudoku
  {kind!=='darts'&&<div className="number-pad">{Array.from({length:kind==='pyramid'?10:8},(_,i)=>kind==='pyramid'?i:i+1).map(n=><button key={n} disabled={completed} onClick={()=>setDigit(n)}>{n}</button>)}</div>}
  <div className="extra-actions"><button onClick={undo} disabled={!history.length||completed}>Undo</button><button onClick={hint} disabled={completed}><Lightbulb size={16}/> Hint</button><button onClick={solver}><span>Solver</span></button><button onClick={restart}><RotateCcw size={16}/> Restart</button><button onClick={next} disabled={seed>=20}>Next puzzle</button></div>
  {kind==='pyramid'&&!pyramidValid&&<p className="number-help">Controleer of iedere ingevulde steen overeenkomt met de twee stenen eronder.</p>}
- {completed&&<div className="number-solution success"><strong>Gefeliciteerd, puzzel voltooid.</strong><p>{fmt(seconds)} · {hintCount} hints</p><button className="primary" onClick={()=>setView('levels')}>Terug naar levels</button><button className="primary" onClick={next} disabled={seed>=20}>Volgende puzzel</button></div>}
+ {completed&&<div className="number-solution success"><strong>Gefeliciteerd, puzzel voltooid.</strong><p>{fmt(seconds)} · {hintCount} hints</p><button className="primary" onClick={()=>setView('overview')}>Terug naar levels</button><button className="primary" onClick={next} disabled={seed>=20}>Volgende puzzel</button></div>}
  {showSolution&&<div className="number-solution"><strong>Oplossing</strong><pre>{solution.join(' · ')}</pre></div>}
  <div className="play-foot">Voortgang wordt automatisch opgeslagen op dit apparaat.</div></main>;
 }
