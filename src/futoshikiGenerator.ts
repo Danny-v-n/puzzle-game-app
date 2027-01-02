@@ -2,13 +2,15 @@ export type FutoSize=5|8;
 export type FutoInequality={a:number;b:number;sign:'<'|'>'};
 export type FutoPuzzle={id:string;size:FutoSize;difficulty:'Beginner'|'Easy'|'Medium'|'Hard'|'Expert';givens:number[];solution:number[];inequalities:FutoInequality[];showInApp:boolean;tags:('generated'|'default')[]};
 export const FUTO_CLUES={5:{Beginner:20,Easy:18,Medium:16,Hard:14,Expert:12},8:{Beginner:48,Easy:43,Medium:38,Hard:33,Expert:28}} as const;
+/** Target probability that an adjacent pair receives a visible inequality. Lower density means fewer direct hints. */
+export const FUTO_INEQUALITY_DENSITY={Beginner:.90,Easy:.84,Medium:.78,Hard:.72,Expert:.66} as const;
 export type FutoDifficultyAnalysis={difficulty:FutoPuzzle['difficulty'];score:number;clueCount:number;inequalityCount:number;inequalityCoverage:number;basis:'structural-heuristic'};
 /** Estimates difficulty from starting clues and inequality coverage; this is a transparent heuristic, not a human-solving-technique rating. */
 export function analyzeFutoshikiDifficulty(pick:Pick<FutoPuzzle,'size'|'givens'|'inequalities'>):FutoDifficultyAnalysis{
  const n=pick.size,total=n*n,maxEdges=2*n*(n-1),clueCount=pick.givens.filter(Boolean).length,inequalityCount=pick.inequalities.length;
  const inequalityCoverage=maxEdges?inequalityCount/maxEdges:0;
  const score=Math.round((.75*(total-clueCount)/total+.25*(1-inequalityCoverage))*100);
- const thresholds=n===5?[25,31,37,43]:[28.7,34.5,40.4,46.2];
+ const thresholds=n===5?[20.25,25.75,31.25,36.75]:[23.5,28,32.5,37];
  const levels:FutoPuzzle['difficulty'][]=['Beginner','Easy','Medium','Hard','Expert'];
  const index=thresholds.findIndex(limit=>score<limit);
  return{difficulty:levels[index<0?4:index],score,clueCount,inequalityCount,inequalityCoverage:Math.round(inequalityCoverage*100),basis:'structural-heuristic'};
@@ -56,10 +58,10 @@ function unique(p:FutoPuzzle,limit=2):number{
  search();return count;
 }
 export function generateFutoshiki(size:FutoSize,difficulty:FutoPuzzle['difficulty'],seed:number):FutoPuzzle{
- const r=rng(seed),target=FUTO_CLUES[size][difficulty];
+ const r=rng(seed),target=FUTO_CLUES[size][difficulty],inequalityDensity=FUTO_INEQUALITY_DENSITY[difficulty];
  for(let attempt=0;attempt<400;attempt++){
   const sol=solution(size,r),ineq:FutoInequality[]=[];
-  for(let row=0;row<size;row++)for(let col=0;col<size;col++){const i=row*size+col;if(col<size-1&&r()<.72){const j=i+1;ineq.push({a:i,b:j,sign:sol[i]<sol[j]?'<':'>'});}if(row<size-1&&r()<.72){const j=i+size;ineq.push({a:i,b:j,sign:sol[i]<sol[j]?'<':'>'});}}
+  for(let row=0;row<size;row++)for(let col=0;col<size;col++){const i=row*size+col;if(col<size-1&&r()<inequalityDensity){const j=i+1;ineq.push({a:i,b:j,sign:sol[i]<sol[j]?'<':'>'});}if(row<size-1&&r()<inequalityDensity){const j=i+size;ineq.push({a:i,b:j,sign:sol[i]<sol[j]?'<':'>'});}}
   const givens=[...sol];for(const i of shuffled(Array.from({length:size*size},(_,k)=>k),r)){if(givens.filter(Boolean).length<=target)break;const old=givens[i];givens[i]=0;const p:FutoPuzzle={id:'pending',size,difficulty,givens,solution:sol,inequalities:ineq,showInApp:true,tags:['generated']};if(unique(p)!==1)givens[i]=old;}
   if(givens.filter(Boolean).length!==target)continue;
   const p:FutoPuzzle={id:'pending',size,difficulty,givens,solution:sol,inequalities:ineq,showInApp:true,tags:['generated']};
