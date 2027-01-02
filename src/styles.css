@@ -535,3 +535,7 @@ body:not(.professor-theme) .futo-grid,
 @media(max-width:420px){.completion-modal{padding:18px!important;gap:12px!important}.completion-modal img{width:82px;height:76px}.clouds-board-wrap{width:100%}.clouds-grid{gap:1px}.clouds-row-clues{font-size:clamp(11px,3vw,15px)}}
 
 .clouds-validation{margin:12px auto 0;padding:12px 14px;max-width:560px;border:1px solid #a56a8a;border-radius:12px;background:#332039;color:#f2c9dc;text-align:center;font-size:13px;line-height:1.45}
+
+/* Octos: use the existing light-lavender palette; cells have only octo or empty states. */
+.clouds-grid .cloud-cell.cloud-filled{background:#c9b9ee!important;border-color:#b8a6e2!important;color:#29213f!important}
+.clouds-grid .cloud-cell:not(.cloud-filled){background:#292641!important;border-color:#554d78!important;color:#a89fc8!important}
