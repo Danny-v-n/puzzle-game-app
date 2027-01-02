@@ -21,8 +21,10 @@
 /* Make completed puzzles immediately distinguishable in the puzzle picker. */
 .puzzle-option-completed{border-color:#65a875!important;box-shadow:inset 4px 0 0 #65a875}
 .puzzle-option-completed .puzzle-status strong{color:#8ed49a!important}
+body:not(.professor-theme) .puzzle-option-completed .puzzle-status strong{color:#9ed8a8!important}
 .puzzle-option-completed .puzzle-status strong::before{content:'✓ ';font-weight:800}
 .puzzle-option-completed .progress-track span{background:#65a875!important}
+body:not(.professor-theme) .puzzle-option-completed .progress-track span{background:#65a875!important}
 .professor-theme .puzzle-option-completed{background:#e5f3e7!important;border-color:#65a875!important}
 .professor-theme .puzzle-option-completed .puzzle-status strong{color:#347346!important}
 .puzzle-option-started{border-left:4px solid #a997d3}
