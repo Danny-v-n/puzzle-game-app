@@ -24,6 +24,7 @@ Every puzzle game should follow the established Killer Sudoku experience rather 
 Use Killer Sudoku as the product and navigation reference for the overall structure: game overview → difficulty selection → level selection → puzzle play. New games should reuse this flow and visual conventions unless a deliberate product decision documents a different experience.
 
 - **Consistent game logos/icons:** every game logo or tile icon shown in the game-selection interface must use the same rendered dimensions as the Killer Sudoku logo. Do not scale individual game logos smaller or larger. Apply a visible outer border around each logo/icon container, matching the Killer Sudoku treatment. Keep the image centered and consistently fitted within that bordered area; preserve its aspect ratio and avoid cropping. Apply the same sizing and border rules across all games and responsive breakpoints.
+- **Readable puzzle digits:** use Killer Sudoku as the minimum legibility reference for all numeric puzzle boards. Digits in Pyramid, Darts, Calcudoku, and future number games must never render smaller than the minimum digit size used in Killer Sudoku cells at the equivalent viewport. Scale boards to preserve that minimum rather than shrinking digits to fit a larger board. Keep clue labels subordinate but readable, and check the smallest supported mobile viewport as well as desktop.
 
 ## Mandatory workflow for every new or changed puzzle game
 
