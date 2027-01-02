@@ -25,7 +25,7 @@ describe('puzzle generation and catalogue quality',()=>{
   if(standard.length||extreme.length){
    expect(standard.length).toBeGreaterThan(0);expect(extreme.length).toBeGreaterThan(0);
    for(const puzzle of standard){expect(puzzle.givens.some(Boolean),puzzle.id).toBe(true);expect(countSolutions(puzzle,2),puzzle.id).toBe(1);expect(isLogicallySolvable(puzzle),puzzle.id).toBe(true);}
-   for(const puzzle of extreme)expect(puzzle.givens.some(Boolean),puzzle.id).toBe(false);
+   for(const puzzle of extreme){expect(puzzle.givens.some(Boolean),puzzle.id).toBe(false);expect(countSolutions(puzzle,2),puzzle.id).toBe(1);}
   }
  });
  it('uses only generated repository records and does not restore legacy defaults',()=>{
