@@ -1,7 +1,7 @@
 import {useEffect,useMemo,useState} from 'react';
 import {ArrowLeft,ChevronRight,RotateCcw,Lightbulb} from 'lucide-react';
 import {recordActiveSecond,recordCompletion} from './activity';
-import {VALID_WORDS,dailyWordForDate,dailyDateKey,dailyWordStorageKey,DAILY_WORDS,WORD_ATTEMPTS} from './wordDictionary';
+import {VALID_WORDS,dailyWordForDate,dailyDateKey,dailyWordStorageKey,WORD_ATTEMPTS} from './wordDictionary';
 import {generatedFutoshiki} from './generatedFutoshiki';
 import {analyzeFutoshikiDifficulty} from './futoshikiGenerator';
 
@@ -85,7 +85,7 @@ export function WordleGame({onBack,daily=false}:{onBack:()=>void;daily?:boolean}
  useEffect(()=>{if(done&&startedAt!==null&&completedAt!==null)recordCompletion('daily-word-'+selectedDate,Math.max(0,Math.floor((completedAt-startedAt)/1000)))},[done,rows,answer,startedAt,completedAt,selectedDate]);
  const keyStatus=(letter:string)=>{let best='';for(const row of rows){const state=status(row);for(let i=0;i<5;i++)if(row[i]===letter){if(state[i]==='correct')return 'correct';if(state[i]==='present')best='present';else if(!best)best='absent';}}return best;};
  const hint=()=>{if(hintUsed||done||archiveOpen)return;let index=answer.split('').findIndex((letter,i)=>!rows.some(row=>row[i]===letter));if(index<0)index=0;setHintUsed(true);setMessage('Hint: position '+(index+1)+' contains the letter '+answer[index]+'.');if(startedAt===null)setStartedAt(Date.now());};
- const previousDates=Array.from({length:364},(_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i-1);return dailyDateKey(d);}).filter(date=>!readSaved(date)?.completedAt);
+ const previousDates=Array.from({length:364},(_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i-1);return dailyDateKey(d);}).filter(date=>{const saved=readSaved(date);return !saved?.startedAt&&!saved?.completedAt&&!(saved?.rows?.length);});
  const elapsed=startedAt!==null?(completedAt??Date.now())-startedAt:0;
  const completedToday=!!readSaved(today)?.completedAt;
  const openArchive=()=>setArchiveOpen(true);
