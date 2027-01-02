@@ -61,3 +61,8 @@ The workflow runs the generator in `scripts/generate-puzzles.ts`, validates each
 Each puzzle record has an `id`, `difficulty`, `showInApp` boolean and `tags`. Existing shipped puzzles are tagged `default`; generated puzzles are tagged `generated`. Set `showInApp` to `false` to keep a generated puzzle in the repository but out of the app library. The workflow input controls this at generation time.
 
 The parameterized generator is in `src/generator.ts`. Difficulty presets currently target these clue counts: Beginner 42–48, Easy 36–41, Medium 31–35, Hard 27–30 and Expert 23–26. Killer Sudoku also uses configured cage-size ranges. Automatic validation checks the reference solution, cage structure and that exactly one solution exists. Difficulty analysis is currently parameter-based, not a full human-solving-technique rating.
+
+
+## Puzzle quality skill
+
+Use the repository skill at [`skills/puzzle-quality/SKILL.md`](skills/puzzle-quality/SKILL.md) whenever adding or modifying a puzzle type, generator, difficulty classifier, validator, or catalogue. It defines the required quality gates and records the current audit findings, including the remaining uniqueness and difficulty-calibration gaps.
