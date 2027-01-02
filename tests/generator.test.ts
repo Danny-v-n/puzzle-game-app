@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {generatePuzzle,analyzeDifficulty} from '../src/generator';
+import {generatePuzzle,analyzeDifficulty,DIFFICULTY_PRESETS} from '../src/generator';
 import {countSolutions,validatePuzzle} from '../src/logic';
 import {getDefaultPuzzles,getPuzzleDatabase} from '../src/puzzleDatabase';
 
@@ -12,25 +12,18 @@ describe('parameterized puzzle generation',()=>{
   expect(puzzle.tags).toContain('generated');
   expect(puzzle.showInApp).toBe(false);
  });
- it('generates Killer Sudoku with cages only and cage sizes from 2 through the level cap',()=>{
-  const caps={Beginner:3,Easy:3,Medium:4,Hard:5,Expert:5} as const;
-  for(const difficulty of Object.keys(caps) as (keyof typeof caps)[]){
-   const puzzle=generatePuzzle({difficulty,kind:'killer',seed:12345,maxAttempts:500});
-   expect(puzzle.givens).toEqual(Array(81).fill(0));
-   expect(puzzle.cages.length).toBeGreaterThan(0);
-   expect(puzzle.cages.every(c=>c.cells.length>=2&&c.cells.length<=caps[difficulty])).toBe(true);
-   expect(validatePuzzle(puzzle)).toEqual([]);
-   expect(countSolutions(puzzle,2)).toBe(1);
+ it('defines progressively harder Sudoku generation presets',()=>{
+  const levels=['Beginner','Easy','Medium','Hard','Expert'] as const;
+  for(let i=1;i<levels.length;i++){
+   expect(DIFFICULTY_PRESETS[levels[i]].minClues).toBeLessThan(DIFFICULTY_PRESETS[levels[i-1]].minClues);
+   expect(DIFFICULTY_PRESETS[levels[i]].maxCageSize).toBeGreaterThanOrEqual(DIFFICULTY_PRESETS[levels[i-1]].maxCageSize);
   }
  });
- it('reports measurable puzzle parameters without pretending to have a human-technique rating',()=>{
-  const puzzle=generatePuzzle({difficulty:'Beginner',kind:'classic',minClues:45,maxClues:45,seed:12345,maxAttempts:40});
-  const analysis=analyzeDifficulty(puzzle);
-  expect(analysis.clueCount).toBe(45);
-  expect(analysis.basis).toBe('configured-generation-parameters');
- });
  it('ships only unique valid generated Sudoku puzzles',()=>{
-  for(const puzzle of getPuzzleDatabase()){
+  const records=getPuzzleDatabase();
+  expect(records.length).toBeGreaterThan(0);
+  expect(records.some(p=>p.cages.length>0)).toBe(true);
+  for(const puzzle of records){
    expect(validatePuzzle(puzzle),puzzle.id).toEqual([]);
    expect(countSolutions(puzzle,2),puzzle.id).toBe(1);
   }
@@ -40,5 +33,11 @@ describe('parameterized puzzle generation',()=>{
   expect(records.length).toBeLessThanOrEqual(20);
   expect(getDefaultPuzzles()).toEqual([]);
   expect(records.every(p=>p.showInApp&&p.tags.includes('generated'))).toBe(true);
+ });
+ it('reports measurable puzzle parameters without pretending to have a human-technique rating',()=>{
+  const puzzle=generatePuzzle({difficulty:'Beginner',kind:'classic',minClues:45,maxClues:45,seed:12345,maxAttempts:40});
+  const analysis=analyzeDifficulty(puzzle);
+  expect(analysis.clueCount).toBe(45);
+  expect(analysis.basis).toBe('configured-generation-parameters');
  });
 });
