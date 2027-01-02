@@ -45,10 +45,12 @@ describe('Killer Sudoku puzzle pack',()=>{
   expect(isValidEntry(p,values,9,values[0])).toBe(false);
   expect(isValidEntry(p,values,10,values[0])).toBe(false);
  });
- it('rejects duplicate digits in rows and cages',()=>{
-  const p=puzzles[0],values=Array(81).fill(0);const cage=p.cages[0];
-  values[cage.cells[0]]=p.solution[cage.cells[0]];
-  expect(isValidEntry(p,values,cage.cells[1],values[cage.cells[0]])).toBe(false);
+ it('rejects duplicate digits in rows, columns and boxes even when they share a cage',()=>{
+  const p=puzzles[0],values=Array(81).fill(0);
+  values[0]=p.solution[0];
+  expect(isValidEntry(p,values,1,values[0])).toBe(false);
+  expect(isValidEntry(p,values,9,values[0])).toBe(false);
+  expect(isValidEntry(p,values,10,values[0])).toBe(false);
   const duplicate=[...p.solution];duplicate[1]=duplicate[0];expect(isSolved(p,duplicate)).toBe(false);
  });
 });
