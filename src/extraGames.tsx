@@ -5,7 +5,8 @@ import {VALID_WORDS,pickRandomWord,dailyWordForDate,WORD_ATTEMPTS} from './wordD
 import {generatedFutoshiki} from './generatedFutoshiki';
 import {analyzeFutoshikiDifficulty} from './futoshikiGenerator';
 
-const mascot=window.location.pathname.includes('/professor')?'/puzzle-game-app/professor-approved.webp':'/puzzle-game-app/octo-approved.webp';
+const assetBase=import.meta.env.BASE_URL;
+const mascot=assetBase+(window.location.pathname.includes('/professor')?'professor-approved.webp':'octo-approved.webp');
 type Size=5|8;
 type Inequality={a:number;b:number;sign:'<'|'>'};
 function makeFutoshiki(size:Size){
