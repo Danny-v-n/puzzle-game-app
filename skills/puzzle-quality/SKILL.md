@@ -9,6 +9,20 @@ description: Use whenever adding, changing, generating, importing, classifying, 
 
 Treat every puzzle as production data. A puzzle must not enter a shipped catalogue merely because the generator produced a valid-looking solution. Every game must have explicit rules, an independent validator, a trustworthy solution counter, a calibrated difficulty classifier, and tests that run in CI.
 
+## Required player experience: multi-puzzle levels
+
+Every puzzle game should follow the established Killer Sudoku experience rather than opening directly into one endlessly regenerated puzzle.
+
+- **Game landing screen:** selecting a game opens its own overview/level-selection screen, with a clear title, short rules/instructions, and visible difficulty choices.
+- **Multiple puzzles per difficulty:** each difficulty contains a catalogue or sequence of multiple distinct puzzles. A difficulty is not just a generator setting that changes one puzzle when the player presses Next.
+- **Level selection screen:** show the available puzzle levels for the selected difficulty. Each level must have a stable identity and its own puzzle content/seed, so players can select a specific puzzle and return to it later.
+- **Progression and status:** show which levels are completed, in progress, locked (if progression is used), or not yet played. Completion of one puzzle must update the corresponding level without resetting progress in other levels or difficulties.
+- **Consistent play flow:** selecting a level opens that exact puzzle. Provide a clear way back to the level list, and preserve the player's progress when leaving and returning. Restart resets only the active puzzle; it must not regenerate or replace the level.
+- **Difficulty separation:** keep separate puzzle sets and progress for every difficulty. Difficulty labels must follow the quality and calibration rules below; do not treat a level number alone as proof of difficulty.
+- **Catalogue integrity:** all levels shown to the player must come from a deterministic, versioned catalogue whose entries pass the validation, uniqueness, solvability, and difficulty checks below. Do not silently substitute a different puzzle when a level is reopened.
+
+Use Killer Sudoku as the product and navigation reference for the overall structure: game overview → difficulty selection → level selection → puzzle play. New games should reuse this flow and visual conventions unless a deliberate product decision documents a different experience.
+
 ## Mandatory workflow for every new or changed puzzle game
 
 1. **Write down the rules first.**
