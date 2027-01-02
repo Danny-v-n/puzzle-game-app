@@ -74,6 +74,11 @@ This is a baseline assessment of the existing implementation, not a certificatio
 - `solveKillerWithTechniques` now performs candidate-based cage-combination propagation, naked/hidden singles, and contradiction-tested forcing assumptions without reading the stored solution. It returns a step trace and forcing depth. This is a solver diagnostic, not yet a calibrated human difficulty rating; any branch-dependent completion must be reported as requiring forcing/search rather than pure deduction.
 - **Fixed in this implementation:** `tests/generator.test.ts` now runs exhaustive solution counting for every shipped Sudoku and Killer Sudoku record. The mandatory CI quality gate runs this check on every push and pull request.
 
+### Number puzzles (Pyramid, Darts, Calcudoku)
+- `src/numberGames.tsx` provides seeded generators, validators/solvers for the three new puzzle families and five named difficulty presets.
+- `tests/numberGames.test.ts` checks deterministic generation, pyramid arithmetic, darts target totals, Calcudoku cage coverage, and solver-produced valid boards for every difficulty.
+- **Important limitation:** the initial in-app interface is a solver/demo surface, not yet a full cell-entry gameplay implementation. Do not describe these games as complete player experiences until interactive entry, persistence, hints, completion and accessibility tests are added.
+
 ### Futoshiki
 - `src/futoshikiGenerator.ts` creates Latin-square solutions, generates adjacent inequalities, removes clues while checking uniqueness, and validates all shipped records.
 - `analyzeFutoshikiDifficulty` is explicitly a structural heuristic based on clues and inequality coverage.
