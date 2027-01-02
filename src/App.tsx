@@ -65,6 +65,7 @@ export default function App(){
  function hasExisting(id:string){if(id.startsWith('futoshiki'))return !!localStorage.getItem('puzzle-octo:futoshiki-'+id.slice(-1));if(id==='wordle-daily')return hasCompletedDailyWord(dailyDateKey());return !!loadSave(id)}
  function gameLabel(id:string){if(id==='wordle-daily')return 'Daily Word Challenge';if(id.startsWith('futoshiki-'))return 'Futoshiki '+id.slice(-1)+'×'+id.slice(-1);const p=all.find(x=>x.id===id);return p?(p.id.startsWith('killer-extreme-')?'Killer Sudoku Extreme':p.cages.length?'Killer Sudoku':'Classic Sudoku'):'Sudoku'}
  const summary=activitySummary();
+ // Standard and Extreme Killer catalogues are separate records with independently generated solutions.
  const sudokuPool=mode==='classic'?classicPuzzles:mode==='extreme'?puzzles.filter(p=>p.id.startsWith('killer-extreme-')):puzzles.filter(p=>!p.id.startsWith('killer-extreme-'));
  function puzzleProgress(p:Puzzle){const s=loadSave(p.id);if(!s)return {status:'Nieuw',percent:0,started:false,completed:false};const filled=s.values.filter((v,i)=>v!==0&&!p.givens[i]).length;const total=p.givens.filter(v=>!v).length;const percent=s.completed?100:Math.round(filled/Math.max(1,total)*100);const started=!!s.startedAt||s.completed||filled>0;return {status:s.completed?'Voltooid':started?'Gestart':'Nieuw',percent,started,completed:!!s.completed};}
  const activePuzzle=sudokuPool.find(p=>puzzleProgress(p).started&&!puzzleProgress(p).completed);
