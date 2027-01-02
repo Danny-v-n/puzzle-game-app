@@ -57,6 +57,27 @@ function unique(p:FutoPuzzle,limit=2):number{
  };
  search();return count;
 }
+export function validateFutoshikiPuzzle(p:FutoPuzzle):string[]{
+ const errors:string[]=[],n=p.size;
+ if(n!==5&&n!==8)return ['Unsupported Futoshiki size.'];
+ if(p.givens.length!==n*n||p.solution.length!==n*n)return ['Grid must contain size×size cells.'];
+ const validRow=(values:number[])=>values.length===n&&values.every(v=>Number.isInteger(v)&&v>=1&&v<=n)&&new Set(values).size===n;
+ for(let r=0;r<n;r++)if(!validRow(p.solution.slice(r*n,(r+1)*n)))errors.push('Solution row is invalid.');
+ for(let c=0;c<n;c++)if(!validRow(Array.from({length:n},(_,r)=>p.solution[r*n+c])))errors.push('Solution column is invalid.');
+ for(let i=0;i<n*n;i++)if(p.givens[i]!==0&&p.givens[i]!==p.solution[i])errors.push('A starting clue conflicts with the solution.');
+ const seen=new Set<string>();
+ for(const edge of p.inequalities){
+  if(!Number.isInteger(edge.a)||!Number.isInteger(edge.b)||edge.a<0||edge.a>=n*n||edge.b<0||edge.b>=n*n){errors.push('Inequality endpoint is out of range.');continue;}
+  const ar=Math.floor(edge.a/n),ac=edge.a%n,br=Math.floor(edge.b/n),bc=edge.b%n;
+  if(Math.abs(ar-br)+Math.abs(ac-bc)!==1)errors.push('Inequality cells must be adjacent.');
+  const key=[Math.min(edge.a,edge.b),Math.max(edge.a,edge.b)].join(':');if(seen.has(key))errors.push('Duplicate inequality.');seen.add(key);
+  if(edge.sign!=='<'&&edge.sign!=='>')errors.push('Invalid inequality sign.');
+  else if(edge.sign==='<') {if(p.solution[edge.a]>=p.solution[edge.b])errors.push('Inequality conflicts with the solution.');}
+  else if(p.solution[edge.a]<=p.solution[edge.b])errors.push('Inequality conflicts with the solution.');
+ }
+ if(errors.length===0&&unique(p)!==1)errors.push('Puzzle must have exactly one solution.');
+ return errors;
+}
 export function generateFutoshiki(size:FutoSize,difficulty:FutoPuzzle['difficulty'],seed:number):FutoPuzzle{
  const r=rng(seed),target=FUTO_CLUES[size][difficulty],inequalityDensity=FUTO_INEQUALITY_DENSITY[difficulty];
  for(let attempt=0;attempt<400;attempt++){

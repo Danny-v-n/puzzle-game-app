@@ -31,7 +31,7 @@ describe('Futoshiki difficulty tester',()=>{
    expect(FUTO_INEQUALITY_DENSITY[levels[i]]).toBeLessThan(FUTO_INEQUALITY_DENSITY[levels[i-1]]);
   }
  });
- it('validates every shipped puzzle for structure, clue consistency and a unique solution',()=>{\n  expect(generatedFutoshiki.length).toBeGreaterThan(0);\n  for(const puzzle of generatedFutoshiki)expect(validateFutoshikiPuzzle(puzzle),puzzle.id).toEqual([]);\n });\n it('returns a transparent estimate and the measured inputs',()=>{
+ it('validates every shipped puzzle for structure, clue consistency and a unique solution',()=>{\n  expect(generatedFutoshiki.length).toBeGreaterThan(0);\n  for(const puzzle of generatedFutoshiki)expect(validateFutoshikiPuzzle(puzzle),puzzle.id).toEqual([]);\n });\n it('validates every shipped puzzle for structure, clue consistency and a unique solution',()=>{\n  expect(generatedFutoshiki.length).toBeGreaterThan(0);\n  for(const puzzle of generatedFutoshiki)expect(validateFutoshikiPuzzle(puzzle),puzzle.id).toEqual([]);\n });\n it('returns a transparent estimate and the measured inputs',()=>{
   const result=analyzeFutoshikiDifficulty({size:8,givens:Array(64).fill(0),inequalities:[]});
   expect(result.difficulty).toBe('Expert');
   expect(result.clueCount).toBe(0);
