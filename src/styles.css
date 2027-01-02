@@ -583,3 +583,17 @@ body:not(.professor-theme) .futo-grid,
 @media(max-width:420px){.darts-rings{gap:5px}.interactive-darts .darts-ring{padding:7px;gap:5px}.interactive-darts .darts-ring button{padding:8px 2px;font-size:12px}.interactive-darts .darts-targets{gap:5px}.interactive-darts .darts-targets button{font-size:12px}}
 .professor-theme .number-levels button.active{background:#438a53;border-color:#438a53}
 .professor-theme .number-game .extra-actions button{background:#edf5ee;border-color:#b9d0bd;color:#294531}
+
+
+/* Number puzzles: match Killer Sudoku's minimum digit readability. */
+.number-game .interactive-pyramid{width:100%;max-width:470px}
+.number-game .interactive-pyramid button{font-size:clamp(15px,4.2vw,22px);min-height:42px}
+.number-game .interactive-calcudoku{width:100%;max-width:470px}
+.number-game .interactive-calcudoku button{font-size:clamp(15px,4.2vw,22px)}
+.number-game .interactive-calcudoku button small{font-size:clamp(8px,2vw,11px)}
+.number-game .interactive-darts .darts-ring button{min-height:42px;font-size:clamp(15px,4.2vw,20px)}
+.number-game .interactive-darts .darts-targets button strong{font-size:clamp(15px,4.2vw,20px)}
+.number-game .interactive-darts .darts-targets small{font-size:11px}
+.professor-theme .number-game .interactive-pyramid button,
+.professor-theme .number-game .interactive-calcudoku button{color:#2d4532}
+.professor-theme .number-game .interactive-darts .darts-ring button{color:#2d4532}
