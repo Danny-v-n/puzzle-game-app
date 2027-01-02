@@ -1,7 +1,7 @@
 import {useEffect,useMemo,useState} from 'react';
 import {ArrowLeft,ChevronRight,RotateCcw,Lightbulb} from 'lucide-react';
 import {recordActiveSecond,recordCompletion} from './activity';
-import {VALID_WORDS,dailyWordForDate,dailyDateKey,dailyWordStorageKey,hasCompletedDailyWord,WORD_ATTEMPTS} from './wordDictionary';
+import {VALID_WORDS,dailyWordForDate,dailyDateKey,dailyWordStorageKey,hasCompletedDailyWord,hasPlayedDailyWord,WORD_ATTEMPTS} from './wordDictionary';
 import {generatedFutoshiki} from './generatedFutoshiki';
 import {analyzeFutoshikiDifficulty} from './futoshikiGenerator';
 
