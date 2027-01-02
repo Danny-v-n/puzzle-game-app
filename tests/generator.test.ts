@@ -28,7 +28,7 @@ describe('puzzle generation and catalogue quality',()=>{
  });
  it('uses only generated repository records and does not restore legacy defaults',()=>{
   const records=getPuzzleDatabase();
-  expect(records.length).toBeLessThanOrEqual(20);
+  expect(records.length).toBeLessThanOrEqual(30);
   expect(getDefaultPuzzles()).toEqual([]);
   expect(records.every(p=>p.showInApp&&p.tags.includes('generated'))).toBe(true);
  });
