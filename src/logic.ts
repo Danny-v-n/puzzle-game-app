@@ -120,11 +120,37 @@ export function validatePuzzle(p:Puzzle):string[]{
 
 export function isLogicallySolvable(p:Puzzle):boolean{
  const values=[...p.givens],units:number[][]=[];
- for(let n=0;n<9;n++){units.push(Array.from({length:9},(_,i)=>n*9+i),Array.from({length:9},(_,i)=>i*9+n));const br=Math.floor(n/3)*3,bc=n%3*3;units.push(Array.from({length:9},(_,i)=>(br+Math.floor(i/3))*9+bc+i%3));}
- for(let pass=0;pass<82;pass++){let changed=false;const candidates=values.map((v,i)=>v?[v]:[1,2,3,4,5,6,7,8,9].filter(d=>!v&&isValidEntry(p,values,i,d)));if(candidates.some((c,i)=>!values[i]&&!c.length))return false;
-  for(let i=0;i<81;i++)if(!values[i]&&candidates[i].length===1){values[i]=candidates[i][0];changed=true;}
-  for(const unit of units)for(let d=1;d<=9;d++){const spots=unit.filter(i=>!values[i]&&candidates[i].includes(d));if(spots.length===1){values[spots[0]]=d;changed=true;}}
-  for(const cage of p.cages){const empty=cage.cells.filter(i=>!values[i]);if(empty.length===1){const d=cage.sum-cage.cells.reduce((s,i)=>s+(values[i]||0),0);if(d>=1&&d<=9&&candidates[empty[0]].includes(d)){values[empty[0]]=d;changed=true;}}}
-  if(isSolved(p,values))return true;if(!changed)return false;
- }return isSolved(p,values);
+ for(let n=0;n<9;n++){
+  units.push(Array.from({length:9},(_,i)=>n*9+i),Array.from({length:9},(_,i)=>i*9+n));
+  const br=Math.floor(n/3)*3,bc=(n%3)*3;
+  units.push(Array.from({length:9},(_,i)=>(br+Math.floor(i/3))*9+bc+i%3));
+ }
+ for(let pass=0;pass<82;pass++){
+  const candidates=values.map((v,i)=>v?[v]:[1,2,3,4,5,6,7,8,9].filter(d=>isValidEntry(p,values,i,d)));
+  if(candidates.some((c,i)=>!values[i]&&!c.length))return false;
+  let next=-1,digit=0;
+  for(let i=0;i<81;i++)if(!values[i]&&candidates[i].length===1){next=i;digit=candidates[i][0];break;}
+  if(next<0){
+   for(const unit of units){
+    for(let d=1;d<=9;d++){
+     const spots=unit.filter(i=>!values[i]&&candidates[i].includes(d));
+     if(spots.length===1){next=spots[0];digit=d;break;}
+    }
+    if(next>=0)break;
+   }
+  }
+  if(next<0){
+   for(const cage of p.cages){
+    const empty=cage.cells.filter(i=>!values[i]);
+    if(empty.length===1){
+     const remaining=cage.sum-cage.cells.reduce((sum,i)=>sum+(values[i]||0),0);
+     if(remaining>=1&&remaining<=9&&candidates[empty[0]].includes(remaining)){next=empty[0];digit=remaining;break;}
+    }
+   }
+  }
+  if(next<0)return isSolved(p,values);
+  values[next]=digit;
+  if(isSolved(p,values))return true;
+ }
+ return isSolved(p,values);
 }
