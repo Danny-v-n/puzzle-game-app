@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest';
 import {analyzeDifficulty,DIFFICULTY_PRESETS} from '../src/generator';
-import {countSolutions,validatePuzzle} from '../src/logic';
+import {countSolutions,validatePuzzle,isLogicallySolvable} from '../src/logic';
 import {getDefaultPuzzles,getPuzzleDatabase} from '../src/puzzleDatabase';
 
 describe('puzzle generation and catalogue quality',()=>{
@@ -19,6 +19,11 @@ describe('puzzle generation and catalogue quality',()=>{
   const representatives=[records.find(p=>p.cages.length===0),records.find(p=>p.cages.length>0)].filter((p):p is NonNullable<typeof p>=>!!p);
   expect(representatives).toHaveLength(2);
   for(const puzzle of representatives)expect(countSolutions(puzzle,2),puzzle.id).toBe(1);
+  const standard=records.filter(p=>p.id.startsWith('killer-')&&!p.id.startsWith('killer-extreme-'));
+  const extreme=records.filter(p=>p.id.startsWith('killer-extreme-'));
+  expect(standard.length).toBeGreaterThan(0);expect(extreme.length).toBeGreaterThan(0);
+  for(const puzzle of standard){expect(puzzle.givens.some(Boolean),puzzle.id).toBe(true);expect(countSolutions(puzzle,2),puzzle.id).toBe(1);expect(isLogicallySolvable(puzzle),puzzle.id).toBe(true);}
+  for(const puzzle of extreme)expect(puzzle.givens.some(Boolean),puzzle.id).toBe(false);
  });
  it('uses only generated repository records and does not restore legacy defaults',()=>{
   const records=getPuzzleDatabase();
