@@ -1,9 +1,10 @@
 import type {Difficulty,Puzzle,Cage} from './types';
-import {countSolutions,validatePuzzle} from './logic';
+import {countSolutions,validatePuzzle,isLogicallySolvable} from './logic';
 
 export type GenerationParameters={
   difficulty:Difficulty;
   kind:'classic'|'killer';
+  variant?:'standard'|'extreme';
   minClues?:number;
   maxClues?:number;
   minCageSize?:number;
@@ -83,8 +84,8 @@ export function generatePuzzle(options:GenerationParameters):Puzzle{
  for(let attempt=0;attempt<attempts;attempt++){
   const solution=makeSolution(random),cages=options.kind==='killer'?makeCages(solution,minCageSize,maxCageSize,random):[];
   if(options.kind==='killer'&&(!cages.length||cages.some(c=>c.cells.length<minCageSize||c.cells.length>maxCageSize)))continue;
-  const givens=options.kind==='killer'?Array(81).fill(0):[...solution];
-  if(options.kind==='classic'){
+  const givens=options.kind==='killer'&&options.variant==='extreme'?Array(81).fill(0):[...solution];
+  if(options.kind==='classic'||(options.kind==='killer'&&options.variant!=='extreme')){
    const indices=shuffled(Array.from({length:81},(_,i)=>i),random),target=minClues+Math.floor(random()*(maxClues-minClues+1));
    let clueCount=81;
    for(const index of indices){
@@ -96,7 +97,7 @@ export function generatePuzzle(options:GenerationParameters):Puzzle{
    if(clueCount>maxClues)continue;
   }
   const puzzle:Puzzle={id:'generated-pending',difficulty:options.difficulty,givens,solution,cages,showInApp:false,tags:['generated']};
-  if(validatePuzzle(puzzle).length===0&&countSolutions(puzzle,2)===1)return puzzle;
+  if(validatePuzzle(puzzle).length===0&&countSolutions(puzzle,2)===1&&(options.kind!=='killer'||options.variant==='extreme'||isLogicallySolvable(puzzle)))return puzzle;
  }
  throw new Error(`Could not generate a unique ${options.kind} ${options.difficulty} puzzle in ${attempts} attempts. Increase maxAttempts or widen the parameter ranges.`);
 }
