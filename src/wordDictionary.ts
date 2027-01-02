@@ -13,6 +13,6 @@ export const DAILY_WORDS: readonly string[] = ["CRANE","SLATE","PLANT","BRICK","
 export function dailyDateKey(date=new Date()):string { const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');return y+'-'+m+'-'+d; }
 export function dailyWordStorageKey(date:string):string { return 'puzzle-octo:word-puzzle:daily:'+date; }
 export function hasCompletedDailyWord(date:string):boolean { try{return !!JSON.parse(localStorage.getItem(dailyWordStorageKey(date))||'null')?.completedAt;}catch{return false;} }
-export function dailyWordForDate(date:string):string { const day=Math.floor((Date.UTC(Number(date.slice(0,4)),Number(date.slice(5,7))-1,Number(date.slice(8,10))-Date.UTC(2027,0,1))/86400000);return DAILY_WORDS[((day%365)+365)%365]; }
+export function dailyWordForDate(date:string):string { const target=Date.UTC(Number(date.slice(0,4)),Number(date.slice(5,7))-1,Number(date.slice(8,10)));const day=Math.floor((target-Date.UTC(2027,0,1))/86400000);return DAILY_WORDS[((day%365)+365)%365]; }
 
 export const WORD_ATTEMPTS:Record<'Beginner'|'Easy'|'Medium'|'Hard'|'Expert',number>={Beginner:8,Easy:7,Medium:6,Hard:5,Expert:4};
