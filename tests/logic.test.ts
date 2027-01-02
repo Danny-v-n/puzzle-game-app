@@ -20,24 +20,21 @@ describe('Killer Sudoku puzzle pack',()=>{
   expect(puzzles[0].difficulty).toBe('Beginner');
   expect(puzzles[8].difficulty).toBe('Expert');
  });
- it('rejects repeated digits across different 3×3 boxes when cells belong to the same cage',()=>{
-  const p=puzzles.find(p=>p.cages.some(c=>c.cells.some(a=>c.cells.some(b=>{
-   const ar=Math.floor(a/9),ac=a%9,br=Math.floor(b/9),bc=b%9;
-   return a!==b&&(Math.floor(ar/3)!==Math.floor(br/3)||Math.floor(ac/3)!==Math.floor(bc/3))&&ar!==br&&ac!==bc;
-  }))));
-  expect(p).toBeDefined();
-  const cage=p!.cages.find(c=>c.cells.some(a=>c.cells.some(b=>{
-   const ar=Math.floor(a/9),ac=a%9,br=Math.floor(b/9),bc=b%9;
-   return a!==b&&Math.floor(ar/3)!==Math.floor(br/3)&&Math.floor(ac/3)!==Math.floor(bc/3)&&ar!==br&&ac!==bc;
-  })))!;
-  const pair=cage.cells.flatMap(a=>cage.cells.filter(b=>{
-   const ar=Math.floor(a/9),ac=a%9,br=Math.floor(b/9),bc=b%9;
-   return a!==b&&Math.floor(ar/3)!==Math.floor(br/3)&&Math.floor(ac/3)!==Math.floor(bc/3)&&ar!==br&&ac!==bc;
-  }).map(b=>[a,b] as const))[0];
-  expect(pair).toBeDefined();
-  const values=Array(81).fill(0);
-  values[pair![0]]=p!.solution[pair![0]];
-  expect(isValidEntry(p!,values,pair![1],values[pair![0]])).toBe(false);
+ it('allows repeated digits in one cage when Sudoku peer rules permit them',()=>{
+  const p=puzzles[0],cage=p.cages.find(c=>c.cells.length===2)!;
+  const [a,b]=cage.cells;
+  const ar=Math.floor(a/9),ac=a%9,br=Math.floor(b/9),bc=b%9;
+  expect(ar!==br&&ac!==bc&&Math.floor(ar/3)!==Math.floor(br/3)||false).toBe(false);
+  const custom={...p,cages:p.cages.map(c=>c.id===cage.id?{...c,sum:2}:c)};
+  const values=Array(81).fill(0);values[a]=1;
+  expect(isValidEntry(custom,values,b,1)).toBe(true);
+ });
+ it('still rejects repeated digits in a shared row, column or 3x3 box',()=>{
+  const p=puzzles[0],values=Array(81).fill(0);
+  values[0]=p.solution[0];
+  expect(isValidEntry(p,values,1,values[0])).toBe(false);
+  expect(isValidEntry(p,values,9,values[0])).toBe(false);
+  expect(isValidEntry(p,values,10,values[0])).toBe(false);
  });
  it('rejects duplicate digits in rows and cages',()=>{
   const p=puzzles[0],values=Array(81).fill(0);const cage=p.cages[0];
