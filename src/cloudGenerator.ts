@@ -33,7 +33,7 @@ export function validateCloudSolution(pick:Pick<CloudPuzzle,'size'|'rows'|'cols'
 export function generateCloudPuzzle(difficulty:CloudDifficulty,seed:number):CloudPuzzle{
  const preset=CLOUD_DIFFICULTIES[difficulty],n=preset.size,rng=random(seed);
  for(let attempt=0;attempt<300;attempt++){
-  const solution=Array(n*n).fill(0) as number[],rectangles:number[][];
+  const solution=Array(n*n).fill(0) as number[],rectangles:number[][]=[];
   const wanted=preset.clouds[0]+Math.floor(rng()*(preset.clouds[1]-preset.clouds[0]+1));
   for(let tries=0;tries<500&&rectangles.length<wanted;tries++){
    const h=2+Math.floor(rng()*Math.min(4,n-1)),w=2+Math.floor(rng()*Math.min(4,n-1));
